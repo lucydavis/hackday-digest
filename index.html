@@ -34,7 +34,7 @@
       padding: 0 20px 64px;
     }
 
-    /* Masthead: 4px crimson bar, serif title, quiet italic colophon */
+    /* Masthead: 4px crimson bar, serif title, edition date */
     .masthead {
       border-top: 4px solid var(--crimson);
       padding: 32px 0 24px;
@@ -55,14 +55,6 @@
       color: var(--slate);
       margin: 0;
     }
-    .colophon {
-      font-family: var(--serif);
-      font-style: italic;
-      font-size: 17px;
-      color: var(--slate);
-      margin: 6px 0 0;
-    }
-
     /* Tactile 3-stop depth switcher: a white track with a sliding crimson pill */
     .depth-switch {
       --i: 0;
@@ -454,7 +446,6 @@
     <header class="masthead">
       <h1>The Daily AI Signal</h1>
       <p class="edition" id="edition"></p>
-      <p class="colophon" id="colophon"></p>
     </header>
 
     <div class="sticky">
@@ -548,9 +539,6 @@
       try { localStorage.setItem(storageKey, JSON.stringify([...done])); } catch {}
     }
     let done = loadDone();
-
-    document.getElementById("colophon").textContent =
-      `Curated from ${briefing.storiesScanned} AI stories • ${total} that actually matter`;
 
     function buildStory(story) {
       const li = document.createElement("li");
