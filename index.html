@@ -411,25 +411,44 @@
       font-family: var(--serif);
       font-size: 17px;
     }
+
+    /* Links: ink with a hairline underline that turns crimson on hover */
+    .tier .sources {
+      font-size: 13px;
+      color: var(--slate);
+      margin-top: 10px;
+    }
+    .sources a,
+    .skipped a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: var(--rule);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+    .sources a:hover,
+    .skipped a:hover {
+      color: var(--crimson);
+      text-decoration-color: var(--crimson);
+    }
+    .sources a:focus-visible,
+    .skipped a:focus-visible {
+      outline: 2px solid var(--crimson);
+      outline-offset: 2px;
+    }
     .skipped .why {
       display: block;
       color: var(--slate);
       font-size: 14px;
     }
 
-    /* Quiet footer note, kept until real stories replace the samples */
-    .footer-note {
-      margin: 32px 0 0;
-      font-size: 13px;
-      color: var(--slate);
-    }
   </style>
 </head>
 <body>
   <div class="column">
     <header class="masthead">
       <h1>The Daily AI Signal</h1>
-      <p class="edition">Monday 1 December 2026</p>
+      <p class="edition">Tuesday 1 December 2026</p>
       <p class="colophon" id="colophon"></p>
     </header>
 
@@ -465,7 +484,6 @@
       <ul id="skipped"></ul>
     </details>
 
-    <p class="footer-note">Sample edition: these stories are made-up placeholders, not real news.</p>
   </div>
 
   <script>
@@ -473,59 +491,91 @@
     // so swapping in real stories later only means editing this block.
     const briefing = {
       date: "2026-12-01",
-      storiesScanned: 42,
+      storiesScanned: 21,
       stories: [
         {
           id: "s1",
-          kicker: "Tools",
-          headline: "A free coding assistant now runs entirely on a laptop",
-          soWhat: "You can try AI code help on private projects without sending code to the cloud.",
-          whatHappened: "A free, open coding assistant was released in a version small enough to run on an ordinary laptop, with no internet connection needed once it's installed.",
-          whyItMatters: "Many people can't paste work code into online AI tools. Running the assistant on your own machine means your code never leaves it, so you can use AI help on things you'd otherwise keep private.",
-          deepDive: "The model has been shrunk by storing its numbers at lower precision, a trick called quantisation, so it fits in about 8 GB of memory. Expect it to be slower and a little less accurate than the big online assistants. It's best for autocomplete and explaining code rather than writing whole features. It plugs into popular code editors through a small local server."
+          kicker: "Pricing",
+          headline: "Google doubles the price of Gemini 4 Argon for developers from today",
+          soWhat: "If your app or automation runs on Gemini 4 Argon, the same work now costs twice as much.",
+          whatHappened: "Gemini 4 Argon launched with a low introductory price that ended on 30 November. From 1 December, Google charges developers $4 per million tokens (small chunks of text) sent in and $20 per million tokens the model writes back, double the old rates.",
+          whyItMatters: "Anyone building on Argon will see their bill double overnight without changing a thing. This is the price developers pay to build with the model, not the cost of the Gemini app, so check your usage this week if you have a paid project.",
+          deepDive: "A token is a chunk of text, roughly three-quarters of a word. Google counts the model's hidden \"thinking\" as output, so long reasoning answers cost more than they look. Cheaper bulk (\"batch\") processing doubled too, from $1 to $2 per million input tokens. Some news reports mention other Gemini models changing as well, so confirm the model you use on Google's own pricing page.",
+          sources: [
+            { label: "Google: Gemini API pricing", url: "https://ai.google.dev/gemini-api/docs/pricing" },
+            { label: "Tech Times", url: "https://www.techtimes.com/articles/331799/20261130/google-gemini-api-price-increase-tuesday-puts-gemini-4-argon-carbons-4-20-neon-costs-25-less.htm" }
+          ]
         },
         {
           id: "s2",
-          kicker: "Pricing",
-          headline: "A major model provider halves the price of its mid-size model",
-          soWhat: "Side projects that felt too pricey to run every day may now fit a hobby budget.",
-          whatHappened: "One of the big AI companies cut the price of its middle-sized model in half, for both the text you send in and the text it writes back.",
-          whyItMatters: "Running AI over lots of documents or messages every day adds up quickly. A 50% cut can turn a project from 'too expensive to leave running' into something you can afford to keep on.",
-          deepDive: "AI services charge per token, a chunk of text roughly three-quarters of a word long. Halving the per-token price halves the bill for the same work, but check the small print: price cuts sometimes come with lower rate limits or a newer model version that behaves differently. Test your existing prompts before switching over."
+          kicker: "Tools",
+          headline: "Amazon launches Docs, Sheets and Slides where an AI edits alongside you",
+          soWhat: "A new rival to Microsoft 365 and Google Workspace, built around an AI co-editor rather than a chat sidebar.",
+          whatHappened: "On 30 November, Amazon Web Services announced Quick Docs, Quick Sheets and Quick Slides. They sit inside AWS Quick, Amazon's AI workspace, and let an AI helper draft text, update numbers and leave comments in the same file you're working on.",
+          whyItMatters: "It shows where office software is heading: the AI works in the document with its own cursor, and its changes appear as tracked edits you can accept or reject. If your workplace already pays for AWS Quick, the apps come at no extra cost.",
+          deepDive: "Quick Docs opens as a preview in December in five regions, including Europe (London) and Europe (Ireland). Sheets and Slides follow in January 2027. Administrators request access through a form. AWS Quick starts at $20 per user per month, and Quick Sheets supports more than 500 spreadsheet functions and pivot tables.",
+          sources: [
+            { label: "Amazon announcement", url: "https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work" },
+            { label: "AWS: Quick Docs preview", url: "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-docs-preview/" },
+            { label: "TechCrunch", url: "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/" }
+          ]
         },
         {
           id: "s3",
-          kicker: "Workflow",
-          headline: "Spreadsheet apps add an 'explain this formula' button",
-          soWhat: "Inheriting someone else's messy spreadsheet just got a lot less painful.",
-          whatHappened: "Popular spreadsheet apps added a button that explains, in plain English, what any formula does and which cells it depends on.",
-          whyItMatters: "Most people dread opening a spreadsheet someone else built. Being able to ask 'what does this do?' on any cell makes it much quicker to check, fix or hand over a sheet.",
-          deepDive: "The feature reads the formula and the cells it points to, then writes a short summary. It's good at single formulas but can miss problems that span several sheets, and it doesn't check whether the numbers are right. Treat it as a reading aid, not an audit."
+          kicker: "AI Safety",
+          headline: "Anthropic delays training its next Claude model to shore up security",
+          soWhat: "A leading AI lab is deliberately slowing down, and calling for laws to make others do the same.",
+          whatHappened: "In an essay published on 30 November, Anthropic's chief executive, Dario Amodei, said the company will start training its next major model in January instead of November, a delay of at least six weeks. Anthropic says no safety or security incident prompted it.",
+          whyItMatters: "It's rare for a top AI company to slow itself down on purpose. The extra time is meant to tighten security around the model and make it more reliable at behaving as intended. Nothing changes for the Claude models people already use.",
+          deepDive: "Anthropic also set itself a new rule: for 14 days after training a model that's more capable than anything before, it won't use that model to help build the next one. Amodei admits that's far shorter than the 60 to 90 days he wants written into law. Critics quoted by TechCrunch say the company's lobbying tells a different story, so treat this as one company's stated plan, not an industry-wide change.",
+          sources: [
+            { label: "TechCrunch", url: "https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/" },
+            { label: "Android Authority", url: "https://www.androidauthority.com/anthropic-claude-model-delay-six-weeks-3741590/" }
+          ]
         },
         {
           id: "s4",
-          kicker: "AI Safety",
-          headline: "Researchers show chatbots can be tricked by hidden text in web pages",
-          soWhat: "Be careful letting an AI assistant read and act on websites you don't trust.",
-          whatHappened: "Researchers showed that text hidden in a web page, invisible to people but readable by AI, can trick a chatbot into doing something its user never asked for.",
-          whyItMatters: "More AI tools now browse the web and take actions for you, like sending emails or filling in forms. A booby-trapped page could quietly steer them, so it matters which sites you let them loose on.",
-          deepDive: "This is called prompt injection: the AI can't reliably tell its user's instructions apart from instructions buried in the content it's reading. Defences include asking the user before any action, limiting what the AI is allowed to do, and treating everything it reads as untrusted. No fix is complete yet."
+          kicker: "Access",
+          headline: "Siri's AI answers now draw on the BBC, AP, CNN and 18 other news groups",
+          soWhat: "Ask Siri about the news and answers should now come with links back to the original reporting.",
+          whatHappened: "Apple named 21 news publishing groups whose past and live reporting now feeds into answers from Siri's new AI features. They include the Associated Press, the BBC, CNN and The Guardian.",
+          whyItMatters: "AI answers about current events are often out of date or simply wrong. Basing them on named news outlets, with links you can tap, makes it much easier to check where an answer came from.",
+          deepDive: "Apple hasn't said what it pays publishers, and it hasn't published evidence that answers are more accurate. The Siri AI features are still in beta, and reports say they haven't launched in Germany or the rest of the EU yet. Apple says more regional publishers will join.",
+          sources: [
+            { label: "iMore", url: "https://www.imore.com/apple/siri-ais-news-partnerships-include-ap-and-bbc-apple-promises-more-accurate-answers-with-links-to-the-original-reporting" },
+            { label: "PPC Land", url: "https://ppc.land/apple-names-21-news-partners-for-siri-ai-answers-but-not-the-terms/" }
+          ]
         },
         {
           id: "s5",
-          kicker: "Research",
-          headline: "Small models are catching up on maths puzzles",
-          soWhat: "Not useful today, but cheap, capable models on your phone are getting closer.",
-          whatHappened: "A small AI model, a fraction of the size of the leading ones, scored close to the big models on a well-known set of maths puzzles.",
-          whyItMatters: "Small models are cheaper and can run on phones and laptops. If they can reason well, useful AI won't always need an expensive online service.",
-          deepDive: "Gains like this often come from training on the reasoning steps of larger models, sometimes called distillation. Puzzle scores don't always carry over to messy real-world problems, and some test questions may have leaked into the training data. Wait for independent tests before relying on it."
+          kicker: "Open Models",
+          headline: "Nvidia announces Nemotron 4, a family of AI models anyone can download",
+          soWhat: "Nothing to try yet, but a strong open alternative for coding help arrives early next year.",
+          whatHappened: "Nvidia, best known for the chips that run AI, announced Nemotron 4 on 1 December. It's a family of three AI models built for coding and for agents, AIs that carry out multi-step tasks for you. The first, called Super, is due in early 2027.",
+          whyItMatters: "Open models can be downloaded and run on your own computers, so you aren't tied to one company's service or prices. A strong new open family keeps pressure on the paid services.",
+          deepDive: "The family comes in three sizes: Ultra for complex planning, Super for agents, and Lightning, the cheapest, for high-volume routine work. The first model is being built with Mistral AI through Nvidia's Nemotron Coalition of AI labs. Nvidia hasn't published test results or pricing yet, so wait for independent comparisons.",
+          sources: [
+            { label: "CNBC", url: "https://www.cnbc.com/2026/12/01/nvidia-nemotron-4-open-models.html" },
+            { label: "Nvidia: Nemotron Coalition", url: "https://nvidianews.nvidia.com/news/nvidia-launches-nemotron-coalition-of-leading-global-ai-labs-to-advance-open-frontier-models" }
+          ]
         }
       ],
       skipped: [
-        { headline: "Startup claims its chatbot is 'basically conscious'", why: "A bold claim with no evidence behind it." },
-        { headline: "Ten AI prompts that will change your life", why: "A listicle with nothing new in it." },
-        { headline: "Tech firm rebrands its search box as an 'AI agent'", why: "A new name, not a new capability." },
-        { headline: "Funding round values AI startup at $5 billion", why: "Big money, but nothing you can use or do differently." }
+        {
+          headline: "\"Anthropic's AI cracks encryption\"",
+          why: "Overblown. Researchers told NPR the attack is theoretical, impractical, and doesn't affect the RSA encryption most websites use.",
+          url: "https://wnyc.org/npr/nx-s1-6058206"
+        },
+        {
+          headline: "OpenAI countersues Apple in trade secrets fight",
+          why: "A legal battle over hardware. Nothing changes for anyone using either company's products.",
+          url: "https://www.cnn.com/2026/11/27/tech/openai-apple-countersuit"
+        },
+        {
+          headline: "ChatGPT turns four as Sam Altman calls for AI safeguards",
+          why: "Anniversary remarks, with nothing new to act on.",
+          url: "https://businesstoday.in/amp/technology/news/story/chatgpt-turns-4-sam-altman-warns-ai-progress-needs-safeguards-to-keep-humans-in-control-570452-2026-12-01"
+        }
       ]
     };
 
@@ -596,6 +646,7 @@
         ["Why it matters", story.whyItMatters]
       ]);
       const deep = buildTier("tier-deep", [["Deep dive", story.deepDive]]);
+      deep.querySelector(".tier-body").append(buildSources(story.sources));
       twoMin.id = `${story.id}-2m`;
       deep.id = `${story.id}-deep`;
 
@@ -619,6 +670,26 @@
       if (depths[depthIndex] === "deep") return; // already fully open
       li.classList.toggle("peek");
       syncPeek(li);
+    }
+
+    // Source links for the Deep Dive, opening in a new tab.
+    function buildSources(sources) {
+      const p = document.createElement("p");
+      p.className = "sources";
+      p.append("Sources: ");
+      sources.forEach((src, i) => {
+        if (i > 0) p.append(" · ");
+        p.append(buildLink(src.label, src.url));
+      });
+      return p;
+    }
+    function buildLink(text, url) {
+      const a = document.createElement("a");
+      a.href = url;
+      a.textContent = text;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      return a;
     }
 
     // One collapsible depth tier: pairs of [label, text].
@@ -764,9 +835,8 @@
     const skippedList = document.getElementById("skipped");
     for (const item of briefing.skipped) {
       const li = document.createElement("li");
-      const headline = document.createElement("span");
+      const headline = buildLink(item.headline, item.url);
       headline.className = "skipped-headline";
-      headline.textContent = item.headline;
       const why = document.createElement("span");
       why.className = "why";
       why.textContent = item.why;
