@@ -173,6 +173,49 @@
       margin: 0 0 6px;
     }
 
+    /* Tap-to-peek: the headline is a button that opens just this story */
+    .peek-btn {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      width: 100%;
+      padding: 0;
+      font: inherit;
+      letter-spacing: inherit;
+      text-align: left;
+      color: inherit;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      transition: color 200ms ease-out;
+    }
+    .peek-icon {
+      flex: none;
+      width: 28px;
+      height: 28px;
+      margin-top: 1px;
+      display: grid;
+      place-items: center;
+      font: 400 20px/1 var(--sans);
+      color: var(--slate);
+      border: 1px solid var(--rule);
+      border-radius: 50%;
+      transition: color 200ms ease-out, border-color 200ms ease-out;
+    }
+    .peek-btn:hover,
+    .peek-btn:hover .peek-icon { color: var(--crimson); }
+    .peek-btn:hover .peek-icon { border-color: var(--crimson); }
+    .peek-btn:focus-visible {
+      outline: 2px solid var(--crimson);
+      outline-offset: 4px;
+      border-radius: 2px;
+    }
+    /* At Deep Dive everything is already open, so there's nothing to peek */
+    body[data-depth="deep"] .peek-btn { cursor: default; }
+    body[data-depth="deep"] .peek-btn:hover { color: inherit; }
+    body[data-depth="deep"] .peek-icon { visibility: hidden; }
+
     /* Depth tiers: collapsed to zero height, expanded smoothly by the switcher */
     .tier {
       display: grid;
@@ -190,7 +233,9 @@
     }
     body[data-depth="2m"] .tier-2m,
     body[data-depth="deep"] .tier-2m,
-    body[data-depth="deep"] .tier-deep {
+    body[data-depth="deep"] .tier-deep,
+    .story.peek .tier-2m,
+    .story.peek .tier-deep {
       grid-template-rows: 1fr;
       visibility: visible;
       transition: grid-template-rows 200ms ease-out, visibility 0s;
@@ -521,7 +566,19 @@
       kicker.textContent = story.kicker;
 
       const h2 = document.createElement("h2");
-      h2.textContent = story.headline;
+      const peekBtn = document.createElement("button");
+      peekBtn.type = "button";
+      peekBtn.className = "peek-btn";
+      peekBtn.setAttribute("aria-controls", `${story.id}-2m ${story.id}-deep`);
+      peekBtn.setAttribute("aria-label", story.headline);
+      const headlineText = document.createElement("span");
+      headlineText.textContent = story.headline;
+      const peekIcon = document.createElement("span");
+      peekIcon.className = "peek-icon";
+      peekIcon.setAttribute("aria-hidden", "true");
+      peekBtn.append(headlineText, peekIcon);
+      peekBtn.addEventListener("click", () => togglePeek(li));
+      h2.append(peekBtn);
 
       const soWhat = document.createElement("p");
       soWhat.className = "so-what";
@@ -539,9 +596,29 @@
         ["Why it matters", story.whyItMatters]
       ]);
       const deep = buildTier("tier-deep", [["Deep dive", story.deepDive]]);
+      twoMin.id = `${story.id}-2m`;
+      deep.id = `${story.id}-deep`;
 
       li.append(kicker, h2, soWhat, twoMin, deep, doneBtn);
+      syncPeek(li);
       return li;
+    }
+
+    // ---- Tap-to-peek: open one story fully without changing the rest ----
+    function syncPeek(li) {
+      const atDeep = depths[depthIndex] === "deep";
+      const open = atDeep || li.classList.contains("peek");
+      const btn = li.querySelector(".peek-btn");
+      btn.setAttribute("aria-expanded", String(open));
+      if (atDeep) btn.setAttribute("aria-disabled", "true");
+      else btn.removeAttribute("aria-disabled");
+      btn.querySelector(".peek-icon").textContent = open ? "−" : "+";
+    }
+
+    function togglePeek(li) {
+      if (depths[depthIndex] === "deep") return; // already fully open
+      li.classList.toggle("peek");
+      syncPeek(li);
     }
 
     // One collapsible depth tier: pairs of [label, text].
@@ -578,6 +655,12 @@
       depthOptions.forEach((opt, j) => {
         opt.setAttribute("aria-checked", String(j === i));
         opt.tabIndex = j === i ? 0 : -1;
+      });
+      // Moving the master switcher resets any single-story peeks,
+      // so every story matches the depth you just chose.
+      list.querySelectorAll(".story").forEach(li => {
+        li.classList.remove("peek");
+        syncPeek(li);
       });
       if (moveFocus) depthOptions[i].focus();
     }
