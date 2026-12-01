@@ -1,0 +1,22 @@
+{
+  "windowHours": 26,
+  "feeds": [
+    { "name": "TechCrunch AI", "type": "outlet", "url": "https://techcrunch.com/category/artificial-intelligence/feed/" },
+    { "name": "MIT Technology Review AI", "type": "outlet", "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed" },
+    { "name": "Wired AI", "type": "outlet", "url": "https://www.wired.com/feed/tag/ai/latest/rss" },
+    { "name": "Ars Technica AI", "type": "outlet", "url": "https://arstechnica.com/ai/feed/" },
+
+    { "name": "NVIDIA blog", "type": "official", "url": "https://blogs.nvidia.com/feed/" },
+    { "name": "OpenAI News", "type": "official", "url": "https://openai.com/news/rss.xml" },
+    { "name": "Google AI blog", "type": "official", "url": "https://blog.google/technology/ai/rss/" },
+    { "name": "AWS Machine Learning blog", "type": "official", "url": "https://aws.amazon.com/blogs/machine-learning/feed/" },
+    { "name": "Hugging Face blog", "type": "official", "url": "https://huggingface.co/blog/feed.xml" },
+    { "name": "Google DeepMind", "type": "official", "url": "https://deepmind.google/blog/rss.xml" },
+    {
+      "name": "Apple Newsroom",
+      "type": "official",
+      "url": "https://www.apple.com/newsroom/rss-feed.rss",
+      "onlyIfMatches": "\\b(AI|A\\.I\\.|artificial intelligence|Apple Intelligence|machine learning|Siri)\\b"
+    }
+  ]
+}
