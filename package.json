@@ -1,0 +1,17 @@
+{
+  "name": "hackday-digest",
+  "private": true,
+  "description": "The Daily AI Signal: a 3-minute AI briefing published on GitHub Pages.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "collect": "node scripts/collect-feeds.mjs",
+    "draft": "node scripts/draft-edition.mjs",
+    "check": "node scripts/check-edition.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.15.0"
+  }
+}
