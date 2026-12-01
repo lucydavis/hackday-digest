@@ -1,0 +1,122 @@
+{
+  "date": "2026-12-01",
+  "storiesScanned": 21,
+  "stories": [
+    {
+      "id": "s1",
+      "kicker": "Pricing",
+      "headline": "Google doubles the price of Gemini 4 Argon for developers from today",
+      "soWhat": "If your app or automation runs on Gemini 4 Argon, the same work now costs twice as much.",
+      "whatHappened": "Gemini 4 Argon launched with a low introductory price that ended on 30 November. From 1 December, Google charges developers $4 per million tokens (small chunks of text) sent in and $20 per million tokens the model writes back, double the old rates.",
+      "whyItMatters": "Anyone building on Argon will see their bill double overnight without changing a thing. This is the price developers pay to build with the model, not the cost of the Gemini app, so check your usage this week if you have a paid project.",
+      "deepDive": "A token is a chunk of text, roughly three-quarters of a word. Google counts the model's hidden \"thinking\" as output, so long reasoning answers cost more than they look. Cheaper bulk (\"batch\") processing doubled too, from $1 to $2 per million input tokens. Some news reports mention other Gemini models changing as well, so confirm the model you use on Google's own pricing page.",
+      "sources": [
+        {
+          "label": "Google: Gemini API pricing",
+          "url": "https://ai.google.dev/gemini-api/docs/pricing"
+        },
+        {
+          "label": "Tech Times",
+          "url": "https://www.techtimes.com/articles/331799/20261130/google-gemini-api-price-increase-tuesday-puts-gemini-4-argon-carbons-4-20-neon-costs-25-less.htm"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "kicker": "Tools",
+      "headline": "Amazon launches Docs, Sheets and Slides where an AI edits alongside you",
+      "soWhat": "A new rival to Microsoft 365 and Google Workspace, built around an AI co-editor rather than a chat sidebar.",
+      "whatHappened": "On 30 November, Amazon Web Services announced Quick Docs, Quick Sheets and Quick Slides. They sit inside AWS Quick, Amazon's AI workspace, and let an AI helper draft text, update numbers and leave comments in the same file you're working on.",
+      "whyItMatters": "It shows where office software is heading: the AI works in the document with its own cursor, and its changes appear as tracked edits you can accept or reject. If your workplace already pays for AWS Quick, the apps come at no extra cost.",
+      "deepDive": "Quick Docs opens as a preview in December in five regions, including Europe (London) and Europe (Ireland). Sheets and Slides follow in January 2027. Administrators request access through a form. AWS Quick starts at $20 per user per month, and Quick Sheets supports more than 500 spreadsheet functions and pivot tables.",
+      "sources": [
+        {
+          "label": "Amazon announcement",
+          "url": "https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work"
+        },
+        {
+          "label": "AWS: Quick Docs preview",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-docs-preview/"
+        },
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "kicker": "AI Safety",
+      "headline": "Anthropic delays training its next Claude model to shore up security",
+      "soWhat": "A leading AI lab is deliberately slowing down, and calling for laws to make others do the same.",
+      "whatHappened": "In an essay published on 30 November, Anthropic's chief executive, Dario Amodei, said the company will start training its next major model in January instead of November, a delay of at least six weeks. Anthropic says no safety or security incident prompted it.",
+      "whyItMatters": "It's rare for a top AI company to slow itself down on purpose. The extra time is meant to tighten security around the model and make it more reliable at behaving as intended. Nothing changes for the Claude models people already use.",
+      "deepDive": "Anthropic also set itself a new rule: for 14 days after training a model that's more capable than anything before, it won't use that model to help build the next one. Amodei admits that's far shorter than the 60 to 90 days he wants written into law. Critics quoted by TechCrunch say the company's lobbying tells a different story, so treat this as one company's stated plan, not an industry-wide change.",
+      "sources": [
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/"
+        },
+        {
+          "label": "Android Authority",
+          "url": "https://www.androidauthority.com/anthropic-claude-model-delay-six-weeks-3741590/"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "kicker": "Access",
+      "headline": "Siri's AI answers now draw on the BBC, AP, CNN and 18 other news groups",
+      "soWhat": "Ask Siri about the news and answers should now come with links back to the original reporting.",
+      "whatHappened": "Apple named 21 news publishing groups whose past and live reporting now feeds into answers from Siri's new AI features. They include the Associated Press, the BBC, CNN and The Guardian.",
+      "whyItMatters": "AI answers about current events are often out of date or simply wrong. Basing them on named news outlets, with links you can tap, makes it much easier to check where an answer came from.",
+      "deepDive": "Apple hasn't said what it pays publishers, and it hasn't published evidence that answers are more accurate. The Siri AI features are still in beta, and reports say they haven't launched in Germany or the rest of the EU yet. Apple says more regional publishers will join.",
+      "sources": [
+        {
+          "label": "iMore",
+          "url": "https://www.imore.com/apple/siri-ais-news-partnerships-include-ap-and-bbc-apple-promises-more-accurate-answers-with-links-to-the-original-reporting"
+        },
+        {
+          "label": "PPC Land",
+          "url": "https://ppc.land/apple-names-21-news-partners-for-siri-ai-answers-but-not-the-terms/"
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "kicker": "Open Models",
+      "headline": "Nvidia announces Nemotron 4, a family of AI models anyone can download",
+      "soWhat": "Nothing to try yet, but a strong open alternative for coding help arrives early next year.",
+      "whatHappened": "Nvidia, best known for the chips that run AI, announced Nemotron 4 on 1 December. It's a family of three AI models built for coding and for agents, AIs that carry out multi-step tasks for you. The first, called Super, is due in early 2027.",
+      "whyItMatters": "Open models can be downloaded and run on your own computers, so you aren't tied to one company's service or prices. A strong new open family keeps pressure on the paid services.",
+      "deepDive": "The family comes in three sizes: Ultra for complex planning, Super for agents, and Lightning, the cheapest, for high-volume routine work. The first model is being built with Mistral AI through Nvidia's Nemotron Coalition of AI labs. Nvidia hasn't published test results or pricing yet, so wait for independent comparisons.",
+      "sources": [
+        {
+          "label": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/01/nvidia-nemotron-4-open-models.html"
+        },
+        {
+          "label": "Nvidia: Nemotron Coalition",
+          "url": "https://nvidianews.nvidia.com/news/nvidia-launches-nemotron-coalition-of-leading-global-ai-labs-to-advance-open-frontier-models"
+        }
+      ]
+    }
+  ],
+  "skipped": [
+    {
+      "headline": "\"Anthropic's AI cracks encryption\"",
+      "why": "Overblown. Researchers told NPR the attack is theoretical, impractical, and doesn't affect the RSA encryption most websites use.",
+      "url": "https://wnyc.org/npr/nx-s1-6058206"
+    },
+    {
+      "headline": "OpenAI countersues Apple in trade secrets fight",
+      "why": "A legal battle over hardware. Nothing changes for anyone using either company's products.",
+      "url": "https://www.cnn.com/2026/11/27/tech/openai-apple-countersuit"
+    },
+    {
+      "headline": "ChatGPT turns four as Sam Altman calls for AI safeguards",
+      "why": "Anniversary remarks, with nothing new to act on.",
+      "url": "https://businesstoday.in/amp/technology/news/story/chatgpt-turns-4-sam-altman-warns-ai-progress-needs-safeguards-to-keep-humans-in-control-570452-2026-12-01"
+    }
+  ]
+}

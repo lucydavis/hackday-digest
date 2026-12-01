@@ -128,7 +128,7 @@ Inspired by *The Economist*’s digital *Espresso* edition—combining print edi
 
 * **What Comes Next (v2):**
 
-  1. **Daily stories:** a scheduled job that drafts each day's edition from news feeds and proposes it for the editor's approval before it goes live (plan in progress).
+  1. **Daily stories, fully automatic:** a scheduled GitHub Actions job collects the last 24 hours of headlines from a fixed list of news feeds, uses the Claude API to pick and write up the day's 5 stories and skipped items, runs automatic checks, and publishes with no human review. If any check fails, the previous edition stays up. *(D17)*
   2. **Kicker filters:** filter by kicker (e.g. *Pricing*, *AI Safety*, *Tools*, *Open Models*) once there are more than 5 stories a day.
 
 ## 10. Decision Log
@@ -153,3 +153,4 @@ Decisions made while building v1, newest last. "PRD impact" names the sections c
 | D14 | 1 Dec 2026 | Flag conflicts of interest to the editor: the AI assistant used to research stories is made by Anthropic, so Anthropic stories are called out for the editor's judgement. | Keeps editorial selection transparent. | §4 |
 | D15 | 1 Dec 2026 | Skipped headlines link to their sources. | Readers can check why something was left out. | §3 |
 | D16 | 1 Dec 2026 | Correct the edition weekday to Tuesday 1 December 2026. | The first draft said Monday, which was wrong. | §3 |
+| D17 | 1 Dec 2026 | Daily editions will be generated and published fully automatically, with no editor review. This replaces the editor approval in D11 and the manual conflict-of-interest flag in D14 for automated editions. | No daily effort for the editor. Accepted risk: an AI mistake can go live unreviewed, so automatic checks (sources only from the collected feeds, at least two per story, working links, complete fields) must pass or the previous edition stays up. | §9 |
