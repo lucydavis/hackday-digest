@@ -3,6 +3,7 @@
 // Usage:
 //   node scripts/check-edition.mjs [file] [--candidates out/candidates.json]
 //                                  [--previous briefing.json] [--links] [--date YYYY-MM-DD]
+//                                  [--edition breakfast]   (story and skipped counts come from the edition)
 //
 //   --candidates  every source link must come from the collected headlines
 //   --previous    flag stories that repeat the previous edition
@@ -13,6 +14,7 @@
 
 import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
+import { loadEdition } from "./edition.mjs";
 
 const args = process.argv.slice(2);
 const flag = name => args.includes(name);
@@ -20,10 +22,10 @@ const option = name => {
   const i = args.indexOf(name);
   return i > -1 ? args[i + 1] : undefined;
 };
-const optionValues = new Set(["--candidates", "--previous", "--date"].map(option).filter(Boolean));
+const optionValues = new Set(["--candidates", "--previous", "--date", "--edition"].map(option).filter(Boolean));
 const file = args.find(a => !a.startsWith("--") && !optionValues.has(a)) ?? "briefing.json";
 
-export async function checkEdition(edition, { candidates, previous, links, date } = {}) {
+export async function checkEdition(edition, { candidates, previous, links, date, storyCount = 5, skippedCount = 3 } = {}) {
   const errors = [];
   const warnings = [];
   const err = msg => errors.push(msg);
@@ -41,7 +43,7 @@ export async function checkEdition(edition, { candidates, previous, links, date 
 
   // ---- Stories ----
   const stories = Array.isArray(edition.stories) ? edition.stories : [];
-  if (stories.length !== 5) err(`there must be exactly 5 stories (found ${stories.length})`);
+  if (stories.length !== storyCount) err(`there must be exactly ${storyCount} stories (found ${stories.length})`);
 
   const ids = new Set();
   const allLinks = [];
@@ -73,7 +75,9 @@ export async function checkEdition(edition, { candidates, previous, links, date 
 
   // ---- Skipped ----
   const skipped = Array.isArray(edition.skipped) ? edition.skipped : [];
-  if (skipped.length < 3 || skipped.length > 4) err(`there must be 3 or 4 skipped headlines (found ${skipped.length})`);
+  if (skipped.length < skippedCount || skipped.length > skippedCount + 1) {
+    err(`there must be ${skippedCount} or ${skippedCount + 1} skipped headlines (found ${skipped.length})`);
+  }
   skipped.forEach((k, i) => {
     const name = `Skipped ${i + 1}`;
     if (!isText(k.headline)) err(`${name}: missing headline`);
@@ -154,7 +158,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const edition = await readJson(file);
   const candidatesPath = option("--candidates");
   const previousPath = option("--previous");
+  const profile = await loadEdition();
   const { errors, warnings } = await checkEdition(edition, {
+    storyCount: profile.stories,
+    skippedCount: profile.skipped,
     candidates: candidatesPath ? await readJson(candidatesPath) : undefined,
     previous: previousPath ? await readJson(previousPath) : undefined,
     links: flag("--links"),

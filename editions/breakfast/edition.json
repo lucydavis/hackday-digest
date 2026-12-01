@@ -1,5 +1,11 @@
 {
+  "name": "AI for Breakfast",
+  "output": "briefing.json",
+  "stories": 5,
+  "skipped": 3,
+  "shortlist": 8,
   "windowHours": 26,
+  "kickers": "Pricing, Tools, AI Safety, Open Models, Policy, Research, Access",
   "feeds": [
     { "name": "TechCrunch AI", "type": "outlet", "url": "https://techcrunch.com/category/artificial-intelligence/feed/" },
     { "name": "MIT Technology Review AI", "type": "outlet", "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed" },

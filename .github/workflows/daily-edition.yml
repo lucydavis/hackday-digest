@@ -1,23 +1,34 @@
-# Drafts each morning's edition and opens a pull request for the editor.
+# Drafts an edition and opens a pull request for the editor.
 # Merging the pull request publishes the edition on GitHub Pages.
 # Closing it (or doing nothing) keeps the current edition live.
+#
+# Each edition's settings (feeds, brief, story count, output file) live in editions/<id>/.
 
 name: Daily edition
 
 on:
   schedule:
-    # 05:30 UTC = 05:30 UK time in winter, 06:30 in summer.
+    # AI for Breakfast: 05:30 UTC = 05:30 UK time in winter, 06:30 in summer.
     # GitHub may start scheduled runs a little late at busy times.
     - cron: "30 5 * * *"
   workflow_dispatch: # the "Run workflow" button on the Actions tab
+    inputs:
+      edition:
+        description: Which edition to draft
+        type: choice
+        options: [breakfast]
+        default: breakfast
 
 permissions:
   contents: write       # push the draft branch
   pull-requests: write  # open the pull request
 
 concurrency:
-  group: daily-edition
+  group: edition-${{ inputs.edition || 'breakfast' }}
   cancel-in-progress: false
+
+env:
+  EDITION: ${{ inputs.edition || 'breakfast' }}
 
 jobs:
   draft:
@@ -35,58 +46,62 @@ jobs:
         run: npm ci
 
       - name: Collect headlines
-        run: node scripts/collect-feeds.mjs
+        run: node scripts/collect-feeds.mjs --edition "$EDITION"
 
       - name: Draft with Claude
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: node scripts/draft-edition.mjs
+        run: node scripts/draft-edition.mjs --edition "$EDITION"
 
       - name: Check the draft
         run: |
           set -o pipefail
-          node scripts/check-edition.mjs out/draft-briefing.json \
-            --candidates out/candidates.json --previous briefing.json --links \
-            | tee out/check.txt
+          output=$(node -p "require('./editions/$EDITION/edition.json').output")
+          node scripts/check-edition.mjs "out/$EDITION/draft-briefing.json" --edition "$EDITION" \
+            --candidates "out/$EDITION/candidates.json" --previous "$output" --links \
+            | tee "out/$EDITION/check.txt"
 
       - name: Open pull request
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          date=$(node -p "require('./out/draft-briefing.json').date")
-          branch="edition/$date"
+          dir="out/$EDITION"
+          date=$(node -p "require('./$dir/draft-briefing.json').date")
+          name=$(node -p "require('./editions/$EDITION/edition.json').name")
+          output=$(node -p "require('./editions/$EDITION/edition.json').output")
+          branch="edition/$EDITION/$date"
 
           {
-            cat out/draft-preview.md
+            cat "$dir/draft-preview.md"
             echo
             echo "<details><summary>Automatic checks</summary>"
             echo
             echo '```'
-            cat out/check.txt
+            cat "$dir/check.txt"
             echo '```'
             echo "</details>"
-          } > out/pr-body.md
+          } > "$dir/pr-body.md"
 
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git checkout -B "$branch"
-          cp out/draft-briefing.json briefing.json
-          git add briefing.json
-          git commit -m "Draft edition for $date"
+          cp "$dir/draft-briefing.json" "$output"
+          git add "$output"
+          git commit -m "Draft $name edition for $date"
           git push --force -u origin "$branch"
 
           if gh pr view "$branch" --json state --jq .state 2>/dev/null | grep -q OPEN; then
-            gh pr edit "$branch" --body-file out/pr-body.md
+            gh pr edit "$branch" --body-file "$dir/pr-body.md"
           else
             gh pr create --base main --head "$branch" \
-              --title "Edition for $date" --body-file out/pr-body.md
+              --title "$name: edition for $date" --body-file "$dir/pr-body.md"
           fi
 
       - name: Keep the run's files for 7 days
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: edition-files
+          name: edition-files-${{ env.EDITION }}
           path: out/
           retention-days: 7
           if-no-files-found: ignore

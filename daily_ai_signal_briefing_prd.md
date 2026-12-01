@@ -131,7 +131,7 @@ Inspired by *The Economist*’s digital *Espresso* edition—combining print edi
 * **How We Publish (v1, live):** Static website on **GitHub Pages** at [lucydavis.github.io/hackday-digest](https://lucydavis.github.io/hackday-digest/), served from the `main` branch of the public `lucydavis/hackday-digest` repository: `index.html` plus the edition data in `briefing.json`, with relative paths and Google Fonts, so it deploys with zero build step. Each working version is tagged in Git (`slice-1` … `slice-5a-real-stories`, `daily-1-json` … `daily-5-reads-articles`, `rename-ai-for-breakfast`) so any release can be rolled back. *(D1, D2, D3, D24)*
 
 * **Daily Editions (built):** A GitHub Actions job (`.github/workflows/daily-edition.yml`) runs at 05:30 UTC (05:30 UK time in winter, 06:30 in summer) and on demand from the Actions tab:
-  1. `scripts/collect-feeds.mjs` collects the last 26 hours of headlines from 11 RSS feeds (`scripts/feeds.json`). *(D19)*
+  1. `scripts/collect-feeds.mjs` collects the last 26 hours of headlines from 11 RSS feeds. Each edition's feeds, editorial brief, story count and output file live in an edition profile (`editions/breakfast/edition.json` and `brief.md`), so the same engine can run more than one digest. *(D19, D26)*
   2. `scripts/draft-edition.mjs` asks Claude Sonnet 5.5 to group and shortlist stories, fetches the articles behind them (`scripts/article-text.mjs`), then has Claude write the edition. Claude cites sources only by number, so links always come from the collected headlines. *(D20, D21)*
   3. `scripts/check-edition.mjs` runs the automatic checks: exactly 5 stories, all fields, links from today's headlines that open, the right date, possible repeats, and distinct outlets per story. Errors stop the run; warnings go to the editor.
   4. The job opens a pull request ("Edition for YYYY-MM-DD") whose description is a readable preview with notes for the editor and the check results. **Merge** publishes; **close** keeps the current edition. The run's files are kept for 7 days. *(D18)*
@@ -142,10 +142,11 @@ Inspired by *The Economist*’s digital *Espresso* edition—combining print edi
 
 * **What Comes Next:**
 
-  1. **Trial week:** run Check 5 and tune the drafting brief from the editor's edits.
-  2. **More independent outlets:** retry VentureBeat and add one or two more outlets so more stories have two independent sources.
-  3. **Archive:** keep each day's edition (e.g. `editions/2026-12-02.json`) for rollback and a "previous editions" link.
-  4. **Kicker filters:** filter by kicker (e.g. *Pricing*, *AI Safety*, *Tools*, *Open Models*) once there are more than 5 stories a day.
+  1. **AI safety edition (in progress):** a second digest on the shared engine, with its own sources, brief, rhythm and page. *(D26)*
+  2. **Trial week:** run Check 5 and tune the drafting brief from the editor's edits.
+  3. **More independent outlets:** retry VentureBeat and add one or two more outlets so more stories have two independent sources.
+  4. **Archive:** keep each day's edition (e.g. `archive/breakfast/2026-12-02.json`) for rollback and a "previous editions" link.
+  5. **Kicker filters:** filter by kicker (e.g. *Pricing*, *AI Safety*, *Tools*, *Open Models*) once there are more than 5 stories a day.
 
 ## 10. Decision Log
 
@@ -178,3 +179,4 @@ Decisions made while building v1, newest last. "PRD impact" names the sections c
 | D23 | 1 Dec 2026 | Rename the product from "The Daily AI Signal" to **AI for Breakfast** (masthead, browser tab title and drafting brief). Shortlisted alternatives: Signal, Not Noise; Five Before Coffee; Caught Up; Cut the Hype. | Warmer and more memorable; matches the early-morning draft and the 3-minute ritual, with a nod to "eating AI news for breakfast". A quick search found no newsletter or podcast with the same name (not a trademark search). The design keeps the editorial look, so the friendlier name doesn't lose credibility. | Title line |
 | D24 | 1 Dec 2026 | **Supersedes the inline-data part of D2.** The edition lives in `briefing.json`, which the page loads; dates on the page are derived from it. | The daily job only has to replace one data file, and a bad edition can be rolled back by restoring that file. | §4, §9 |
 | D25 | 1 Dec 2026 | Build a one-page marketing site for AI for Breakfast in a separate public repository, `lucydavis/hackday-website`, in the product's visual style. It shows today's real headlines from the live edition and makes only claims that are true of the product (no invented testimonials, reader numbers or press quotes). | A shareable page to explain and promote the product at the hack day without changing the product page itself. | §9 |
+| D26 | 1 Dec 2026 | Add an AI safety digest as a **second edition on a shared engine**: each edition has a profile (`editions/<id>/edition.json` for feeds, story count, shortlist size, output file and kickers; `brief.md` for the editorial brief), and the collector, drafter, checker and workflow take `--edition <id>`. AI for Breakfast became the `breakfast` profile with no change in behaviour. | Mixing safety into AI for Breakfast would dilute its five-actionable-stories promise; a copied app would double maintenance. A shared engine keeps one codebase while each digest keeps its own sources, voice and rhythm. | §9 |

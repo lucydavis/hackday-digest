@@ -1,17 +1,16 @@
-// Feed collector: gathers the last N hours of AI headlines from the feeds in
-// feeds.json and writes them to out/candidates.json (for the drafting step)
-// and out/candidates.md (for a person to read).
+// Feed collector: gathers the last N hours of headlines from an edition's feeds
+// (editions/<id>/edition.json) and writes them to out/<id>/candidates.json
+// (for the drafting step) and out/<id>/candidates.md (for a person to read).
 //
-// Usage:  node scripts/collect-feeds.mjs [--hours 24]
-// Needs Node 18 or newer. No packages to install.
+// Usage:  node scripts/collect-feeds.mjs [--edition breakfast] [--hours 24]
+// No packages to install.
 
-import { readFile, writeFile, mkdir } from "node:fs/promises";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { writeFile, mkdir } from "node:fs/promises";
+import { join } from "node:path";
+import { loadEdition } from "./edition.mjs";
 
-const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const config = JSON.parse(await readFile(join(root, "scripts", "feeds.json"), "utf8"));
-const outDir = join(root, "out");
+const config = await loadEdition();
+const outDir = config.outDir;
 
 const hoursArg = process.argv.indexOf("--hours");
 const windowHours = hoursArg > -1 ? Number(process.argv[hoursArg + 1]) : config.windowHours;
@@ -168,7 +167,7 @@ await writeFile(join(outDir, "candidates.json"), JSON.stringify(output, null, 2)
 
 const london = d => new Date(d).toLocaleString("en-GB", { timeZone: "Europe/London", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 const md = [
-  `# Candidate headlines`,
+  `# Candidate headlines: ${config.name}`,
   ``,
   `${items.length} items from the last ${windowHours} hours (${london(cutoff)} to ${london(now)}, UK time).`,
   ``,
@@ -195,7 +194,7 @@ for (const f of feeds) {
     ? `  OK    ${f.name.padEnd(28)} ${String(f.inWindow).padStart(3)} in window (of ${f.itemsInFeed}${f.undated ? `, ${f.undated} undated` : ""})`
     : `  FAIL  ${f.name.padEnd(28)} ${f.error}`);
 }
-console.log(`${items.length} unique candidates written to out/candidates.json and out/candidates.md`);
+console.log(`${items.length} unique candidates written to out/${config.id}/candidates.json and candidates.md`);
 
 // Fail loudly if too few feeds worked, so a scheduled run doesn't draft from scraps.
 const working = feeds.filter(f => f.ok).length;
