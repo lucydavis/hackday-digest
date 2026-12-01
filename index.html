@@ -99,7 +99,7 @@
       padding: 0;
     }
     .story {
-      padding: 30px 0;
+      padding: 30px 0 18px; /* the Done button's own 44px target supplies the rest */
       border-bottom: 1px solid var(--rule);
     }
     .kicker {
@@ -121,25 +121,127 @@
     .so-what {
       max-width: 65ch;
       font-size: 16px;
-      margin: 0 0 14px;
+      margin: 0 0 6px;
     }
-    .tag {
+
+    /* Done: subtle, but a full 44px touch target */
+    .done-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 11px;
+      min-height: 44px;
+      margin-left: -10px;
+      padding: 0 10px;
+      font: 600 11px/1 var(--sans);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--slate);
+      background: none;
+      border: 0;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+    .done-btn::before {
+      content: "";
+      width: 14px;
+      height: 14px;
+      border: 1px solid currentColor;
+      border-radius: 50%;
+    }
+    .done-btn:hover { color: var(--ink); }
+    .done-btn:hover::before {
+      background: var(--crimson);
+      border-color: var(--crimson);
+    }
+    .done-btn:focus-visible {
+      outline: 2px solid var(--crimson);
+      outline-offset: 0;
+    }
+
+    /* A story glides out when marked Done */
+    .story.leaving {
+      opacity: 0;
+      transform: translateX(24px);
+      transition: opacity 200ms ease-out, transform 200ms ease-out,
+                  height 200ms ease-out 120ms, padding 200ms ease-out 120ms;
+      overflow: hidden;
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+
+    /* Finish line */
+    .complete {
+      margin-top: 32px;
+      padding: 40px 24px;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      animation: rise 300ms ease-out;
+    }
+    .complete[hidden] { display: none; }
+    .seal {
+      display: block;
+      margin: 0 auto 16px;
+    }
+    .seal circle { fill: var(--crimson); }
+    .seal path {
+      fill: none;
+      stroke: #fff;
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 40;
+      stroke-dashoffset: 40;
+      animation: tick 400ms ease-out 200ms forwards;
+    }
+    .complete h2 {
+      font-family: var(--serif);
       font-weight: 600;
+      font-size: clamp(24px, 5vw, 30px);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+    }
+    .complete h2:focus { outline: none; }
+    .complete p {
+      color: var(--slate);
+      margin: 0 0 24px;
+    }
+    .reset-btn {
+      min-height: 44px;
+      padding: 0 20px;
+      font: 600 11px/1 var(--sans);
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--ink);
-      background: var(--surface);
-      border: 1px solid var(--rule);
+      background: var(--canvas);
+      border: 1px solid var(--ink);
       border-radius: 3px;
-      padding: 4px 8px;
+      cursor: pointer;
     }
-    .tag .icon {
-      font-size: 12px;
-      letter-spacing: 0;
+    .reset-btn:hover {
+      background: var(--ink);
+      color: var(--canvas);
+    }
+    .reset-btn:focus-visible {
+      outline: 2px solid var(--crimson);
+      outline-offset: 2px;
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes tick {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+      }
     }
 
     /* Skipped: a minimal editorial footnote */
@@ -207,6 +309,16 @@
 
     <main>
       <ol class="stories" id="stories"></ol>
+
+      <section class="complete" id="complete" hidden aria-labelledby="complete-heading">
+        <svg class="seal" width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="30"/>
+          <path d="M20 33 l8 8 l16 -18"/>
+        </svg>
+        <h2 id="complete-heading" tabindex="-1">You're caught up on AI for December 1</h2>
+        <p>That's all five. See you tomorrow.</p>
+        <button type="button" class="reset-btn" id="reset-btn">Reset briefing</button>
+      </section>
     </main>
 
     <details class="skipped">
@@ -228,36 +340,31 @@
           id: "s1",
           kicker: "Tools",
           headline: "A free coding assistant now runs entirely on a laptop",
-          soWhat: "You can try AI code help on private projects without sending code to the cloud.",
-          tag: "tool"
+          soWhat: "You can try AI code help on private projects without sending code to the cloud."
         },
         {
           id: "s2",
           kicker: "Pricing",
           headline: "A major model provider halves the price of its mid-size model",
-          soWhat: "Side projects that felt too pricey to run every day may now fit a hobby budget.",
-          tag: "price"
+          soWhat: "Side projects that felt too pricey to run every day may now fit a hobby budget."
         },
         {
           id: "s3",
           kicker: "Workflow",
           headline: "Spreadsheet apps add an 'explain this formula' button",
-          soWhat: "Inheriting someone else's messy spreadsheet just got a lot less painful.",
-          tag: "workflow"
+          soWhat: "Inheriting someone else's messy spreadsheet just got a lot less painful."
         },
         {
           id: "s4",
           kicker: "AI Safety",
           headline: "Researchers show chatbots can be tricked by hidden text in web pages",
-          soWhat: "Be careful letting an AI assistant read and act on websites you don't trust.",
-          tag: "safety"
+          soWhat: "Be careful letting an AI assistant read and act on websites you don't trust."
         },
         {
           id: "s5",
           kicker: "Research",
           headline: "Small models are catching up on maths puzzles",
-          soWhat: "Not useful today, but cheap, capable models on your phone are getting closer.",
-          tag: "watch"
+          soWhat: "Not useful today, but cheap, capable models on your phone are getting closer."
         }
       ],
       skipped: [
@@ -268,24 +375,37 @@
       ]
     };
 
-    // The five action tags: a small icon plus an uppercase label, never colour alone.
-    const tags = {
-      tool:     { icon: "🛠️", label: "New tool to try" },
-      price:    { icon: "💸", label: "Price / access change" },
-      workflow: { icon: "⚠️", label: "Workflow shift" },
-      safety:   { icon: "🛡️", label: "AI safety" },
-      watch:    { icon: "👀", label: "Watch later" }
-    };
-
     const total = briefing.stories.length;
+    const storageKey = `daily-ai-signal:${briefing.date}:done`;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const list = document.getElementById("stories");
+    const complete = document.getElementById("complete");
+    const progressLabel = document.getElementById("progress-label");
+    const progressTrack = document.querySelector(".progress-track");
+    const progressFill = document.getElementById("progress-fill");
+
+    // Which stories are done, remembered in this browser so a refresh keeps your place.
+    function loadDone() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+        return new Set(saved.filter(id => briefing.stories.some(s => s.id === id)));
+      } catch {
+        return new Set();
+      }
+    }
+    function saveDone() {
+      try { localStorage.setItem(storageKey, JSON.stringify([...done])); } catch {}
+    }
+    let done = loadDone();
 
     document.getElementById("colophon").textContent =
       `Curated from ${briefing.storiesScanned} AI stories • ${total} that actually matter`;
 
-    const list = document.getElementById("stories");
-    for (const story of briefing.stories) {
+    function buildStory(story) {
       const li = document.createElement("li");
       li.className = "story";
+      li.dataset.id = story.id;
 
       const kicker = document.createElement("p");
       kicker.className = "kicker";
@@ -298,17 +418,78 @@
       soWhat.className = "so-what";
       soWhat.textContent = story.soWhat;
 
-      const tag = document.createElement("span");
-      tag.className = "tag";
-      const icon = document.createElement("span");
-      icon.className = "icon";
-      icon.setAttribute("aria-hidden", "true");
-      icon.textContent = tags[story.tag].icon;
-      tag.append(icon, tags[story.tag].label);
+      const doneBtn = document.createElement("button");
+      doneBtn.type = "button";
+      doneBtn.className = "done-btn";
+      doneBtn.textContent = "Done";
+      doneBtn.setAttribute("aria-label", `Mark as done: ${story.headline}`);
+      doneBtn.addEventListener("click", () => markDone(story.id, li));
 
-      li.append(kicker, h2, soWhat, tag);
-      list.append(li);
+      li.append(kicker, h2, soWhat, doneBtn);
+      return li;
     }
+
+    function updateProgress() {
+      const count = done.size;
+      progressLabel.textContent = `${count} of ${total} read`;
+      progressTrack.setAttribute("aria-valuenow", count);
+      progressFill.style.width = `${(count / total) * 100}%`;
+    }
+
+    function showComplete(moveFocus) {
+      complete.hidden = false;
+      if (moveFocus) document.getElementById("complete-heading").focus();
+    }
+
+    function render() {
+      list.replaceChildren(
+        ...briefing.stories.filter(s => !done.has(s.id)).map(buildStory)
+      );
+      complete.hidden = done.size < total;
+      updateProgress();
+    }
+
+    function markDone(id, li) {
+      if (done.has(id)) return;
+      done.add(id);
+      saveDone();
+      updateProgress();
+
+      // Keep keyboard users in place: focus moves to the next story's Done button.
+      const next = li.nextElementSibling || li.previousElementSibling;
+      const finished = done.size === total;
+
+      const removeRow = () => {
+        li.remove();
+        if (finished) {
+          showComplete(true);
+        } else if (next) {
+          next.querySelector(".done-btn").focus();
+        }
+      };
+
+      if (reduceMotion.matches) {
+        removeRow();
+        return;
+      }
+      // Glide out: fix the current height, then animate it to zero.
+      li.style.height = `${li.offsetHeight}px`;
+      li.offsetHeight; // apply the fixed height before animating
+      li.classList.add("leaving");
+      li.style.height = "0px";
+      setTimeout(removeRow, 340);
+    }
+
+    document.getElementById("reset-btn").addEventListener("click", () => {
+      done = new Set();
+      saveDone();
+      render();
+      const first = list.querySelector(".done-btn");
+      if (first) first.focus();
+      window.scrollTo({ top: 0, behavior: reduceMotion.matches ? "auto" : "smooth" });
+    });
+
+    render();
 
     const skippedList = document.getElementById("skipped");
     for (const item of briefing.skipped) {
@@ -322,8 +503,6 @@
       li.append(headline, why);
       skippedList.append(li);
     }
-
-    document.getElementById("progress-label").textContent = `0 of ${total} read`;
   </script>
 </body>
 </html>
