@@ -2,10 +2,10 @@
 // (editions/<id>/edition.json) and writes them to out/<id>/candidates.json
 // (for the drafting step) and out/<id>/candidates.md (for a person to read).
 //
-// Usage:  node scripts/collect-feeds.mjs [--edition breakfast] [--hours 24]
+// Usage:  node scripts/collect-feeds.mjs [--edition breakfast] [--hours 24] [--accumulate]
 // No packages to install.
 
-import { writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { loadEdition } from "./edition.mjs";
 
@@ -150,26 +150,52 @@ config.feeds.forEach((feed, i) => {
   feeds.push({ name: feed.name, url: feed.url, ok: true, itemsInFeed: r.value.total, undated: r.value.undated, inWindow: kept });
 });
 
-items.sort((a, b) => b.published.localeCompare(a.published));
+// --accumulate: keep a rolling pool (out/<id>/pool.json) across runs, so a weekly edition
+// sees the whole week even though most feeds only list their latest 10-20 items.
+const accumulate = process.argv.includes("--accumulate");
+const poolPath = join(outDir, "pool.json");
+let pool = items;
+if (accumulate) {
+  const saved = await readFile(poolPath, "utf8").then(JSON.parse, () => []);
+  for (const old of saved) {
+    const uk = urlKey(old.link);
+    const tk = titleKey(old.title);
+    if (seenUrls.has(uk) || seenTitles.has(tk) || new Date(old.published) < cutoff) continue;
+    seenUrls.add(uk);
+    seenTitles.add(tk);
+    pool.push(old);
+  }
+}
+pool.sort((a, b) => b.published.localeCompare(a.published));
+
+// maxItems (per feed, optional): keep only the newest N from a very busy source.
+const caps = new Map(config.feeds.filter(f => f.maxItems).map(f => [f.name, f.maxItems]));
+const perSource = new Map();
+const candidatesList = pool.filter(it => {
+  const n = (perSource.get(it.source) ?? 0) + 1;
+  perSource.set(it.source, n);
+  return !caps.has(it.source) || n <= caps.get(it.source);
+});
 
 const output = {
   generatedAt: now.toISOString(),
   windowHours,
   from: cutoff.toISOString(),
   feeds,
-  items
+  items: candidatesList
 };
 
 // ---------- Write ----------
 
 await mkdir(outDir, { recursive: true });
+if (accumulate) await writeFile(poolPath, JSON.stringify(pool, null, 2) + "\n", "utf8");
 await writeFile(join(outDir, "candidates.json"), JSON.stringify(output, null, 2) + "\n", "utf8");
 
 const london = d => new Date(d).toLocaleString("en-GB", { timeZone: "Europe/London", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 const md = [
   `# Candidate headlines: ${config.name}`,
   ``,
-  `${items.length} items from the last ${windowHours} hours (${london(cutoff)} to ${london(now)}, UK time).`,
+  `${candidatesList.length} items from the last ${windowHours} hours (${london(cutoff)} to ${london(now)}, UK time).`,
   ``,
   `## Feeds`,
   ``,
@@ -179,7 +205,7 @@ const md = [
   ``,
   `## Headlines (newest first)`,
   ``,
-  ...items.map(it =>
+  ...candidatesList.map(it =>
     `- **${it.title}** (${it.source}, ${it.sourceType}, ${london(it.published)})  \n  ${it.summary ? it.summary + "  \n  " : ""}${it.link}`
   ),
   ``
@@ -194,7 +220,8 @@ for (const f of feeds) {
     ? `  OK    ${f.name.padEnd(28)} ${String(f.inWindow).padStart(3)} in window (of ${f.itemsInFeed}${f.undated ? `, ${f.undated} undated` : ""})`
     : `  FAIL  ${f.name.padEnd(28)} ${f.error}`);
 }
-console.log(`${items.length} unique candidates written to out/${config.id}/candidates.json and candidates.md`);
+if (accumulate) console.log(`Pool: ${pool.length} headlines kept from this and earlier runs.`);
+console.log(`${candidatesList.length} unique candidates written to out/${config.id}/candidates.json and candidates.md`);
 
 // Fail loudly if too few feeds worked, so a scheduled run doesn't draft from scraps.
 const working = feeds.filter(f => f.ok).length;

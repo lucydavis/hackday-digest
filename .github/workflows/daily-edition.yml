@@ -8,29 +8,62 @@ name: Daily edition
 
 on:
   schedule:
-    # AI for Breakfast: 05:30 UTC = 05:30 UK time in winter, 06:30 in summer.
     # GitHub may start scheduled runs a little late at busy times.
+    # AI for Breakfast: daily at 05:30 UTC (05:30 UK time in winter, 06:30 in summer).
     - cron: "30 5 * * *"
+    # Safety Weekly: Fridays at 06:30 UTC (06:30 UK time in winter, 07:30 in summer).
+    - cron: "30 6 * * 5"
   workflow_dispatch: # the "Run workflow" button on the Actions tab
     inputs:
       edition:
         description: Which edition to draft
         type: choice
-        options: [breakfast]
+        options: [breakfast, safety]
         default: breakfast
 
 permissions:
   contents: write       # push the draft branch
   pull-requests: write  # open the pull request
 
+# The Friday 06:30 schedule drafts Safety Weekly; everything else defaults to AI for Breakfast.
 concurrency:
-  group: edition-${{ inputs.edition || 'breakfast' }}
+  group: edition-${{ inputs.edition || (github.event.schedule == '30 6 * * 5' && 'safety') || 'breakfast' }}
   cancel-in-progress: false
 
 env:
-  EDITION: ${{ inputs.edition || 'breakfast' }}
+  EDITION: ${{ inputs.edition || (github.event.schedule == '30 6 * * 5' && 'safety') || 'breakfast' }}
 
 jobs:
+  # Every morning, add the day's safety headlines to a rolling 7-day pool kept in the
+  # Actions cache (not published), so Friday's Safety Weekly sees the whole week.
+  # Free: no Claude API call.
+  collect-safety:
+    if: github.event_name == 'schedule' && github.event.schedule == '30 5 * * *'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Restore the safety pool
+        uses: actions/cache/restore@v4
+        with:
+          path: out/safety/pool.json
+          key: safety-pool-${{ github.run_id }}
+          restore-keys: safety-pool-
+
+      - name: Add today's safety headlines
+        run: node scripts/collect-feeds.mjs --edition safety --accumulate
+
+      - name: Save the safety pool
+        uses: actions/cache/save@v4
+        with:
+          path: out/safety/pool.json
+          key: safety-pool-${{ github.run_id }}
+
   draft:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -45,8 +78,22 @@ jobs:
       - name: Install
         run: npm ci
 
+      # Safety Weekly drafts from the week's pool of headlines (see the collect-safety job).
+      - name: Restore the safety pool
+        if: env.EDITION == 'safety'
+        uses: actions/cache/restore@v4
+        with:
+          path: out/safety/pool.json
+          key: safety-pool-${{ github.run_id }}
+          restore-keys: safety-pool-
+
       - name: Collect headlines
-        run: node scripts/collect-feeds.mjs --edition "$EDITION"
+        run: |
+          if [ "$EDITION" = safety ]; then
+            node scripts/collect-feeds.mjs --edition safety --accumulate
+          else
+            node scripts/collect-feeds.mjs --edition "$EDITION"
+          fi
 
       - name: Draft with Claude
         env:

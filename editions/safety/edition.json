@@ -1,0 +1,67 @@
+{
+  "name": "AI for Breakfast: Safety Weekly",
+  "output": "briefing-safety.json",
+  "stories": 5,
+  "skipped": 3,
+  "shortlist": 10,
+  "windowHours": 174,
+  "kickers": "Research, Evaluations, Incidents, Policy, Security, Governance, Interpretability",
+  "feeds": [
+    { "name": "UK AI Security Institute", "type": "official", "url": "https://www.gov.uk/government/organisations/ai-security-institute.atom" },
+    {
+      "name": "EU digital policy",
+      "type": "official",
+      "url": "https://digital-strategy.ec.europa.eu/en/rss.xml",
+      "onlyIfMatches": "\\b(AI|A\\.I\\.|artificial intelligence|AI Act|AI Office)\\b"
+    },
+    {
+      "name": "NIST",
+      "type": "official",
+      "url": "https://www.nist.gov/news-events/news/rss.xml",
+      "onlyIfMatches": "\\b(AI|A\\.I\\.|artificial intelligence|CAISI)\\b"
+    },
+    {
+      "name": "OpenAI News",
+      "type": "official",
+      "url": "https://openai.com/news/rss.xml",
+      "onlyIfMatches": "\\b(safety|safe|alignment|misalign\\w*|jailbreak\\w*|red[- ]team\\w*|interpretab\\w*|evaluations?|evals|preparedness|misuse|deception|deceptive|guardrails?|oversight|monitor\\w*|bio(security|risk)|cyber\\w*|risks?)\\b"
+    },
+    {
+      "name": "Google DeepMind",
+      "type": "official",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "onlyIfMatches": "\\b(safety|safe|alignment|misalign\\w*|jailbreak\\w*|red[- ]team\\w*|interpretab\\w*|evaluations?|evals|frontier safety|misuse|deception|deceptive|responsib\\w*|security|risks?)\\b"
+    },
+
+    { "name": "METR", "type": "research", "url": "https://metr.org/feed.xml" },
+    { "name": "Redwood Research", "type": "research", "url": "https://blog.redwoodresearch.org/feed" },
+    { "name": "Alignment Forum", "type": "research", "url": "https://www.alignmentforum.org/feed.xml" },
+    { "name": "CSET Georgetown", "type": "policy", "url": "https://cset.georgetown.edu/feed/" },
+    { "name": "AI Incident Database", "type": "incidents", "url": "https://incidentdatabase.ai/rss.xml", "maxItems": 8 },
+
+    {
+      "name": "TechCrunch AI",
+      "type": "outlet",
+      "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "onlyIfMatches": "\\b(safety|alignment|jailbreak\\w*|red[- ]team\\w*|interpretab\\w*|misuse|deepfakes?|deception|guardrails?|regulat\\w*|AI Act|lawsuit|oversight|security|risks?|incident|harm\\w*)\\b"
+    },
+    {
+      "name": "MIT Technology Review AI",
+      "type": "outlet",
+      "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
+      "onlyIfMatches": "\\b(safety|alignment|jailbreak\\w*|red[- ]team\\w*|interpretab\\w*|misuse|deepfakes?|deception|guardrails?|regulat\\w*|AI Act|oversight|security|encryption|risks?|incident|harm\\w*)\\b"
+    },
+    {
+      "name": "Wired AI",
+      "type": "outlet",
+      "url": "https://www.wired.com/feed/tag/ai/latest/rss",
+      "onlyIfMatches": "\\b(safety|alignment|jailbreak\\w*|red[- ]team\\w*|interpretab\\w*|misuse|deepfakes?|deception|guardrails?|regulat\\w*|AI Act|oversight|security|encryption|risks?|incident|harm\\w*)\\b"
+    },
+    {
+      "name": "Ars Technica AI",
+      "type": "outlet",
+      "url": "https://arstechnica.com/ai/feed/",
+      "onlyIfMatches": "\\b(safety|alignment|jailbreak\\w*|red[- ]team\\w*|interpretab\\w*|misuse|deepfakes?|deception|guardrails?|regulat\\w*|AI Act|oversight|security|risks?|incident|harm\\w*|slop)\\b"
+    }
+  ]
+}

@@ -47,6 +47,30 @@
       letter-spacing: -0.02em;
       margin: 0 0 10px;
     }
+    .masthead-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px 16px;
+    }
+    .edition-link {
+      font: 600 11px/1 var(--sans);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      text-decoration: none;
+      padding: 12px 0;
+    }
+    .edition-link:hover { text-decoration: underline; }
+    .edition-link:focus-visible { outline: 2px solid var(--crimson); outline-offset: 2px; }
+    .edition-name {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 22px;
+      color: var(--crimson);
+      margin: -4px 0 10px;
+    }
     .edition {
       font-size: 11px;
       font-weight: 600;
@@ -444,7 +468,11 @@
 <body>
   <div class="column">
     <header class="masthead">
-      <h1>AI for Breakfast</h1>
+      <div class="masthead-top">
+        <h1>AI for Breakfast</h1>
+        <a class="edition-link" id="edition-link" href="./?edition=safety">Safety Weekly →</a>
+      </div>
+      <p class="edition-name" id="edition-name" hidden></p>
       <p class="edition" id="edition"></p>
     </header>
 
@@ -470,32 +498,75 @@
           <path d="M20 33 l8 8 l16 -18"/>
         </svg>
         <h2 id="complete-heading" tabindex="-1">You're caught up</h2>
-        <p>That's all five. See you tomorrow.</p>
+        <p id="complete-sub">That's all five. See you tomorrow.</p>
         <button type="button" class="reset-btn" id="reset-btn">Reset briefing</button>
       </section>
     </main>
 
     <details class="skipped">
-      <summary>Skipped today: hype &amp; fluff</summary>
+      <summary id="skipped-label">Skipped today: hype &amp; fluff</summary>
       <ul id="skipped"></ul>
     </details>
 
   </div>
 
   <script type="module">
-    // Today's edition lives in briefing.json, so a new day only means a new data file.
+    // Two editions share this page: the daily AI for Breakfast (briefing.json) and
+    // the weekly Safety Weekly (briefing-safety.json, opened with ?edition=safety or /safety/).
+    const EDITIONS = {
+      breakfast: {
+        file: "briefing.json",
+        name: "",
+        title: "AI for Breakfast",
+        storagePrefix: "daily-ai-signal",
+        link: { href: "./?edition=safety", text: "Safety Weekly →" },
+        dateLine: f => [f({ weekday: "long" }), f({ day: "numeric" }), f({ month: "long" }), f({ year: "numeric" })].join(" "),
+        caughtUp: f => `You're caught up on AI for ${f({ month: "long" })} ${f({ day: "numeric" })}`,
+        signOff: "See you tomorrow.",
+        missing: "Today's briefing couldn't load. Please refresh the page."
+      },
+      safety: {
+        file: "briefing-safety.json",
+        name: "Safety Weekly",
+        title: "AI for Breakfast: Safety Weekly",
+        storagePrefix: "ai-for-breakfast-safety",
+        link: { href: "./", text: "← Daily edition" },
+        dateLine: f => `Week to ${f({ weekday: "long" })} ${f({ day: "numeric" })} ${f({ month: "long" })} ${f({ year: "numeric" })}`,
+        caughtUp: () => "You're caught up on AI safety this week",
+        signOff: "See you next Friday.",
+        skippedLabel: "Skipped this week: hype & doom",
+        missing: "The first Safety Weekly arrives on Friday morning. Until then, enjoy the daily edition."
+      }
+    };
+    const editionId = new URLSearchParams(location.search).get("edition") === "safety" ? "safety" : "breakfast";
+    const ed = EDITIONS[editionId];
+
+    const link = document.getElementById("edition-link");
+    link.href = ed.link.href;
+    link.textContent = ed.link.text;
+    if (ed.name) {
+      const nameEl = document.getElementById("edition-name");
+      nameEl.textContent = ed.name;
+      nameEl.hidden = false;
+    }
+    document.title = ed.title;
+    if (ed.skippedLabel) document.getElementById("skipped-label").textContent = ed.skippedLabel;
+
+    // The edition's stories live in its data file, so a new edition only means a new file.
     const briefing = await loadBriefing();
 
     async function loadBriefing() {
       try {
-        const res = await fetch("briefing.json", { cache: "no-cache" });
+        const res = await fetch(ed.file, { cache: "no-cache" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         return await res.json();
       } catch (err) {
         const msg = document.createElement("p");
         msg.className = "load-error";
-        msg.textContent = "Today's briefing couldn't load. Please refresh the page.";
+        msg.textContent = ed.missing;
         document.querySelector("main").prepend(msg);
+        document.querySelector(".sticky").hidden = true;
+        document.querySelector(".skipped").hidden = true;
         throw err;
       }
     }
@@ -504,19 +575,14 @@
     const editionDate = new Date(`${briefing.date}T00:00:00Z`);
     const formatDate = opts =>
       new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", ...opts }).format(editionDate);
-    // Built piece by piece so it reads "Tuesday 1 December 2026" in every browser.
-    document.getElementById("edition").textContent = [
-      formatDate({ weekday: "long" }),
-      formatDate({ day: "numeric" }),
-      formatDate({ month: "long" }),
-      formatDate({ year: "numeric" })
-    ].join(" ");
-    document.getElementById("complete-heading").textContent =
-      `You're caught up on AI for ${formatDate({ month: "long" })} ${formatDate({ day: "numeric" })}`;
-    document.title = `AI for Breakfast — ${formatDate({ day: "numeric", month: "long", year: "numeric" })}`;
+    document.getElementById("edition").textContent = ed.dateLine(formatDate);
+    document.getElementById("complete-heading").textContent = ed.caughtUp(formatDate);
+    document.title = `${ed.title} — ${formatDate({ day: "numeric", month: "long", year: "numeric" })}`;
 
     const total = briefing.stories.length;
-    const storageKey = `daily-ai-signal:${briefing.date}:done`;
+    const NUMBER_WORDS = ["none", "one", "two", "three", "four", "five", "six", "seven", "eight"];
+    document.getElementById("complete-sub").textContent = `That's all ${NUMBER_WORDS[total] ?? total}. ${ed.signOff}`;
+    const storageKey = `${ed.storagePrefix}:${briefing.date}:done`;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const list = document.getElementById("stories");

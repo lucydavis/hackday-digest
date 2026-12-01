@@ -163,7 +163,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     storyCount: profile.stories,
     skippedCount: profile.skipped,
     candidates: candidatesPath ? await readJson(candidatesPath) : undefined,
-    previous: previousPath ? await readJson(previousPath) : undefined,
+    // A first edition has no previous file yet; that's fine.
+    previous: previousPath ? await readJson(previousPath).catch(() => undefined) : undefined,
     links: flag("--links"),
     date: option("--date")
   });

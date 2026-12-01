@@ -37,7 +37,8 @@ const SKIPPED_COUNT = edition_.skipped;
 const ARTICLES_PER_STORY = 2;
 
 const candidates = JSON.parse(await readFile(join(outDir, "candidates.json"), "utf8"));
-const previous = JSON.parse(await readFile(edition_.outputPath, "utf8"));
+// The previous edition (if there is one yet) helps avoid repeating stories.
+const previous = await readFile(edition_.outputPath, "utf8").then(JSON.parse, () => null);
 
 // The edition date is today in the UK.
 const ukDate = d => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/London", year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
@@ -54,16 +55,17 @@ if (candidates.items.length < 8) {
 
 const AUDIENCE = edition_.brief; // editions/<id>/brief.md
 
-const prevList = previous.stories.map(s => `- ${s.headline}`).join("\n");
+const prevSection = previous
+  ? `Previous edition (${previous.date}):\n${previous.stories.map(s => `- ${s.headline}`).join("\n")}`
+  : "Previous edition: none (this is the first edition).";
 const candidateList = candidates.items
   .map((c, i) => `[${i}] ${c.title}\n    ${c.source} (${c.sourceType}), ${ukTime(c.published)}${c.summary ? `\n    ${c.summary}` : ""}`)
   .join("\n");
 const context = `Today is ${longDate}.
 
-Previous edition (${previous.date}):
-${prevList}
+${prevSection}
 
-Today's ${candidates.items.length} collected headlines (newest first, UK times). Sources are referred to by the number in square brackets:
+The ${candidates.items.length} headlines collected for this edition (newest first, UK times). Sources are referred to by the number in square brackets:
 ${candidateList}`;
 
 // ---------- Pass 1: shortlist and group ----------
