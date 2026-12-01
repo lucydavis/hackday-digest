@@ -1,122 +1,114 @@
 {
   "date": "2026-12-01",
-  "storiesScanned": 21,
+  "storiesScanned": 46,
   "stories": [
     {
       "id": "s1",
-      "kicker": "Pricing",
-      "headline": "Google doubles the price of Gemini 4 Argon for developers from today",
-      "soWhat": "If your app or automation runs on Gemini 4 Argon, the same work now costs twice as much.",
-      "whatHappened": "Gemini 4 Argon launched with a low introductory price that ended on 30 November. From 1 December, Google charges developers $4 per million tokens (small chunks of text) sent in and $20 per million tokens the model writes back, double the old rates.",
-      "whyItMatters": "Anyone building on Argon will see their bill double overnight without changing a thing. This is the price developers pay to build with the model, not the cost of the Gemini app, so check your usage this week if you have a paid project.",
-      "deepDive": "A token is a chunk of text, roughly three-quarters of a word. Google counts the model's hidden \"thinking\" as output, so long reasoning answers cost more than they look. Cheaper bulk (\"batch\") processing doubled too, from $1 to $2 per million input tokens. Some news reports mention other Gemini models changing as well, so confirm the model you use on Google's own pricing page.",
+      "kicker": "AI Safety",
+      "headline": "Anthropic's cryptography research looks less alarming than rumoured",
+      "soWhat": "Don't change your encryption today, but note that quantum-resistant security is moving, and watch for Anthropic's full details.",
+      "whatHappened": "After days of speculation among AI and security researchers, Anthropic has published new breakthroughs in a form of cryptography. It could matter for algorithms meant to protect data from attacks run on quantum computers, which are a different, still emerging kind of machine. Wired, writing on 30 November, said the work appears to affect systems that could power post-quantum cryptography (encryption built to resist quantum computers), not the encryption widely used today.",
+      "whyItMatters": "Rumours had suggested a frontier lab had found something that could break encryption. Both MIT Technology Review and Wired say that looks overblown. If you handle sensitive data, the sensible reading is that nothing in use today has been shown to be broken, but the groundwork for future quantum-resistant security is shifting.",
+      "deepDive": "The reporting stresses that the research seems to concern the building blocks of post-quantum cryptography rather than the encryption protecting today's web traffic and stored data. The headlines don't give technical detail, so judge the exact implications only once the full paper is read by independent cryptographers. For builders, the practical step is to keep following guidance from security standards bodies and not act on social media rumours.",
       "sources": [
         {
-          "label": "Google: Gemini API pricing",
-          "url": "https://ai.google.dev/gemini-api/docs/pricing"
+          "label": "MIT Technology Review",
+          "url": "https://www.technologyreview.com/2026/12/01/1150237/anthropics-bombshell-cryptography-breakthrough-is-kind-of-fine-actually/"
         },
         {
-          "label": "Tech Times",
-          "url": "https://www.techtimes.com/articles/331799/20261130/google-gemini-api-price-increase-tuesday-puts-gemini-4-argon-carbons-4-20-neon-costs-25-less.htm"
+          "label": "Wired",
+          "url": "https://www.wired.com/story/anthropic-lattice-post-quantum-encryption-research/"
+        },
+        {
+          "label": "MIT Technology Review",
+          "url": "https://www.technologyreview.com/2026/11/30/1150115/explain-ai-potential-threat-encryption/"
         }
       ]
     },
     {
       "id": "s2",
-      "kicker": "Tools",
-      "headline": "Amazon launches Docs, Sheets and Slides where an AI edits alongside you",
-      "soWhat": "A new rival to Microsoft 365 and Google Workspace, built around an AI co-editor rather than a chat sidebar.",
-      "whatHappened": "On 30 November, Amazon Web Services announced Quick Docs, Quick Sheets and Quick Slides. They sit inside AWS Quick, Amazon's AI workspace, and let an AI helper draft text, update numbers and leave comments in the same file you're working on.",
-      "whyItMatters": "It shows where office software is heading: the AI works in the document with its own cursor, and its changes appear as tracked edits you can accept or reject. If your workplace already pays for AWS Quick, the apps come at no extra cost.",
-      "deepDive": "Quick Docs opens as a preview in December in five regions, including Europe (London) and Europe (Ireland). Sheets and Slides follow in January 2027. Administrators request access through a form. AWS Quick starts at $20 per user per month, and Quick Sheets supports more than 500 spreadsheet functions and pivot tables.",
+      "kicker": "Privacy",
+      "headline": "Google adds opt-out from AI training for Search, Maps and Shopping history",
+      "soWhat": "Check your Google account settings today and decide whether you want your history used to train AI.",
+      "whatHappened": "On 30 November, Google announced a new model training control for Search Services History. It lets you opt out of AI training while keeping your Search, Maps and Shopping history. TechCrunch reports that Google has backtracked on a controversial AI training policy after criticism from consumer advocates and a law firm's investigation.",
+      "whyItMatters": "If you or your users rely on Google services, this decides whether personal activity can feed AI training. It also shows that public pressure can change how a big company treats training data, which is useful if you are writing your own data policies.",
+      "deepDive": "Google's post tells people to update their setting, so the control has to be used actively; the headlines don't say what the default is or whether the change applies everywhere. TechCrunch links the reversal to the consumer advocates and law firm criticism, though it does not say what the investigation found. If you advise clients or colleagues on privacy, it is worth walking them through the setting rather than assuming it is already on or off.",
       "sources": [
         {
-          "label": "Amazon announcement",
-          "url": "https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work"
-        },
-        {
-          "label": "AWS: Quick Docs preview",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-docs-preview/"
+          "label": "Google AI",
+          "url": "https://blog.google/products-and-platforms/products/search/search-services-history-controls/"
         },
         {
           "label": "TechCrunch",
-          "url": "https://techcrunch.com/2026/11/30/amazon-launches-ai-native-docs-sheets-and-slides-to-challenge-microsoft-and-google/"
+          "url": "https://techcrunch.com/2026/11/30/google-backtracks-on-controversial-ai-training-policy/"
         }
       ]
     },
     {
       "id": "s3",
-      "kicker": "AI Safety",
-      "headline": "Anthropic delays training its next Claude model to shore up security",
-      "soWhat": "A leading AI lab is deliberately slowing down, and calling for laws to make others do the same.",
-      "whatHappened": "In an essay published on 30 November, Anthropic's chief executive, Dario Amodei, said the company will start training its next major model in January instead of November, a delay of at least six weeks. Anthropic says no safety or security incident prompted it.",
-      "whyItMatters": "It's rare for a top AI company to slow itself down on purpose. The extra time is meant to tighten security around the model and make it more reliable at behaving as intended. Nothing changes for the Claude models people already use.",
-      "deepDive": "Anthropic also set itself a new rule: for 14 days after training a model that's more capable than anything before, it won't use that model to help build the next one. Amodei admits that's far shorter than the 60 to 90 days he wants written into law. Critics quoted by TechCrunch say the company's lobbying tells a different story, so treat this as one company's stated plan, not an industry-wide change.",
+      "kicker": "Policy",
+      "headline": "OpenAI echoes Anthropic's call to pace AI, but offers no enforcement",
+      "soWhat": "Watch for actual legislation; so far the proposals are statements, and the details that matter are missing.",
+      "whatHappened": "On 30 November, Anthropic's Dario Amodei proposed laws to pace AI development at the frontier, meaning the most capable models. A few hours later, OpenAI's Sam Altman and Greg Brockman called for limits on superintelligence (AI far beyond human ability), but suggested no government role and no enforcement. TechCrunch adds that critics say Anthropic's lobbying and a leaked draft bill tell a different story.",
+      "whyItMatters": "If rules to slow frontier AI become law, they could affect which models you can build on and how quickly new versions arrive. The two companies are not saying the same thing: one wants laws, the other has offered limits without a mechanism. Treat both as signals, not settled rules.",
+      "deepDive": "TechCrunch notes that Anthropic has delayed pretraining its next model by six weeks, a story we covered in the previous edition. The new element is the push for legislation and OpenAI's response. The summaries do not describe what the draft bill contains, and critics question Anthropic's motives, so wait for the actual text and for independent analysis before changing any plans.",
       "sources": [
         {
           "label": "TechCrunch",
-          "url": "https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/"
+          "url": "https://techcrunch.com/2026/11/30/openai-echoes-anthropics-call-to-pace-ai-minus-the-details/"
         },
         {
-          "label": "Android Authority",
-          "url": "https://www.androidauthority.com/anthropic-claude-model-delay-six-weeks-3741590/"
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/11/30/anthropic-delays-its-next-ai-model-as-amodei-calls-for-laws-to-slow-the-frontier/"
         }
       ]
     },
     {
       "id": "s4",
-      "kicker": "Access",
-      "headline": "Siri's AI answers now draw on the BBC, AP, CNN and 18 other news groups",
-      "soWhat": "Ask Siri about the news and answers should now come with links back to the original reporting.",
-      "whatHappened": "Apple named 21 news publishing groups whose past and live reporting now feeds into answers from Siri's new AI features. They include the Associated Press, the BBC, CNN and The Guardian.",
-      "whyItMatters": "AI answers about current events are often out of date or simply wrong. Basing them on named news outlets, with links you can tap, makes it much easier to check where an answer came from.",
-      "deepDive": "Apple hasn't said what it pays publishers, and it hasn't published evidence that answers are more accurate. The Siri AI features are still in beta, and reports say they haven't launched in Germany or the rest of the EU yet. Apple says more regional publishers will join.",
+      "kicker": "Tools",
+      "headline": "Nvidia announces Model Risk Bench for assessing AI model safety risks",
+      "soWhat": "If you ship models to customers, look at Model Risk Bench as a way to test risks and mitigations.",
+      "whatHappened": "Nvidia has introduced Model Risk Bench, a suite for helping developers and enterprises assess the risks of AI models and evaluate possible mitigations. It builds on joint risk-management and evaluation work with Microsoft, plus contributions from the wider ecosystem.",
+      "whyItMatters": "Most teams check model safety with ad hoc tests. A shared suite backed by two large companies could give you a more consistent way to compare models and show customers or auditors what you checked. It is worth a look before you build your own evaluation setup from scratch.",
+      "deepDive": "Nvidia's announcement, as summarised, doesn't say which risks the suite covers, how it is licensed, or when and how developers can get it. Check those points before building it into your workflow. It is also an official announcement with no independent coverage yet, so real-world usefulness is untested. The Microsoft collaboration suggests some cross-industry buy-in, but that is not the same as a proven standard.",
       "sources": [
         {
-          "label": "iMore",
-          "url": "https://www.imore.com/apple/siri-ais-news-partnerships-include-ap-and-bbc-apple-promises-more-accurate-answers-with-links-to-the-original-reporting"
-        },
-        {
-          "label": "PPC Land",
-          "url": "https://ppc.land/apple-names-21-news-partners-for-siri-ai-answers-but-not-the-terms/"
+          "label": "NVIDIA",
+          "url": "https://blogs.nvidia.com/blog/open-model-risk-management-framework/"
         }
       ]
     },
     {
       "id": "s5",
-      "kicker": "Open Models",
-      "headline": "Nvidia announces Nemotron 4, a family of AI models anyone can download",
-      "soWhat": "Nothing to try yet, but a strong open alternative for coding help arrives early next year.",
-      "whatHappened": "Nvidia, best known for the chips that run AI, announced Nemotron 4 on 1 December. It's a family of three AI models built for coding and for agents, AIs that carry out multi-step tasks for you. The first, called Super, is due in early 2027.",
-      "whyItMatters": "Open models can be downloaded and run on your own computers, so you aren't tied to one company's service or prices. A strong new open family keeps pressure on the paid services.",
-      "deepDive": "The family comes in three sizes: Ultra for complex planning, Super for agents, and Lightning, the cheapest, for high-volume routine work. The first model is being built with Mistral AI through Nvidia's Nemotron Coalition of AI labs. Nvidia hasn't published test results or pricing yet, so wait for independent comparisons.",
+      "kicker": "Platforms",
+      "headline": "Valve cancels February's Steam Next Fest as game submissions flood in",
+      "soWhat": "If you planned a Steam showcase for February, make a backup plan and watch for Valve's next steps.",
+      "whatHappened": "On 30 November, Ars Technica reported that Valve has cancelled February's Steam Next Fest. The headline blames AI slop, meaning low-quality AI-generated content. Ars says Valve's review process can't keep up with what it calls \"the recent substantial increase in games.\"",
+      "whyItMatters": "Cheap AI tools make it easier to ship games, and the review queue at a major storefront is now struggling with the volume. Developers who were counting on that event for visibility lose a promotion slot. It is also an early example of AI-generated volume overwhelming human moderation.",
+      "deepDive": "The summary only quotes Valve on the surge in games; it does not give figures, say how much of it is AI-generated, or say whether the event will return. Treat the AI-slop framing as Ars Technica's, not a detailed Valve statement. Independent developers should look for official Steam guidance on alternative ways to get games seen, and be ready for tighter review rules.",
       "sources": [
         {
-          "label": "CNBC",
-          "url": "https://www.cnbc.com/2026/12/01/nvidia-nemotron-4-open-models.html"
-        },
-        {
-          "label": "Nvidia: Nemotron Coalition",
-          "url": "https://nvidianews.nvidia.com/news/nvidia-launches-nemotron-coalition-of-leading-global-ai-labs-to-advance-open-frontier-models"
+          "label": "Ars Technica",
+          "url": "https://arstechnica.com/gaming/2026/11/valve-cancels-its-next-steam-next-fest-amid-a-glut-of-ai-aided-demos/"
         }
       ]
     }
   ],
   "skipped": [
     {
-      "headline": "\"Anthropic's AI cracks encryption\"",
-      "why": "Overblown. Researchers told NPR the attack is theoretical, impractical, and doesn't affect the RSA encryption most websites use.",
-      "url": "https://wnyc.org/npr/nx-s1-6058206"
+      "headline": "Next-gen CPU startup Nuvacore hits $2.2B valuation",
+      "why": "Big valuation, but nothing you can use or do differently.",
+      "url": "https://techcrunch.com/2026/11/30/next-gen-cpu-startup-nuvacore-hits-2-2b-valuation/"
     },
     {
-      "headline": "OpenAI countersues Apple in trade secrets fight",
-      "why": "A legal battle over hardware. Nothing changes for anyone using either company's products.",
-      "url": "https://www.cnn.com/2026/11/27/tech/openai-apple-countersuit"
+      "headline": "Aries Global gets $500M from General Catalyst to buy and overhaul software firms with AI",
+      "why": "Funding news about deal-making, with no tool or change for builders.",
+      "url": "https://techcrunch.com/2026/12/01/ai-rollup-startup-aries-global-lands-500m-in-non-dilutive-funding-from-general-catalyst/"
     },
     {
-      "headline": "ChatGPT turns four as Sam Altman calls for AI safeguards",
-      "why": "Anniversary remarks, with nothing new to act on.",
-      "url": "https://businesstoday.in/amp/technology/news/story/chatgpt-turns-4-sam-altman-warns-ai-progress-needs-safeguards-to-keep-humans-in-control-570452-2026-12-01"
+      "headline": "Blade Runner 2099 deliberately avoids AI for its look",
+      "why": "Entertainment piece that only touches on AI.",
+      "url": "https://www.wired.com/story/blade-runner-2099-behind-the-scenes/"
     }
   ]
 }
