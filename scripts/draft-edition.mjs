@@ -40,7 +40,7 @@ const SYSTEM = `You are the editor of "The Daily AI Signal", a 3-minute daily br
 Choosing stories
 - Pick the 5 developments that matter most to a builder today: new tools to try, price or access changes, workflow shifts, AI safety news, and important things to watch.
 - Skip hype, funding rounds and valuations, listicles, opinion pieces, sponsored or "partner" content, entertainment pieces that only mention AI, and minor product posts, unless there is something concrete the reader can do.
-- Strongly prefer stories covered by two or more of the headlines (ideally an official source plus an independent outlet). Use every headline that covers the story as a source.
+- Strongly prefer stories covered by two or more different outlets (ideally an official source plus an independent outlet). Two headlines from the same outlet count as one source. Use every headline that covers the story as a source.
 - Do not repeat a story from the previous edition unless there is a significant new development, and say so in editorNotes if you do.
 
 Accuracy
@@ -63,7 +63,8 @@ Skipped headlines
 
 Editor notes (for the human editor only; never published)
 - You are made by Anthropic. If any chosen story is about Anthropic, say so, so the editor can judge it independently.
-- Flag any story backed by only one headline, anything you were unsure about, and anything that needs checking before publishing.
+- Flag any story backed by only one outlet, anything you were unsure about, and anything that needs checking before publishing.
+- Don't comment on the output format or source numbers; they are handled automatically.
 
 Sources are given by the number in square brackets before each headline.`;
 
@@ -202,6 +203,10 @@ try {
 // ---------- Build the edition ----------
 
 const shortName = source => source.replace(/ (AI|blog|News|Newsroom)$/i, "").replace(/ Machine Learning blog$/i, "");
+const shortTitle = title => {
+  const words = title.split(/\s+/);
+  return words.length <= 6 ? title : `${words.slice(0, 6).join(" ")}…`;
+};
 const candidateAt = id => {
   const c = candidates.items[id];
   if (!c) throw new Error(`The draft cited source [${id}], which doesn't exist.`);
@@ -213,10 +218,13 @@ const edition = {
   storiesScanned: candidates.items.length,
   stories: draft.stories.map((s, i) => {
     const seen = new Set();
-    const sources = s.sourceIds
-      .filter(id => !seen.has(id) && seen.add(id))
-      .map(candidateAt)
-      .map(c => ({ label: shortName(c.source), url: c.link }));
+    const picked = s.sourceIds.filter(id => !seen.has(id) && seen.add(id)).map(candidateAt);
+    // If one outlet appears twice, add a short title so readers can tell the links apart.
+    const nameCount = picked.reduce((m, c) => m.set(c.source, (m.get(c.source) ?? 0) + 1), new Map());
+    const sources = picked.map(c => ({
+      label: nameCount.get(c.source) > 1 ? `${shortName(c.source)}: ${shortTitle(c.title)}` : shortName(c.source),
+      url: c.link
+    }));
     return {
       id: `s${i + 1}`,
       kicker: s.kicker,

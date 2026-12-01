@@ -58,8 +58,12 @@ export async function checkEdition(edition, { candidates, previous, links, date 
     if (isText(s.kicker) && s.kicker.length > 20) warn(`${name}: kicker is long ("${s.kicker}")`);
 
     const sources = Array.isArray(s.sources) ? s.sources : [];
+    // Two links from the same outlet are one source, not two.
+    const outlets = new Set(sources.filter(src => isUrl(src.url)).map(src => outletOf(src.url)));
     if (sources.length === 0) err(`${name}: needs at least one source`);
-    else if (sources.length === 1) warn(`${name}: only one source; check it before publishing`);
+    else if (outlets.size === 1) {
+      warn(`${name}: only one outlet (${[...outlets][0]})${sources.length > 1 ? ` across ${sources.length} links` : ""}; check it before publishing`);
+    }
     sources.forEach(src => {
       if (!isText(src.label)) err(`${name}: a source is missing its label`);
       if (!isUrl(src.url)) err(`${name}: source link is not a web address (${src.url})`);
@@ -120,6 +124,13 @@ function normaliseUrl(link) {
   } catch {
     return String(link);
   }
+}
+
+// The outlet behind a link, e.g. "techcrunch.com" (subdomains like blogs.nvidia.com count as nvidia.com).
+function outletOf(link) {
+  const parts = new URL(link).hostname.replace(/^www\./, "").split(".");
+  const twoPartSuffix = /^(co|com|org|gov|ac)\.[a-z]{2}$/.test(parts.slice(-2).join("."));
+  return parts.slice(twoPartSuffix ? -3 : -2).join(".");
 }
 
 function words(text) {

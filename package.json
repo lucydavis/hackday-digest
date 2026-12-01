@@ -4,7 +4,7 @@
   "description": "The Daily AI Signal: a 3-minute AI briefing published on GitHub Pages.",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=24"
   },
   "scripts": {
     "collect": "node scripts/collect-feeds.mjs",
