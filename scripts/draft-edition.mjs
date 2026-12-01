@@ -48,7 +48,7 @@ if (candidates.items.length < 8) {
 
 // ---------- Shared editorial brief ----------
 
-const AUDIENCE = `"The Daily AI Signal" is a 3-minute daily briefing for busy builders and AI enthusiasts who know the basics of AI but hate jargon, hype and fluff. Each edition has exactly 5 stories, chosen because the reader can act on them or should know about them today, plus 3 headlines deliberately skipped.
+const AUDIENCE = `"AI for Breakfast" is a 3-minute daily briefing for busy builders and AI enthusiasts who know the basics of AI but hate jargon, hype and fluff. Each edition has exactly 5 stories, chosen because the reader can act on them or should know about them today, plus 3 headlines deliberately skipped.
 
 What makes a story worth including
 - New tools to try, price or access changes, workflow shifts, AI safety news, and important things to watch.
@@ -337,7 +337,7 @@ const edition = {
 const cost = (usageTotal.input_tokens * PRICE.input + usageTotal.output_tokens * PRICE.output) / 1e6;
 const unread = articleReport.filter(a => !a.ok);
 const preview = [
-  `## The Daily AI Signal: draft for ${editionDate}`,
+  `## AI for Breakfast: draft for ${editionDate}`,
   ``,
   `Drafted by ${modelUsed} from ${candidates.items.length} collected headlines${articleReport.length ? `, reading ${articleReport.length - unread.length} of ${articleReport.length} shortlisted articles` : ""}. Merge to publish; edit \`briefing.json\` in this pull request to change anything; close it to keep the current edition.`,
   ``,

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Daily AI Signal</title>
+  <title>AI for Breakfast</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
@@ -444,7 +444,7 @@
 <body>
   <div class="column">
     <header class="masthead">
-      <h1>The Daily AI Signal</h1>
+      <h1>AI for Breakfast</h1>
       <p class="edition" id="edition"></p>
     </header>
 
@@ -513,7 +513,7 @@
     ].join(" ");
     document.getElementById("complete-heading").textContent =
       `You're caught up on AI for ${formatDate({ month: "long" })} ${formatDate({ day: "numeric" })}`;
-    document.title = `The Daily AI Signal — ${formatDate({ day: "numeric", month: "long", year: "numeric" })}`;
+    document.title = `AI for Breakfast — ${formatDate({ day: "numeric", month: "long", year: "numeric" })}`;
 
     const total = briefing.stories.length;
     const storageKey = `daily-ai-signal:${briefing.date}:done`;

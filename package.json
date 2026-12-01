@@ -1,7 +1,7 @@
 {
   "name": "hackday-digest",
   "private": true,
-  "description": "The Daily AI Signal: a 3-minute AI briefing published on GitHub Pages.",
+  "description": "AI for Breakfast: a 3-minute AI briefing published on GitHub Pages.",
   "type": "module",
   "engines": {
     "node": ">=24"
