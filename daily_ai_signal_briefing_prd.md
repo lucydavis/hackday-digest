@@ -1,5 +1,7 @@
 # Product Requirements Document: Daily AI Signal Briefing
 
+*Status: v1 live at [lucydavis.github.io/hackday-digest](https://lucydavis.github.io/hackday-digest/) · Last updated: Tuesday 1 December 2026 · Changes since the agreed draft are recorded in the [Decision Log](#10-decision-log).*
+
 ## 1. The User, Problem & Desired Outcome
 
 * **Primary User:** Busy builder/enthusiast who wants high-signal AI updates without information overload.
@@ -26,11 +28,11 @@ Inspired by *The Economist*’s digital *Espresso* edition—combining print edi
 
 * **Typography & Optical Hierarchy (Google Fonts):**
 
-  * **Headlines & Masthead:** *Newsreader* or *Playfair Display* (`22px–26px`, tight `-0.02em` tracking, `1.2` line-height) for authoritative editorial presence.
+  * **Headlines & Masthead:** *Newsreader* (`22px–26px`, tight `-0.02em` tracking, `1.2` line-height) for authoritative editorial presence, falling back to Georgia. *(D5)*
 
-  * **Body & UI:** *Inter* (`15px–16px`, generous `1.6` line-height, `65ch` max measure) for effortless scanning.
+  * **Body & UI:** *Inter* (`15px–16px`, generous `1.6` line-height, `65ch` max measure) for effortless scanning, falling back to the system sans-serif. *(D5)*
 
-  * **Kicker Eyebrows & Badges:** `11px` uppercase tracked labels (`0.08em` letter-spacing) with `1px` crisp borders—replacing bulky emoji-heavy pills with refined editorial tags.
+  * **Kicker Eyebrows:** `11px` uppercase tracked crimson labels (`0.08em` letter-spacing) above each headline. There are no separate action tags or badges. *(D6)*
 
 * **Layout, Sticky Controls & Micro-Interactions:**
 
@@ -42,11 +44,11 @@ Inspired by *The Economist*’s digital *Espresso* edition—combining print edi
 
   * **Smooth Transitions (`200ms ease-out`):** Story cards smoothly expand/collapse when changing depth and glide out gracefully when marked **Done**; hovering a headline shifts it to crimson with a subtle `+` / `−` peek indicator.
 
-  * **Clean Editorial Colophon:** Any curation stats sit quietly as a single italicized line in the masthead subtitle (*"Curated from 42 AI stories • 5 that actually matter"*), with zero warning banners or placeholder clutter.
+  * **Clean Editorial Colophon:** Curation stats sit quietly as a single italicized line in the masthead subtitle (*"Curated from N AI stories • 5 that actually matter"*), where N is the real number of stories reviewed for that edition, with zero warning banners or placeholder clutter. *(D12)*
 
 ## 3. Main User Journey
 
-1. **Scan the Signal Feed:** User lands on today's edition (December 1, 2026) under a 4px crimson-topped masthead, sees the curation colophon, and views **5 clean story rows** defaulted to **30 Seconds** depth. Each row displays an uppercase crimson kicker, serif headline, 1-line "So What" takeaway, low-profile action tag, and a subtle **Done** button.
+1. **Scan the Signal Feed:** User lands on today's edition (Tuesday 1 December 2026) under a 4px crimson-topped masthead, sees the curation colophon, and views **5 clean story rows** defaulted to **30 Seconds** depth. Each row displays an uppercase crimson kicker, serif headline, 1-line "So What" takeaway, and a subtle **Done** button. *(D6)*
 
 2. **Adjust Depth Globally (1 Master Slider):** Dragging or clicking the sticky **3-Stop Depth Switcher** dynamically morphs all 5 stories in place:
 
@@ -54,13 +56,13 @@ Inspired by *The Economist*’s digital *Espresso* edition—combining print edi
 
    * **2 Minutes:** Smoothly expands every card to reveal plain-English *What Happened* + *Why It Matters*.
 
-   * **Deep Dive:** Smoothly expands every card to reveal technical specs, architectural context, and clickable source links.
+   * **Deep Dive:** Smoothly expands every card to reveal technical context and clickable source links.
 
-3. **Single-Card Tap-to-Peek Override:** While the master switcher is set to `30 Seconds` (or `2 Minutes`), tapping any individual headline expands *just that story* in place so the user can read deeper without expanding the rest of the page; tapping it again collapses it back to the global level.
+3. **Single-Card Tap-to-Peek Override:** While the master switcher is set to `30 Seconds` (or `2 Minutes`), tapping any individual headline expands *just that story* to full depth in place; tapping it again collapses it back to the global level. Moving the master switcher resets any peeked stories so every card matches the chosen depth. At `Deep Dive` the peek indicator is hidden because every story is already fully open. *(D8, D9)*
 
-4. **Dismiss & Reach the Finish Line:** Clicking **Done** on a story smoothly checks it off and advances the sticky progress bar (`X of 5 read`). Once all 5 stories are cleared, the feed transitions into a celebratory **"You're caught up on AI for December 1"** completion card (featuring a crimson checkmark seal, subtle confetti burst, and a **"Reset Briefing"** button for stage demos).
+4. **Dismiss & Reach the Finish Line:** Clicking **Done** on a story smoothly checks it off and advances the sticky progress bar (`X of 5 read`). Once all 5 stories are cleared, the feed transitions into a **"You're caught up on AI for December 1"** completion card featuring an animated crimson checkmark seal and a **"Reset Briefing"** button for stage demos. *(D13)*
 
-5. **Check What Was Skipped (Footer):** Below the feed sits a minimal, collapsible **"Skipped Today (Hype & Fluff)"** editorial footnote listing 3–4 ignored headlines with 1-line reasons why they were filtered out.
+5. **Check What Was Skipped (Footer):** Below the feed sits a minimal, collapsible **"Skipped Today (Hype & Fluff)"** editorial footnote listing 3–4 ignored headlines, each linked to its source, with 1-line reasons why they were filtered out. *(D15)*
 
 ## 4. What’s in the First Release (and Why)
 
@@ -68,29 +70,23 @@ Inspired by *The Economist*’s digital *Espresso* edition—combining print edi
 
 * **Single-Card Tap-to-Peek Override:** Lets users inspect one intriguing story in full detail without losing the compact overview of the remaining headlines.
 
-* **5 Action-Oriented "So What" Tags:** Forces every story to answer *how* the reader should react rather than offering generic summaries:
+* **Action-Oriented "So What" Line:** Every story's one-line takeaway must tell the reader *how* to react (try it, budget for it, watch it, be careful), rather than offering a generic summary. This replaces the five emoji action tags from the earlier draft. *(D6)*
 
-  * 🛠️ **New Tool to Try**
+* **Completion Gamification:** Progress bar (`X / 5`), smooth card dismissal, and a celebratory completion state when 5/5 are cleared (plus a **Reset Briefing** button for live demos). Progress is remembered in each reader's own browser for that edition. *(D7)*
 
-  * 💸 **Price / Access Change**
-
-  * ⚠️ **Workflow Shift**
-
-  * 🛡️ **AI Safety**
-
-  * 👀 **Watch Later**
-
-* **Completion Gamification:** Progress bar (`X / 5`), smooth card dismissal, and a celebratory completion state when 5/5 are cleared (plus a **Reset Briefing** button for live demos).
-
-* **Authentic Static Dataset (`briefing.json` / inline data):** Pre-populated with real AI news from December 1, 2026 so the site loads instantaneously on GitHub Pages with zero API failures or placeholder notices.
+* **Authentic, Sourced Dataset (inline data):** Real AI news for the edition date, so the site loads instantly on GitHub Pages with zero API failures. Every story is checked against at least two sources (official pages where they exist), shows its source links in Deep Dive, and is approved by the editor before publishing. *(D10, D11, D14)*
 
 ## 5. What’s Left Out (Cut for Hack Day)
 
-* Separate single-story Focus Mode screen / Back-button navigation (replaced by in-place card expansion + master depth switcher to eliminate screen transitions and clutter).
+* Separate single-story Focus Mode screen / Back-button navigation (replaced by in-place card expansion + master depth switcher to eliminate screen transitions and clutter). *(D4)*
+
+* Emoji action tags under each story (cut to reduce clutter and cognitive load). *(D6)*
+
+* Confetti on the completion card (the crimson tick is celebration enough). *(D13)*
 
 * Topic/category filter pills (reserved for v2 so today's 5-story edition stays focused).
 
-* Live RSS scraping, cron jobs, backend databases, user accounts, search bars, or dark/light mode toggles.
+* Backend databases, user accounts, search bars, or dark/light mode toggles.
 
 ## 6. Accessibility & UX Guardrails
 
@@ -98,19 +94,23 @@ Inspired by *The Economist*’s digital *Espresso* edition—combining print edi
 
 * **High contrast:** Charcoal `#121212` on warm cream `#F8F7F4` exceeds WCAG AAA contrast (`>15:1`).
 
-* **Keyboard & screen-reader friendly:** The 3-stop depth switcher uses proper `role="radiogroup"` / `aria-checked` semantics (supporting Left/Right arrow keys), and all headlines and **Done** buttons are semantic `<button>` elements reachable via `Tab` and `Enter`.
+* **Keyboard & screen-reader friendly:** The 3-stop depth switcher uses proper `role="radiogroup"` / `aria-checked` semantics (supporting Left/Right arrow keys), and all headlines and **Done** buttons are semantic `<button>` elements reachable via `Tab` and `Enter`. Headline buttons announce whether their story is expanded or collapsed. After **Done**, focus moves to the next story so keyboard users keep their place.
 
-* **Non-color cues:** Editorial tags pair distinct icons/emojis and uppercase text labels with `1px` borders so meaning never relies on color alone.
+* **Non-color cues:** Every kicker is a written uppercase label, and the peek indicator is a visible `+` / `−`, so meaning never relies on color alone. *(D6)*
 
-* **Reduced motion:** Card expand/collapse transitions and completion confetti respect `prefers-reduced-motion`.
+* **Reduced motion:** Card expand/collapse, the Done glide-out and the completion tick respect `prefers-reduced-motion`.
+
+* **Plain English:** Any technical term in the *30 Seconds* or *2 Minutes* text is explained at first use; deeper terms are explained in *Deep Dive*.
 
 ## 7. Assumptions We Still Need to Test
 
-* **Assumption A (Global Slider + Tap-to-Peek Harmony):** Combining a master 3-stop depth switcher with individual headline tap-to-peek feels intuitive rather than confusing when a user overrides one card and then moves the master switcher.
+* **Assumption A (Global Slider + Tap-to-Peek Harmony):** Combining a master 3-stop depth switcher with individual headline tap-to-peek feels intuitive rather than confusing. v1 resets peeked stories when the master switcher moves *(D8)*; watch whether testers are surprised when a story they opened closes.
 
 * **Assumption B (Manual Done Dismissal):** Requiring an explicit **Done** click prevents accidental dismissal while scanning and makes reaching 5/5 feel intentional.
 
 * **Assumption C (Demo Reset):** Persisting dismissed state in `localStorage` with a visible **Reset Briefing** button on the completion card works seamlessly for repeated stage demos.
+
+* **Assumption D (So What without tags):** With the action tags removed, readers can still tell from the "So What" line what to do about each story. *(D6)*
 
 ## 8. Four Checks That Show It Works
 
@@ -118,12 +118,38 @@ Inspired by *The Economist*’s digital *Espresso* edition—combining print edi
 
 2. **Depth Switcher & Tap-to-Peek Check:** Switching between *30 Secs*, *2 Mins*, and *Deep Dive* smoothly morphs all visible cards, and tapping a single headline on *30 Secs* cleanly expands/collapses just that story on both desktop and mobile.
 
-3. **Finish Line & Reset Loop Check:** Clicking **Done** on all 5 cards smoothly dismisses them and triggers the celebratory completion state, and clicking **Reset Briefing** cleanly restores all 5 stories for repeated demos.
+3. **Finish Line & Reset Loop Check:** Clicking **Done** on all 5 cards smoothly dismisses them and triggers the completion state with the crimson tick, and clicking **Reset Briefing** cleanly restores all 5 stories for repeated demos.
 
-4. **Plain-English & Editorial Polish Check:** Every *30 Seconds* and *2 Minutes* summary passes a cold read with zero unexplained jargon, and zero raw browser inputs or placeholder banners appear on screen.
+4. **Plain-English & Editorial Polish Check:** Every *30 Seconds* and *2 Minutes* summary passes a cold read with zero unexplained jargon, every story has working source links, and zero raw browser inputs or placeholder banners appear on screen.
 
 ## 9. Publishing & What Comes Next
 
-* **How We Will Publish (v1):** Hosted as a static website on **GitHub Pages** (`lucydavis.github.io/hackday-digest`) via a self-contained `index.html` with relative paths and Google Fonts (`Newsreader` + `Inter`) so it deploys reliably with zero build failures.
+* **How We Publish (v1, live):** Static website on **GitHub Pages** at [lucydavis.github.io/hackday-digest](https://lucydavis.github.io/hackday-digest/), served from the `main` branch of the public `lucydavis/hackday-digest` repository. A single self-contained `index.html` with inline data and relative paths, plus Google Fonts, so it deploys with zero build step. Each working version is tagged in Git (`slice-1` … `slice-5a-real-stories`) so any release can be rolled back. *(D1, D2, D3)*
 
-* **What Comes Next (v2):** Add interactive **topic/tag filters** (e.g., filtering by *New Models*, *AI Safety*, *Tools*, *Pricing*) as the dataset expands beyond 5 daily stories, followed by an automated daily RSS-to-JSON ingestion script.
+* **What Comes Next (v2):**
+
+  1. **Daily stories:** a scheduled job that drafts each day's edition from news feeds and proposes it for the editor's approval before it goes live (plan in progress).
+  2. **Kicker filters:** filter by kicker (e.g. *Pricing*, *AI Safety*, *Tools*, *Open Models*) once there are more than 5 stories a day.
+
+## 10. Decision Log
+
+Decisions made while building v1, newest last. "PRD impact" names the sections changed.
+
+| # | Date | Decision | Why | PRD impact |
+|---|---|---|---|---|
+| D1 | 1 Dec 2026 | Build in thin slices and publish each one to GitHub Pages; tag every working version in Git. | Publish early, test each step on real devices, and always have a version to roll back to. | §9 |
+| D2 | 1 Dec 2026 | One static `index.html` with inline data, no libraries, no build step, no backend. | Zero cost, nothing to break during a live demo, works on GitHub Pages as-is. | §9 |
+| D3 | 1 Dec 2026 | Make the repository public; commits use a GitHub private "noreply" email address. | Free GitHub Pages needs a public repository; the noreply address keeps the editor's personal email out of the public history. | §9 |
+| D4 | 1 Dec 2026 | Replace Focus Mode with a master depth switcher plus tap-to-peek (agreed in the PRD revision). | Avoids screen transitions and back-button navigation; keeps everything on one page. | §3, §5 |
+| D5 | 1 Dec 2026 | Use Google Fonts (Newsreader + Inter) with Georgia / system-font fallbacks. | Matches the editorial look; fallbacks keep the page readable if Google Fonts is blocked. Note: loading Google Fonts shares each visitor's IP address with Google. | §2 |
+| D6 | 1 Dec 2026 | Remove the five emoji action tags; the "So What" line carries the call to action. | Reduce clutter and cognitive load. Kickers remain as written labels, so nothing relies on colour. | §2, §3, §4, §5, §6, §7 |
+| D7 | 1 Dec 2026 | Save "Done" progress in each reader's browser (`localStorage`), keyed by edition date. | Refreshing keeps your place; no accounts or server needed; a new edition starts fresh. | §4 |
+| D8 | 1 Dec 2026 | Moving the master switcher resets any single-story peeks. | Simplest rule to explain: the switcher always wins. Tested as Assumption A. | §3, §7 |
+| D9 | 1 Dec 2026 | At *Deep Dive*, hide the `+` / `−` peek indicator and ignore headline taps. | Every story is already fully open, so peeking has nothing to add. | §3 |
+| D10 | 1 Dec 2026 | Until real stories existed, sample stories were clearly labelled as made up, with no invented source links. | Never present fabricated news as real, even on a demo page. | §4 |
+| D11 | 1 Dec 2026 | Real stories are researched by web search, checked against at least two sources (official pages where they exist), linked in Deep Dive, and approved by the editor before publishing. | Accuracy and trust matter more than speed for a news product. | §4, §8 |
+| D12 | 1 Dec 2026 | The colophon shows the real number of stories reviewed (21 for 1 December), not the illustrative 42. | The stat should be true. | §2 |
+| D13 | 1 Dec 2026 | Cut the confetti; the animated crimson tick is the celebration. | Less visual noise; the tick already gives a clear finish line. | §3, §5, §6 |
+| D14 | 1 Dec 2026 | Flag conflicts of interest to the editor: the AI assistant used to research stories is made by Anthropic, so Anthropic stories are called out for the editor's judgement. | Keeps editorial selection transparent. | §4 |
+| D15 | 1 Dec 2026 | Skipped headlines link to their sources. | Readers can check why something was left out. | §3 |
+| D16 | 1 Dec 2026 | Correct the edition weekday to Tuesday 1 December 2026. | The first draft said Monday, which was wrong. | §3 |
