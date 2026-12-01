@@ -63,7 +63,56 @@
       margin: 6px 0 0;
     }
 
-    /* Sticky 3px progress line (the depth switcher will sit above it in a later slice) */
+    /* Tactile 3-stop depth switcher: a white track with a sliding crimson pill */
+    .depth-switch {
+      --i: 0;
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 3px;
+      margin-bottom: 12px;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      touch-action: pan-y; /* vertical swipes still scroll; sideways drags move the pill */
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .depth-pill {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 3px;
+      width: calc((100% - 6px) / 3);
+      background: var(--crimson);
+      border-radius: 999px;
+      transform: translateX(calc(100% * var(--i)));
+      transition: transform 200ms ease-out;
+    }
+    .depth-option {
+      position: relative;
+      z-index: 1;
+      min-height: 44px;
+      padding: 0 8px;
+      font: 500 14px/1 var(--sans);
+      color: var(--slate);
+      background: none;
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: color 200ms ease-out;
+    }
+    .depth-option:hover { color: var(--ink); }
+    .depth-option[aria-checked="true"] {
+      color: #fff;
+      font-weight: 700;
+    }
+    .depth-option:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: -4px;
+    }
+
+    /* Sticky 3px progress line, anchored beneath the depth switcher */
     .sticky {
       position: sticky;
       top: 0;
@@ -122,6 +171,45 @@
       max-width: 65ch;
       font-size: 16px;
       margin: 0 0 6px;
+    }
+
+    /* Depth tiers: collapsed to zero height, expanded smoothly by the switcher */
+    .tier {
+      display: grid;
+      grid-template-rows: 0fr;
+      visibility: hidden;
+      transition: grid-template-rows 200ms ease-out, visibility 0s linear 200ms;
+    }
+    .tier-inner {
+      overflow: hidden;
+      min-height: 0;
+    }
+    .tier-body {
+      max-width: 65ch;
+      padding: 10px 0 4px;
+    }
+    body[data-depth="2m"] .tier-2m,
+    body[data-depth="deep"] .tier-2m,
+    body[data-depth="deep"] .tier-deep {
+      grid-template-rows: 1fr;
+      visibility: visible;
+      transition: grid-template-rows 200ms ease-out, visibility 0s;
+    }
+    .tier h3 {
+      font: 600 11px/1.4 var(--sans);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--slate);
+      margin: 8px 0 4px;
+    }
+    .tier p {
+      font-size: 15px;
+      margin: 0 0 8px;
+    }
+    .tier-deep .tier-body {
+      border-left: 2px solid var(--rule);
+      padding-left: 14px;
+      margin-top: 6px;
     }
 
     /* Done: subtle, but a full 44px touch target */
@@ -301,6 +389,12 @@
     </header>
 
     <div class="sticky">
+      <div class="depth-switch" id="depth-switch" role="radiogroup" aria-label="Reading depth">
+        <span class="depth-pill" aria-hidden="true"></span>
+        <button type="button" class="depth-option" role="radio" aria-checked="true" tabindex="0">30 Secs</button>
+        <button type="button" class="depth-option" role="radio" aria-checked="false" tabindex="-1">2 Mins</button>
+        <button type="button" class="depth-option" role="radio" aria-checked="false" tabindex="-1">Deep Dive</button>
+      </div>
       <p class="progress-label" id="progress-label">0 of 5 read</p>
       <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-labelledby="progress-label">
         <div class="progress-fill" id="progress-fill"></div>
@@ -340,31 +434,46 @@
           id: "s1",
           kicker: "Tools",
           headline: "A free coding assistant now runs entirely on a laptop",
-          soWhat: "You can try AI code help on private projects without sending code to the cloud."
+          soWhat: "You can try AI code help on private projects without sending code to the cloud.",
+          whatHappened: "A free, open coding assistant was released in a version small enough to run on an ordinary laptop, with no internet connection needed once it's installed.",
+          whyItMatters: "Many people can't paste work code into online AI tools. Running the assistant on your own machine means your code never leaves it, so you can use AI help on things you'd otherwise keep private.",
+          deepDive: "The model has been shrunk by storing its numbers at lower precision, a trick called quantisation, so it fits in about 8 GB of memory. Expect it to be slower and a little less accurate than the big online assistants. It's best for autocomplete and explaining code rather than writing whole features. It plugs into popular code editors through a small local server."
         },
         {
           id: "s2",
           kicker: "Pricing",
           headline: "A major model provider halves the price of its mid-size model",
-          soWhat: "Side projects that felt too pricey to run every day may now fit a hobby budget."
+          soWhat: "Side projects that felt too pricey to run every day may now fit a hobby budget.",
+          whatHappened: "One of the big AI companies cut the price of its middle-sized model in half, for both the text you send in and the text it writes back.",
+          whyItMatters: "Running AI over lots of documents or messages every day adds up quickly. A 50% cut can turn a project from 'too expensive to leave running' into something you can afford to keep on.",
+          deepDive: "AI services charge per token, a chunk of text roughly three-quarters of a word long. Halving the per-token price halves the bill for the same work, but check the small print: price cuts sometimes come with lower rate limits or a newer model version that behaves differently. Test your existing prompts before switching over."
         },
         {
           id: "s3",
           kicker: "Workflow",
           headline: "Spreadsheet apps add an 'explain this formula' button",
-          soWhat: "Inheriting someone else's messy spreadsheet just got a lot less painful."
+          soWhat: "Inheriting someone else's messy spreadsheet just got a lot less painful.",
+          whatHappened: "Popular spreadsheet apps added a button that explains, in plain English, what any formula does and which cells it depends on.",
+          whyItMatters: "Most people dread opening a spreadsheet someone else built. Being able to ask 'what does this do?' on any cell makes it much quicker to check, fix or hand over a sheet.",
+          deepDive: "The feature reads the formula and the cells it points to, then writes a short summary. It's good at single formulas but can miss problems that span several sheets, and it doesn't check whether the numbers are right. Treat it as a reading aid, not an audit."
         },
         {
           id: "s4",
           kicker: "AI Safety",
           headline: "Researchers show chatbots can be tricked by hidden text in web pages",
-          soWhat: "Be careful letting an AI assistant read and act on websites you don't trust."
+          soWhat: "Be careful letting an AI assistant read and act on websites you don't trust.",
+          whatHappened: "Researchers showed that text hidden in a web page, invisible to people but readable by AI, can trick a chatbot into doing something its user never asked for.",
+          whyItMatters: "More AI tools now browse the web and take actions for you, like sending emails or filling in forms. A booby-trapped page could quietly steer them, so it matters which sites you let them loose on.",
+          deepDive: "This is called prompt injection: the AI can't reliably tell its user's instructions apart from instructions buried in the content it's reading. Defences include asking the user before any action, limiting what the AI is allowed to do, and treating everything it reads as untrusted. No fix is complete yet."
         },
         {
           id: "s5",
           kicker: "Research",
           headline: "Small models are catching up on maths puzzles",
-          soWhat: "Not useful today, but cheap, capable models on your phone are getting closer."
+          soWhat: "Not useful today, but cheap, capable models on your phone are getting closer.",
+          whatHappened: "A small AI model, a fraction of the size of the leading ones, scored close to the big models on a well-known set of maths puzzles.",
+          whyItMatters: "Small models are cheaper and can run on phones and laptops. If they can reason well, useful AI won't always need an expensive online service.",
+          deepDive: "Gains like this often come from training on the reasoning steps of larger models, sometimes called distillation. Puzzle scores don't always carry over to messy real-world problems, and some test questions may have leaked into the training data. Wait for independent tests before relying on it."
         }
       ],
       skipped: [
@@ -425,9 +534,87 @@
       doneBtn.setAttribute("aria-label", `Mark as done: ${story.headline}`);
       doneBtn.addEventListener("click", () => markDone(story.id, li));
 
-      li.append(kicker, h2, soWhat, doneBtn);
+      const twoMin = buildTier("tier-2m", [
+        ["What happened", story.whatHappened],
+        ["Why it matters", story.whyItMatters]
+      ]);
+      const deep = buildTier("tier-deep", [["Deep dive", story.deepDive]]);
+
+      li.append(kicker, h2, soWhat, twoMin, deep, doneBtn);
       return li;
     }
+
+    // One collapsible depth tier: pairs of [label, text].
+    function buildTier(className, sections) {
+      const tier = document.createElement("div");
+      tier.className = `tier ${className}`;
+      const inner = document.createElement("div");
+      inner.className = "tier-inner";
+      const body = document.createElement("div");
+      body.className = "tier-body";
+      for (const [label, text] of sections) {
+        const h3 = document.createElement("h3");
+        h3.textContent = label;
+        const p = document.createElement("p");
+        p.textContent = text;
+        body.append(h3, p);
+      }
+      inner.append(body);
+      tier.append(inner);
+      return tier;
+    }
+
+    // ---- Depth switcher: click, drag, or arrow keys ----
+    const depths = ["30s", "2m", "deep"];
+    const depthSwitch = document.getElementById("depth-switch");
+    const depthOptions = [...depthSwitch.querySelectorAll(".depth-option")];
+    let depthIndex = 0;
+
+    function setDepth(i, moveFocus) {
+      i = Math.max(0, Math.min(depths.length - 1, i));
+      depthIndex = i;
+      document.body.dataset.depth = depths[i];
+      depthSwitch.style.setProperty("--i", i);
+      depthOptions.forEach((opt, j) => {
+        opt.setAttribute("aria-checked", String(j === i));
+        opt.tabIndex = j === i ? 0 : -1;
+      });
+      if (moveFocus) depthOptions[i].focus();
+    }
+
+    depthOptions.forEach((opt, j) => {
+      opt.addEventListener("click", () => setDepth(j));
+    });
+
+    depthSwitch.addEventListener("keydown", e => {
+      const moves = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+      if (e.key in moves) setDepth(depthIndex + moves[e.key], true);
+      else if (e.key === "Home") setDepth(0, true);
+      else if (e.key === "End") setDepth(depths.length - 1, true);
+      else return;
+      e.preventDefault();
+    });
+
+    // Drag: the pill follows the pointer to whichever third it's over.
+    function indexAt(clientX) {
+      const rect = depthSwitch.getBoundingClientRect();
+      return Math.floor(((clientX - rect.left) / rect.width) * depths.length);
+    }
+    let dragging = false;
+    depthSwitch.addEventListener("pointerdown", e => {
+      if (e.button !== 0) return;
+      dragging = true;
+      depthSwitch.setPointerCapture(e.pointerId);
+      setDepth(indexAt(e.clientX));
+    });
+    depthSwitch.addEventListener("pointermove", e => {
+      if (dragging) setDepth(indexAt(e.clientX));
+    });
+    const endDrag = () => { dragging = false; };
+    depthSwitch.addEventListener("pointerup", endDrag);
+    depthSwitch.addEventListener("pointercancel", endDrag);
+
+    setDepth(0);
 
     function updateProgress() {
       const count = done.size;
