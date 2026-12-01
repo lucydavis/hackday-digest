@@ -1,6 +1,6 @@
-# Product Requirements Document: Daily AI Signal Briefing
+# Product Requirements Document: AI for Breakfast
 
-*Product name: **AI for Breakfast** (D23; originally "The Daily AI Signal") · Status: v1 live at [lucydavis.github.io/hackday-digest](https://lucydavis.github.io/hackday-digest/) · Last updated: Tuesday 1 December 2026 · Changes since the agreed draft are recorded in the [Decision Log](#10-decision-log).*
+*Formerly "Daily AI Signal Briefing" / "The Daily AI Signal" (renamed in D23) · Status: v1 live at [lucydavis.github.io/hackday-digest](https://lucydavis.github.io/hackday-digest/); daily drafting pipeline built, first scheduled run Wednesday 2 December 2026 · Last updated: Tuesday 1 December 2026 · Changes since the agreed draft are recorded in the [Decision Log](#10-decision-log).*
 
 ## 1. The User, Problem & Desired Outcome
 
@@ -74,7 +74,7 @@ Inspired by *The Economist*’s digital *Espresso* edition—combining print edi
 
 * **Completion Gamification:** Progress bar (`X / 5`), smooth card dismissal, and a celebratory completion state when 5/5 are cleared (plus a **Reset Briefing** button for live demos). Progress is remembered in each reader's own browser for that edition. *(D7)*
 
-* **Authentic, Sourced Dataset (inline data):** Real AI news for the edition date, so the site loads instantly on GitHub Pages with zero API failures. Every story is checked against at least two sources (official pages where they exist), shows its source links in Deep Dive, and is approved by the editor before publishing. *(D10, D11, D14)*
+* **Authentic, Sourced Dataset (`briefing.json`):** Real AI news for the edition date in a single data file the page loads, so the site stays static on GitHub Pages with no live API calls from readers. The edition date, browser tab title and "caught up" message all come from this file. Every story should be covered by at least two different outlets (official pages where they exist), shows its source links in Deep Dive, and is approved by the editor before publishing. *(D10, D11, D14, D24)*
 
 ## 5. What’s Left Out (Cut for Hack Day)
 
@@ -112,7 +112,9 @@ Inspired by *The Economist*’s digital *Espresso* edition—combining print edi
 
 * **Assumption D (So What without tags):** With the action tags removed, readers can still tell from the "So What" line what to do about each story. *(D6)*
 
-## 8. Four Checks That Show It Works
+* **Assumption E (Morning drafts are good enough to merge):** Drafts written by Claude Sonnet 5.5 from the articles need only light edits most mornings, and the editor reliably reviews them before the day gets going. *(D18, D21)*
+
+## 8. Checks That Show It Works
 
 1. **The 3-Minute Comprehension Test:** Hand the live GitHub Pages link to 2–3 fellow hack day participants with zero verbal instructions; they scan the 5 headlines, use the depth switcher or tap a headline to peek deeper, and name 2 concrete takeaways in under 3 minutes without asking how the UI works.
 
@@ -122,14 +124,28 @@ Inspired by *The Economist*’s digital *Espresso* edition—combining print edi
 
 4. **Plain-English & Editorial Polish Check:** Every *30 Seconds* and *2 Minutes* summary passes a cold read with zero unexplained jargon, every story has working source links, and zero raw browser inputs or placeholder banners appear on screen.
 
+5. **Morning Pipeline Check (trial week):** For 5 mornings, the 5:30am run opens a pull request with zero check errors, the editor merges it with only light edits, and the edition is live before 8am. Track how often edits were needed and why.
+
 ## 9. Publishing & What Comes Next
 
-* **How We Publish (v1, live):** Static website on **GitHub Pages** at [lucydavis.github.io/hackday-digest](https://lucydavis.github.io/hackday-digest/), served from the `main` branch of the public `lucydavis/hackday-digest` repository. A single self-contained `index.html` with inline data and relative paths, plus Google Fonts, so it deploys with zero build step. Each working version is tagged in Git (`slice-1` … `slice-5a-real-stories`) so any release can be rolled back. *(D1, D2, D3)*
+* **How We Publish (v1, live):** Static website on **GitHub Pages** at [lucydavis.github.io/hackday-digest](https://lucydavis.github.io/hackday-digest/), served from the `main` branch of the public `lucydavis/hackday-digest` repository: `index.html` plus the edition data in `briefing.json`, with relative paths and Google Fonts, so it deploys with zero build step. Each working version is tagged in Git (`slice-1` … `slice-5a-real-stories`, `daily-1-json` … `daily-5-reads-articles`, `rename-ai-for-breakfast`) so any release can be rolled back. *(D1, D2, D3, D24)*
 
-* **What Comes Next (v2):**
+* **Daily Editions (built):** A GitHub Actions job (`.github/workflows/daily-edition.yml`) runs at 05:30 UTC (05:30 UK time in winter, 06:30 in summer) and on demand from the Actions tab:
+  1. `scripts/collect-feeds.mjs` collects the last 26 hours of headlines from 11 RSS feeds (`scripts/feeds.json`). *(D19)*
+  2. `scripts/draft-edition.mjs` asks Claude Sonnet 5.5 to group and shortlist stories, fetches the articles behind them (`scripts/article-text.mjs`), then has Claude write the edition. Claude cites sources only by number, so links always come from the collected headlines. *(D20, D21)*
+  3. `scripts/check-edition.mjs` runs the automatic checks: exactly 5 stories, all fields, links from today's headlines that open, the right date, possible repeats, and distinct outlets per story. Errors stop the run; warnings go to the editor.
+  4. The job opens a pull request ("Edition for YYYY-MM-DD") whose description is a readable preview with notes for the editor and the check results. **Merge** publishes; **close** keeps the current edition. The run's files are kept for 7 days. *(D18)*
+  * **Running cost:** about $0.15 a run (about $4.50 a month) in Claude API usage, paid from prepaid credit with a monthly spending limit; GitHub Actions and Pages are free for public repositories.
+  * **Editor's routine:** turn on GitHub email or mobile notifications for the repository (and for failed workflows) so the morning pull request isn't missed. A daily reminder is a useful backstop for the first week.
 
-  1. **Daily stories, reviewed each morning:** a scheduled GitHub Actions job collects the last 24 hours of headlines from a fixed list of 11 news feeds (4 independent outlets, 7 official company sources), uses the Claude API (Claude Sonnet 5.5) to group headlines about the same event, shortlist up to 8 stories, read the articles behind them, and draft the day's 5 stories and skipped items, runs automatic checks, and opens a pull request with a readable preview for the editor to check before it goes live. Merging the pull request publishes the edition; if the editor doesn't merge it, the previous edition stays up with its date shown. *(D18, D19, D20)*
-  2. **Kicker filters:** filter by kicker (e.g. *Pricing*, *AI Safety*, *Tools*, *Open Models*) once there are more than 5 stories a day.
+* **Marketing Site (built):** A one-page site selling AI for Breakfast lives in the public `lucydavis/hackday-website` repository, in the same visual style, and shows today's real headlines from the live `briefing.json`. *(D25)*
+
+* **What Comes Next:**
+
+  1. **Trial week:** run Check 5 and tune the drafting brief from the editor's edits.
+  2. **More independent outlets:** retry VentureBeat and add one or two more outlets so more stories have two independent sources.
+  3. **Archive:** keep each day's edition (e.g. `editions/2026-12-02.json`) for rollback and a "previous editions" link.
+  4. **Kicker filters:** filter by kicker (e.g. *Pricing*, *AI Safety*, *Tools*, *Open Models*) once there are more than 5 stories a day.
 
 ## 10. Decision Log
 
@@ -160,3 +176,5 @@ Decisions made while building v1, newest last. "PRD impact" names the sections c
 | D21 | 1 Dec 2026 | Draft in two passes: Claude first groups headlines about the same event and shortlists up to 8 stories; the script then fetches the articles behind them (top 2 per story); Claude reads them and writes the edition. The checker counts distinct outlets, not links. | The first automated draft (1 Dec test run, $0.07) worked from headlines and short summaries only, so it hedged and missed specifics, and it counted two links from one outlet as two sources. Reading the articles gives real detail; grouping shows which stories are widely covered. Cost rises to roughly $0.15 a run (about $4.50 a month). | §9 |
 | D22 | 1 Dec 2026 | **Supersedes D12.** Remove the "Curated from N AI stories" line from the masthead. | Less clutter; the title and date are enough. | §2, §3 |
 | D23 | 1 Dec 2026 | Rename the product from "The Daily AI Signal" to **AI for Breakfast** (masthead, browser tab title and drafting brief). Shortlisted alternatives: Signal, Not Noise; Five Before Coffee; Caught Up; Cut the Hype. | Warmer and more memorable; matches the early-morning draft and the 3-minute ritual, with a nod to "eating AI news for breakfast". A quick search found no newsletter or podcast with the same name (not a trademark search). The design keeps the editorial look, so the friendlier name doesn't lose credibility. | Title line |
+| D24 | 1 Dec 2026 | **Supersedes the inline-data part of D2.** The edition lives in `briefing.json`, which the page loads; dates on the page are derived from it. | The daily job only has to replace one data file, and a bad edition can be rolled back by restoring that file. | §4, §9 |
+| D25 | 1 Dec 2026 | Build a one-page marketing site for AI for Breakfast in a separate public repository, `lucydavis/hackday-website`, in the product's visual style. It shows today's real headlines from the live edition and makes only claims that are true of the product (no invented testimonials, reader numbers or press quotes). | A shareable page to explain and promote the product at the hack day without changing the product page itself. | §9 |
