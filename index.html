@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Daily AI Signal — 1 December 2026</title>
+  <style>
+    :root {
+      --canvas: #F8F7F4;
+      --ink: #121212;
+      --slate: #595959;
+      --crimson: #E3120B;
+      --rule: #E2DFD9;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.5;
+    }
+    .column {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 20px 64px;
+    }
+
+    /* Masthead */
+    .masthead {
+      border-top: 6px solid var(--crimson);
+      padding: 28px 0 20px;
+      border-bottom: 1px solid var(--ink);
+    }
+    .masthead h1 {
+      font-family: var(--serif);
+      font-size: clamp(2rem, 6vw, 2.75rem);
+      line-height: 1.05;
+      margin: 0 0 6px;
+      letter-spacing: -0.01em;
+    }
+    .edition {
+      font-size: 0.85rem;
+      color: var(--slate);
+      margin: 0;
+    }
+    .filter-stat {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      margin: 14px 0 0;
+    }
+    .sample-note {
+      margin: 16px 0 0;
+      padding: 8px 12px;
+      border: 1px dashed var(--slate);
+      font-size: 0.8rem;
+      color: var(--slate);
+    }
+
+    /* Progress */
+    .progress {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .progress-label {
+      font-size: 0.8rem;
+      color: var(--slate);
+      margin: 0 0 6px;
+    }
+    .progress-track {
+      height: 3px;
+      background: var(--rule);
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--crimson);
+      transition: width 0.3s ease;
+    }
+
+    /* Story cards */
+    .stories {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .card {
+      padding: 22px 0 24px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .kicker {
+      display: inline-block;
+      border-top: 1px solid var(--crimson);
+      padding-top: 4px;
+      color: var(--crimson);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+    }
+    .card h2 {
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      line-height: 1.2;
+      margin: 0 0 8px;
+    }
+    .so-what {
+      margin: 0 0 12px;
+      font-size: 1rem;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      padding: 2px 10px;
+      border: 1px solid var(--slate);
+      border-radius: 999px;
+      color: var(--ink);
+    }
+
+    /* Skipped drawer */
+    .skipped {
+      margin-top: 36px;
+      border-top: 1px solid var(--ink);
+      padding-top: 12px;
+      font-size: 0.9rem;
+    }
+    .skipped summary {
+      cursor: pointer;
+      font-family: var(--serif);
+      font-size: 1rem;
+      padding: 4px 0;
+    }
+    .skipped summary:focus-visible {
+      outline: 2px solid var(--crimson);
+      outline-offset: 2px;
+    }
+    .skipped ul {
+      margin: 10px 0 0;
+      padding-left: 18px;
+    }
+    .skipped li { margin-bottom: 8px; }
+    .skipped .why {
+      display: block;
+      color: var(--slate);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="column">
+    <header class="masthead">
+      <h1>The Daily AI Signal</h1>
+      <p class="edition">Monday 1 December 2026 · 3-minute briefing</p>
+      <p class="filter-stat" id="filter-stat"></p>
+      <p class="sample-note">Sample edition: these stories are made-up placeholders, not real news.</p>
+    </header>
+
+    <section class="progress" aria-label="Reading progress">
+      <p class="progress-label" id="progress-label">0 of 5 read</p>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-labelledby="progress-label">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </section>
+
+    <main>
+      <ol class="stories" id="stories"></ol>
+    </main>
+
+    <details class="skipped">
+      <summary>Skipped today (hype &amp; fluff)</summary>
+      <ul id="skipped"></ul>
+    </details>
+  </div>
+
+  <script>
+    // Today's edition. Everything on the page is drawn from this data,
+    // so swapping in real stories later only means editing this block.
+    const briefing = {
+      date: "2026-12-01",
+      headlinesScanned: 42,
+      stories: [
+        {
+          id: "s1",
+          kicker: "Tools",
+          headline: "A free coding assistant now runs entirely on a laptop",
+          soWhat: "You can try AI code help on private projects without sending code to the cloud.",
+          tag: "tool"
+        },
+        {
+          id: "s2",
+          kicker: "Pricing",
+          headline: "A major model provider halves the price of its mid-size model",
+          soWhat: "Side projects that felt too pricey to run every day may now fit a hobby budget.",
+          tag: "price"
+        },
+        {
+          id: "s3",
+          kicker: "Workflow",
+          headline: "Spreadsheet apps add an 'explain this formula' button",
+          soWhat: "Inheriting someone else's messy spreadsheet just got a lot less painful.",
+          tag: "workflow"
+        },
+        {
+          id: "s4",
+          kicker: "AI Safety",
+          headline: "Researchers show chatbots can be tricked by hidden text in web pages",
+          soWhat: "Be careful letting an AI assistant read and act on websites you don't trust.",
+          tag: "safety"
+        },
+        {
+          id: "s5",
+          kicker: "Research",
+          headline: "Small models are catching up on maths puzzles",
+          soWhat: "Not useful today, but cheap, capable models on your phone are getting closer.",
+          tag: "watch"
+        }
+      ],
+      skipped: [
+        { headline: "Startup claims its chatbot is 'basically conscious'", why: "A bold claim with no evidence behind it." },
+        { headline: "Ten AI prompts that will change your life", why: "A listicle with nothing new in it." },
+        { headline: "Tech firm rebrands its search box as an 'AI agent'", why: "A new name, not a new capability." },
+        { headline: "Funding round values AI startup at $5 billion", why: "Big money, but nothing you can use or do differently." }
+      ]
+    };
+
+    // The five action tags from the PRD: emoji + text, never colour alone.
+    const tags = {
+      tool:     "🛠️ New Tool to Try",
+      price:    "💸 Price / Access Change",
+      workflow: "⚠️ Workflow Shift",
+      safety:   "🛡️ AI Safety",
+      watch:    "👀 Watch Later"
+    };
+
+    const total = briefing.stories.length;
+
+    document.getElementById("filter-stat").textContent =
+      `Filtered ${briefing.headlinesScanned} headlines down to the ${total} that actually matter today.`;
+
+    const list = document.getElementById("stories");
+    for (const story of briefing.stories) {
+      const li = document.createElement("li");
+      li.className = "card";
+
+      const kicker = document.createElement("p");
+      kicker.className = "kicker";
+      kicker.textContent = story.kicker;
+
+      const h2 = document.createElement("h2");
+      h2.textContent = story.headline;
+
+      const soWhat = document.createElement("p");
+      soWhat.className = "so-what";
+      soWhat.textContent = story.soWhat;
+
+      const tag = document.createElement("span");
+      tag.className = "tag";
+      tag.textContent = tags[story.tag];
+
+      li.append(kicker, h2, soWhat, tag);
+      list.append(li);
+    }
+
+    const skippedList = document.getElementById("skipped");
+    for (const item of briefing.skipped) {
+      const li = document.createElement("li");
+      li.textContent = item.headline;
+      const why = document.createElement("span");
+      why.className = "why";
+      why.textContent = item.why;
+      li.append(why);
+      skippedList.append(li);
+    }
+
+    document.getElementById("progress-label").textContent = `0 of ${total} read`;
+  </script>
+</body>
+</html>
