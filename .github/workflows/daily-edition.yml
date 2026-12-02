@@ -8,11 +8,14 @@ name: Daily edition
 
 on:
   schedule:
-    # GitHub may start scheduled runs a little late at busy times.
-    # AI for Breakfast: daily at 05:30 UTC (05:30 UK time in winter, 06:30 in summer).
-    - cron: "30 5 * * *"
-    # Safety Weekly: Fridays at 06:30 UTC (06:30 UK time in winter, 07:30 in summer).
-    - cron: "30 6 * * 5"
+    # GitHub can delay scheduled runs at busy times, and occasionally drops them,
+    # so each edition has a backup time. A backup run quietly does nothing if
+    # that edition's draft (or the published edition) already exists for today.
+    # Times are UTC: UK time in winter, one hour earlier than UK time in summer.
+    - cron: "30 5 * * *"   # AI for Breakfast
+    - cron: "15 7 * * *"   # AI for Breakfast, backup
+    - cron: "30 6 * * 5"   # Safety Weekly (Fridays)
+    - cron: "30 8 * * 5"   # Safety Weekly, backup
   workflow_dispatch: # the "Run workflow" button on the Actions tab
     inputs:
       edition:
@@ -25,20 +28,22 @@ permissions:
   contents: write       # push the draft branch
   pull-requests: write  # open the pull request
 
-# The Friday 06:30 schedule drafts Safety Weekly; everything else defaults to AI for Breakfast.
+# Friday's safety schedules draft Safety Weekly; everything else is AI for Breakfast.
 concurrency:
-  group: edition-${{ inputs.edition || (github.event.schedule == '30 6 * * 5' && 'safety') || 'breakfast' }}
+  group: edition-${{ inputs.edition || ((github.event.schedule == '30 6 * * 5' || github.event.schedule == '30 8 * * 5') && 'safety') || 'breakfast' }}
   cancel-in-progress: false
 
 env:
-  EDITION: ${{ inputs.edition || (github.event.schedule == '30 6 * * 5' && 'safety') || 'breakfast' }}
+  EDITION: ${{ inputs.edition || ((github.event.schedule == '30 6 * * 5' || github.event.schedule == '30 8 * * 5') && 'safety') || 'breakfast' }}
 
 jobs:
   # Every morning, add the day's safety headlines to a rolling 7-day pool kept in the
   # Actions cache (not published), so Friday's Safety Weekly sees the whole week.
-  # Free: no Claude API call.
+  # Free: no Claude API call. Running twice in a day is harmless (duplicates are removed).
   collect-safety:
-    if: github.event_name == 'schedule' && github.event.schedule == '30 5 * * *'
+    if: >-
+      (github.event_name == 'schedule' && (github.event.schedule == '30 5 * * *' || github.event.schedule == '15 7 * * *'))
+      || (github.event_name == 'workflow_dispatch' && inputs.edition == 'breakfast')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -64,7 +69,37 @@ jobs:
           path: out/safety/pool.json
           key: safety-pool-${{ github.run_id }}
 
+  # Scheduled runs only: skip drafting (and its API cost) if today's draft is already
+  # waiting as a pull request, or today's edition is already published.
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          today=$(TZ=Europe/London date +%F)
+          output=$(node -p "require('./editions/$EDITION/edition.json').output")
+          skip=false
+          if [ "${{ github.event_name }}" = schedule ]; then
+            if [ -f "$output" ] && [ "$(node -p "require('./$output').date")" = "$today" ]; then
+              echo "Today's $EDITION edition ($today) is already published."
+              skip=true
+            elif [ "$(gh pr list --head "edition/$EDITION/$today" --state open --json number --jq length)" != "0" ]; then
+              echo "Today's $EDITION draft ($today) is already waiting as a pull request."
+              skip=true
+            fi
+          fi
+          echo "skip=$skip" >> "$GITHUB_OUTPUT"
+          echo "Draft today's $EDITION edition: $([ $skip = true ] && echo no || echo yes)"
+
   draft:
+    needs: guard
+    if: needs.guard.outputs.skip != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
