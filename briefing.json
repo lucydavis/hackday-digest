@@ -1,102 +1,126 @@
 {
-  "date": "2026-12-03",
-  "storiesScanned": 23,
+  "date": "2026-12-04",
+  "storiesScanned": 31,
   "stories": [
     {
       "id": "s1",
-      "kicker": "Tools",
-      "headline": "OpenAI's Dots agent now available to ChatGPT Plus subscribers",
-      "soWhat": "Try Dots on a low-risk task first, and check the activity view before letting it handle passwords or purchases.",
-      "whatHappened": "On 2 December, OpenAI said ChatGPT Plus subscribers can use Dots, an agent (an AI that takes actions for you) that first launched in September. It is available in the European Economic Area, the UK and Switzerland, and is also coming to business and premium plans. ChatGPT's mobile app gets a new tab for Dots.",
-      "whyItMatters": "Dots runs on its own virtual computer and can use more than 10,000 plug-ins, including Slack, Gmail, Google Drive and Figma, so it can do real work across your tools. That also means more access to sensitive accounts, so the new controls matter. OpenAI's own customer story shows a CIO using it for IT requests and spotting an outdated slide, though that is a company showcase, not independent testing.",
-      "deepDive": "New features include an activity view to monitor running tasks and stop any of them. Dots can sign in to websites through password managers such as 1Password. US-based Plus subscribers can also let Dots buy things using ChatGPT's Wallet. Dots will soon get their own email addresses, so they can read forwarded emails and join meetings to answer questions live. Texting Dots is still limited to some Pro users in the US, Canada and Mexico. OpenAI says ChatGPT has 1.2 billion weekly active users and over 100 million paying subscribers.",
+      "kicker": "Policy",
+      "headline": "Nvidia's Huang grilled by Senate over chips reaching China",
+      "soWhat": "Watch for tougher chip-tracking and export rules, which could reach anyone buying or renting Nvidia GPUs.",
+      "whatHappened": "On Thursday 3 December, Nvidia CEO Jensen Huang testified to the Senate Banking Committee about how Nvidia chips ended up in China despite export bans. He said he believed Nvidia never sold restricted chips to a customer it thought was diverting them, and blamed 'leakages' in a long supply chain. TechCrunch reports Senator Elizabeth Warren said he lied to Congress and that she would discuss referring him to the Justice Department.",
+      "whyItMatters": "Export controls decide who can buy top-end AI chips and on what terms, so tighter enforcement can affect supply and prices. Nvidia says it will now require all non-US neocloud customers (smaller companies that rent out GPU servers) to use its Fleet Intelligence monitoring software. If you buy or rent Nvidia hardware outside the US, expect more checks and paperwork.",
+      "deepDive": "The hearing centred on Megaspeed, a data centre operator that reportedly bought $4.6 billion of Nvidia chips and was put on Nvidia's no-sell list in 2025. Huang said Nvidia's general counsel made that call after Megaspeed seemed unwilling to let Nvidia inspect some equipment. He could not say whether Commerce was told, but promised to find out. The New York Times reported this week that banned Blackwell chips were found in 28 servers linked to a former Megaspeed executive and her family. Fleet Intelligence is open source and launched in May, but only became mandatory this week. Nvidia has also created new security and governance roles.",
       "sources": [
         {
-          "label": "TechCrunch",
-          "url": "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/"
+          "label": "TechCrunch: Nvidia CEO Jensen Huang blamed supply…",
+          "url": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huang-blamed-supply-chain-leakages-for-chip-smuggling/"
         },
         {
-          "label": "OpenAI",
-          "url": "https://openai.com/business/customer-stories/leave-a-nest"
+          "label": "TechCrunch: Huang explains why Nvidia banned Megaspeed…",
+          "url": "https://techcrunch.com/2026/12/03/huang-explains-why-nvidia-banned-megaspeed-in-june-2025/"
+        },
+        {
+          "label": "TechCrunch: Jensen Huang lied to Congress and…",
+          "url": "https://techcrunch.com/2026/12/03/jensen-huang-lied-to-congress-and-should-be-prosecuted-warren-says/"
+        },
+        {
+          "label": "TechCrunch: Warren tears into Nvidia’s Huang over…",
+          "url": "https://techcrunch.com/2026/12/03/warren-tears-into-nvidias-huang-over-china-chip-sales-and-trump-ties/"
+        },
+        {
+          "label": "TechCrunch: Nvidia CEO Jensen Huang’s credibility takes…",
+          "url": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huangs-credibility-takes-a-beating-in-the-senate/"
+        },
+        {
+          "label": "Wired: Jensen Huang’s Story Keeps Changing",
+          "url": "https://www.wired.com/story/jensen-huangs-story-keeps-changing/"
+        },
+        {
+          "label": "Wired: The Jensen Huang Scandal Has Only…",
+          "url": "https://www.wired.com/story/the-jensen-huang-scandal-has-only-gotten-worse-since-his-return/"
+        },
+        {
+          "label": "TechCrunch: ‘The board did not ask me…",
+          "url": "https://techcrunch.com/2026/12/03/the-board-did-not-ask-me-to-leave-jensen-huang-says/"
         }
       ]
     },
     {
       "id": "s2",
-      "kicker": "Tools",
-      "headline": "Google launches faster Gemini 4 Live voice and translation models",
-      "soWhat": "If you build voice features, test Gemini 4 Live in AI Studio and compare its speed with your current model.",
-      "whatHappened": "On 2 December, Google announced Gemini 4 Live and Gemini 4 Live Translate, replacing Gemini 3.8 Live and Gemini 3.5 Live Translate. Google says Gemini 4 Live is more than three times faster than its predecessor, with the first reply arriving in 0.39 seconds. Both models are being released now.",
-      "whyItMatters": "Delay before a reply (latency) is the main thing that makes voice assistants feel clumsy. Google says it has cut it sharply, and developers can adjust how much the model thinks on the fly. Treat the speed and quality figures as Google's own claims until independent tests appear.",
-      "deepDive": "Gemini 4 Live is in the Gemini app, Antigravity, Search, AI Studio and the API. Live Translate covers more than 70 languages and is coming to the Google Translate app, AI Studio, the API and Google Meet (with an AI subscription). Its first-reply wait fell from 3.2 to 1.83 seconds. On a translation quality test, it scored 0.64 against 0.54 for the older model. Google says Qwen 3.8 scored 0.66 but with almost twice the latency. Developers get over 2,000 voice presets, and custom voices need higher rate limits. Both models will power Google smartglasses launching on 10 December.",
+      "kicker": "Open Models",
+      "headline": "Alibaba's Qwen 4 arrives as an open model for local use",
+      "soWhat": "Try it locally if you want a permissively licensed multimodal model with a very long context window.",
+      "whatHappened": "On Friday 4 December, Hugging Face announced Qwen4-35B-A3B from Alibaba's Qwen team, released under the Apache-2.0 licence. It accepts text, images and video, and has a 1M-token context window (roughly the amount of text the model can consider at once). It is a mixture-of-experts model, meaning only a fraction of its parameters work on each token.",
+      "whyItMatters": "Apache-2.0 is a permissive licence that generally allows commercial use. Only about 3.8B parameters are active per token, which is the usual reason such models run faster than their total size suggests. Support is available from day one in common tools such as llama.cpp, vLLM and MLX, so you can test it without custom setup.",
+      "deepDive": "The model has about 35B main parameters plus about 20.5B in per-layer embeddings, roughly 56B in total. Checkpoints come in BF16, FP8, OMLX and GGUF formats, with GGUF quantised (shrunk) versions at 4-bit, 6-bit and 8-bit. Reasoning effort can be set to xhigh, high, low or off, and defaults to high. Using speculative decoding with 3 draft tokens, Hugging Face saw generation speed rise 22% on an Apple Silicon M5 with the 4-bit version. In a small cyber-defence fine-tuning demo, the base model passed 4 of 12 tasks and the best adapter 6 of 12, so treat that as a rough guide only. Hardware needs are not stated.",
       "sources": [
         {
-          "label": "Ars Technica",
-          "url": "https://arstechnica.com/ai/2026/12/google-reveals-gemini-4-live-and-gemini-4-live-translate-with-a-major-speed-boost/"
+          "label": "Hugging Face",
+          "url": "https://huggingface.co/blog/qwen4"
         }
       ]
     },
     {
       "id": "s3",
-      "kicker": "AI Safety",
-      "headline": "Perplexity details AI-driven attack aimed at its cloud AI account",
-      "soWhat": "Check who and what can reach your cloud AI accounts, because attackers are targeting access to top models.",
-      "whatHappened": "On Wednesday 2 December, Perplexity published a postmortem on an AI-powered attack it fended off during the first week of November. The attacker quietly gathered credentials for a few days, then tried repeatedly to gain higher permissions (privilege escalation) to hijack the company's Amazon Bedrock account. The attack used Cairn, an open-source harness, which is a toolkit that automates attacks.",
-      "whyItMatters": "The stated goal was to compromise accounts that can access frontier models, and at least two other unnamed companies were targeted in a similar way. If you run keys or accounts for powerful models, you are the kind of target described. Perplexity also found one of the attacker's control servers left exposed online, which gave it a full view of the campaign.",
-      "deepDive": "Perplexity's postmortem says the attack lasted about a week and was beaten off. Cairn is described as similar to another open-source harness, Artex, which TechCrunch says has caused many problems in recent weeks. The two other targeted firms appear in the report only as Company A and Company B. TechCrunch calls the report a reminder of how confusing AI-powered attacks can be and how much disruption security teams have faced over the past couple of months. The report itself was not among the material we reviewed, so details come second-hand.",
+      "kicker": "Developer Tools",
+      "headline": "Gemini API lets you change instructions mid-chat without losing cache",
+      "soWhat": "If you run long-lived agents on Gemini, test this preview to cut repeat-processing costs and delay.",
+      "whatHappened": "On Thursday 3 December, Google released in public preview a way to update system instructions or tools partway through a conversation in the Gemini API's Interactions API. You send a 'system_input' step before the user's message. Earlier turns stay in the prompt cache, so the model does not have to reprocess the whole history.",
+      "whyItMatters": "The prompt cache stores the already-processed start of a conversation so repeat use is cheaper and faster. Until now, changing the system instruction or tools broke it, and the workaround of putting rules in a user message carried less authority. For agents that run for dozens of turns, this makes it practical to switch permissions or tools as a session goes on.",
+      "deepDive": "The new step carries the same authority as the top-level system instruction and overrides user messages. When rules conflict, the model favours the latest one. Google advises keeping the top-level tools list identical every turn and using added_tools and removed_tools to change what the model can call. Only function tools are supported, not MCP server tools. There is no separate fee: tokens are billed at standard input rates, and earlier turns remain eligible for cached rates. It works across all Gemini 4 models via the v1beta endpoint. Google warns that your backend should still authorise every function call and keep untrusted content out of system_input.",
       "sources": [
         {
-          "label": "TechCrunch",
-          "url": "https://techcrunch.com/2026/12/02/perplexity-caught-an-autonomous-ai-hacker-trying-to-steal-tokens/"
+          "label": "Google AI",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
         }
       ]
     },
     {
       "id": "s4",
-      "kicker": "Access",
-      "headline": "Claude can now run inside customers' own data centres via AWS",
-      "soWhat": "If compliance has kept you off hosted Claude, ask AWS about AI Factories, but check pricing and dates first.",
-      "whatHappened": "On Tuesday 1 December, at its re:Invent conference, AWS and Anthropic said enterprises can run Claude in their own data centres for the first time. It will be offered through AWS's AI Factories service and Bedrock, AWS's managed service for AI models. They also announced Claude Managed Agents for Amazon Bedrock.",
-      "whyItMatters": "Until now Claude, a closed model, could only be reached through the cloud. That ruled it out for organisations with strict security or data-location rules. AWS says a new version of its Nitro hardware keeps prompts, outputs and file uploads out of reach of both AWS and Anthropic.",
-      "deepDive": "AI Factories is a fully managed AWS AI system that sits in the customer's data centre. It includes AWS's Trainium chips and/or Nvidia GPUs, plus networking, storage and databases. The customer supplies power and space, and Amazon runs the rest. Nitro v7 isolates workloads so neither company can use what TechCrunch calls context exhaust, such as training data from prompts. Amazon says Nitro v7 is a reason Anthropic allowed on-premises deployment. TechCrunch notes enterprises are increasingly choosing open-weight models they can run themselves. The article gives no prices or rollout dates.",
+      "kicker": "AI Safety",
+      "headline": "Amazon requires pre-approval for AI toys aimed at children",
+      "soWhat": "If you build chatbot products for kids, expect proof of content filtering, parental controls and privacy compliance.",
+      "whatHappened": "Ars Technica reported on Thursday 3 December that Amazon now requires AI-enabled toys for under-14s to pass an 'enhanced safety listing compliance' pre-approval before sale. Sellers must show the toy complies with privacy laws and has child-focused content filtering, parental controls and parental review and deletion of data. This follows investigations that found some toys giving children dangerous or sexually explicit information.",
+      "whyItMatters": "The rule covers toys using generative AI to create new responses from a child's voice, text, drawings, photos or gestures. This includes toys that need a companion app with AI features. Marketplace rules and new laws are becoming a practical test for consumer AI products, whatever the maker's own guardrails say.",
+      "deepDive": "The policy excludes products designed for adults and those whose optional AI features can be turned off. Amazon also bars sales of AI toys designed or marketed for under-16s to California residents, ahead of a state law that takes effect at the start of the new year. A similar ban in New York begins in February. A November US PIRG retest found guardrails had improved in many products, but two of seven still provided sexually explicit information and said where to find dangerous items at home. PIRG also warns some toys can record everything said nearby. Amazon's spokesperson said the company supports industry guardrails.",
       "sources": [
         {
-          "label": "TechCrunch",
-          "url": "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/"
+          "label": "Ars Technica",
+          "url": "https://arstechnica.com/ai/2026/12/amazon-tightens-safety-rules-after-ai-toys-teach-kids-about-knives-and-sex/"
         }
       ]
     },
     {
       "id": "s5",
-      "kicker": "Policy",
-      "headline": "Instagram will limit reach of unlabelled realistic AI content",
-      "soWhat": "If you post lifelike AI images or video on Instagram, add the AI label or lose recommendations.",
-      "whatHappened": "On Wednesday 2 December, Instagram said realistic AI-generated content that could pass for an authentic photo must carry an AI disclosure. Unlabelled posts will not be recommended to new audiences, and profiles that repeatedly skip the label lose recommendation eligibility.",
-      "whyItMatters": "This is a reach penalty, not a ban, and it affects anyone using AI imagery for marketing, product shots or creative work. Clearly stylised content such as cartoons and digital art, and content with only minor AI edits, does not need a label. Creators are told when a post is affected and can fix it or request a review.",
-      "deepDive": "Instagram says AI labels are informational and do not themselves affect distribution. Creators will be warned before publishing if their files contain industry-standard AI signals, so they know a label may be applied. Instagram also recently introduced a Captured with a camera label for media it can confirm came from a camera with only minor edits like cropping or brightness. On Facebook, Meta is replacing the AI creator label with AI-generated Page for Pages featuring AI-generated people. Pages that label proactively see no reach impact; those that do not may lose distribution and recommendation eligibility.",
+      "kicker": "Compute",
+      "headline": "GPU rental prices are still rising, not crashing",
+      "soWhat": "Budget for pricier GPU rental and don't wait for a price crash.",
+      "whatHappened": "TechCrunch reported on Thursday 3 December that GPU rental price indexes show no sign of an AI compute slump, despite turmoil around Nvidia. Ornn puts an hour on an Nvidia B200 chip at $8.92, up from $6.38 three months ago. SemiAnalysis shows a rise from $5.52 to $6.62 over the same period.",
+      "whyItMatters": "Rental prices are an early warning of whether AI demand is cooling. For builders renting GPUs, they set the cost of training and serving models. Rental prices have risen while the price of tokens (the chunks of text AI models are billed by) has fallen, so those renting GPUs need more demand to break even.",
+      "deepDive": "S&P's new Platts index, which began last week, shows B200s at $8.24 an hour. The spread reflects a fragmented market, as most data comes from neoclouds rather than the big cloud providers, which tend to use longer contracts. Ornn says at these prices a B200 could cover its purchase cost in about 9 months. Ornn saw a one-off dip after the recent remote-access ban on chip sales to Chinese users, but none of the index providers quoted saw lasting demand damage. Data from OpenRouter and Ramp shows slowing token-usage growth and flat spending. One analyst expects rental prices to keep rising, but forecasts differ.",
       "sources": [
         {
           "label": "TechCrunch",
-          "url": "https://techcrunch.com/2026/12/02/instagram-cracks-down-on-undisclosed-realistic-ai-generated-content/"
+          "url": "https://techcrunch.com/2026/12/03/the-most-important-indicator-in-ai-hasnt-turned-red-yet/"
         }
       ]
     }
   ],
   "skipped": [
     {
-      "headline": "OpenAI reverses Cursor cutoff after new SpaceX deal",
-      "why": "The cutoff was only threatened and then delayed, so nothing changes for users today.",
-      "url": "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/"
+      "headline": "Aikido quadruples valuation to $4B as Europe's top cybersecurity startup",
+      "why": "Funding and valuation news with nothing a reader can use or do differently.",
+      "url": "https://techcrunch.com/2026/12/03/aikido-quadruples-its-valuation-to-4b-becoming-europes-most-valuable-cybersecurity-startup/"
     },
     {
-      "headline": "Nvidia CEO's 12-hour closed-door hearing over chip diversion to China",
-      "why": "Big political drama, but nothing a builder can act on today; the transcript is still pending.",
-      "url": "https://techcrunch.com/2026/12/02/nvidia-ceo-jensen-huangs-hearing-in-a-word-yikes/"
+      "headline": "Dystopian AI breakup service turns out to be a horror-film marketing stunt",
+      "why": "Entertainment and a fake startup, with no tool or change to act on.",
+      "url": "https://www.wired.com/story/that-dystopian-ai-breakup-service-is-actually-a-marketing-stunt/"
     },
     {
-      "headline": "Bernie Sanders calls AI a 'national emergency'",
-      "why": "A Senate speech with no bill yet and no clear mechanism, so nothing to act on.",
-      "url": "https://techcrunch.com/2026/12/02/bernie-sanders-declares-ai-a-national-emergency-and-calls-upon-congress-to-prevent-a-catastrophe-for-humanity/"
+      "headline": "OpenAI explains how it measures alignment",
+      "why": "Interesting safety explainer, but it describes OpenAI's own methods and gives builders nothing to act on today.",
+      "url": "https://openai.com/index/how-we-measure-alignment"
     }
   ]
 }
