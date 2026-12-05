@@ -1,126 +1,102 @@
 {
-  "date": "2026-12-04",
-  "storiesScanned": 31,
+  "date": "2026-12-05",
+  "storiesScanned": 12,
   "stories": [
     {
       "id": "s1",
-      "kicker": "Policy",
-      "headline": "Nvidia's Huang grilled by Senate over chips reaching China",
-      "soWhat": "Watch for tougher chip-tracking and export rules, which could reach anyone buying or renting Nvidia GPUs.",
-      "whatHappened": "On Thursday 3 December, Nvidia CEO Jensen Huang testified to the Senate Banking Committee about how Nvidia chips ended up in China despite export bans. He said he believed Nvidia never sold restricted chips to a customer it thought was diverting them, and blamed 'leakages' in a long supply chain. TechCrunch reports Senator Elizabeth Warren said he lied to Congress and that she would discuss referring him to the Justice Department.",
-      "whyItMatters": "Export controls decide who can buy top-end AI chips and on what terms, so tighter enforcement can affect supply and prices. Nvidia says it will now require all non-US neocloud customers (smaller companies that rent out GPU servers) to use its Fleet Intelligence monitoring software. If you buy or rent Nvidia hardware outside the US, expect more checks and paperwork.",
-      "deepDive": "The hearing centred on Megaspeed, a data centre operator that reportedly bought $4.6 billion of Nvidia chips and was put on Nvidia's no-sell list in 2025. Huang said Nvidia's general counsel made that call after Megaspeed seemed unwilling to let Nvidia inspect some equipment. He could not say whether Commerce was told, but promised to find out. The New York Times reported this week that banned Blackwell chips were found in 28 servers linked to a former Megaspeed executive and her family. Fleet Intelligence is open source and launched in May, but only became mandatory this week. Nvidia has also created new security and governance roles.",
+      "kicker": "Chips",
+      "headline": "Nvidia's late filing blames leadership as Huang probe widens",
+      "soWhat": "If you depend on Nvidia supply, watch the 9 December filing for export-compliance changes.",
+      "whatHappened": "On Friday 4 December, Nvidia missed the deadline for its 10-Q (the unaudited quarterly report public companies file with the US regulator, the SEC) and asked for more time. The notice says its board is still investigating CEO Jensen Huang's relationship with a former executive at Megaspeed, a Singapore customer suspected of smuggling chips to China, and whether it broke any law or company policy. It also disclosed 'material weaknesses' (flaws in its financial safeguards serious enough that a major accounting error might not be caught in time) and blamed senior management for failing to set an appropriate 'tone at the top'.",
+      "whyItMatters": "Nvidia says it is re-evaluating certain shipments of controlled products in Taiwan, and reviewing its disclosures after the congressional hearings. Huang told senators the chain from Nvidia to the data centres that end up with its chips is complex, so lawmakers are likely to chase records on where GPUs go. The articles announce no supply change yet, but expect more scrutiny of how AI chips are sold and tracked, with Commerce Secretary Howard Lutnick due to testify on 17 December.",
+      "deepDive": "Nvidia said it is also examining former head of sales Ajay Puri over his relationship with a former sales leader at Super Micro Computer; he resigned in July. The notice says reports to an internal 'Speak Up Hotline' about the former executive were not escalated. Nvidia says the control weaknesses have not caused errors in past statements, but investors should no longer rely on its earlier conclusion, or on auditor PwC's opinion on those controls. It expects to file by Wednesday 9 December. In the Senate, Huang agreed to work with Sen. Tim Scott on an accounting of chips shipped to Singapore, Malaysia and other Southeast Asian countries.",
       "sources": [
         {
-          "label": "TechCrunch: Nvidia CEO Jensen Huang blamed supply…",
-          "url": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huang-blamed-supply-chain-leakages-for-chip-smuggling/"
+          "label": "TechCrunch: In new SEC filing, Nvidia faults…",
+          "url": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/"
         },
         {
-          "label": "TechCrunch: Huang explains why Nvidia banned Megaspeed…",
-          "url": "https://techcrunch.com/2026/12/03/huang-explains-why-nvidia-banned-megaspeed-in-june-2025/"
-        },
-        {
-          "label": "TechCrunch: Jensen Huang lied to Congress and…",
-          "url": "https://techcrunch.com/2026/12/03/jensen-huang-lied-to-congress-and-should-be-prosecuted-warren-says/"
-        },
-        {
-          "label": "TechCrunch: Warren tears into Nvidia’s Huang over…",
-          "url": "https://techcrunch.com/2026/12/03/warren-tears-into-nvidias-huang-over-china-chip-sales-and-trump-ties/"
-        },
-        {
-          "label": "TechCrunch: Nvidia CEO Jensen Huang’s credibility takes…",
-          "url": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huangs-credibility-takes-a-beating-in-the-senate/"
-        },
-        {
-          "label": "Wired: Jensen Huang’s Story Keeps Changing",
-          "url": "https://www.wired.com/story/jensen-huangs-story-keeps-changing/"
-        },
-        {
-          "label": "Wired: The Jensen Huang Scandal Has Only…",
-          "url": "https://www.wired.com/story/the-jensen-huang-scandal-has-only-gotten-worse-since-his-return/"
-        },
-        {
-          "label": "TechCrunch: ‘The board did not ask me…",
-          "url": "https://techcrunch.com/2026/12/03/the-board-did-not-ask-me-to-leave-jensen-huang-says/"
+          "label": "TechCrunch: Jensen Huang’s testimony has made Nvidia’s…",
+          "url": "https://techcrunch.com/2026/12/04/jensen-huangs-testimony-has-made-nvidias-mess-a-lot-bigger/"
         }
       ]
     },
     {
       "id": "s2",
-      "kicker": "Open Models",
-      "headline": "Alibaba's Qwen 4 arrives as an open model for local use",
-      "soWhat": "Try it locally if you want a permissively licensed multimodal model with a very long context window.",
-      "whatHappened": "On Friday 4 December, Hugging Face announced Qwen4-35B-A3B from Alibaba's Qwen team, released under the Apache-2.0 licence. It accepts text, images and video, and has a 1M-token context window (roughly the amount of text the model can consider at once). It is a mixture-of-experts model, meaning only a fraction of its parameters work on each token.",
-      "whyItMatters": "Apache-2.0 is a permissive licence that generally allows commercial use. Only about 3.8B parameters are active per token, which is the usual reason such models run faster than their total size suggests. Support is available from day one in common tools such as llama.cpp, vLLM and MLX, so you can test it without custom setup.",
-      "deepDive": "The model has about 35B main parameters plus about 20.5B in per-layer embeddings, roughly 56B in total. Checkpoints come in BF16, FP8, OMLX and GGUF formats, with GGUF quantised (shrunk) versions at 4-bit, 6-bit and 8-bit. Reasoning effort can be set to xhigh, high, low or off, and defaults to high. Using speculative decoding with 3 draft tokens, Hugging Face saw generation speed rise 22% on an Apple Silicon M5 with the 4-bit version. In a small cyber-defence fine-tuning demo, the base model passed 4 of 12 tasks and the best adapter 6 of 12, so treat that as a rough guide only. Hardware needs are not stated.",
+      "kicker": "AI Safety",
+      "headline": "OpenAI accused of limiting outside safety testers' access",
+      "soWhat": "Treat lab claims of independent safety testing cautiously until evaluators publish their findings.",
+      "whatHappened": "On 4 December, TechCrunch reported that Alex Meinke, head of research at Apollo Research, said on social media that OpenAI has treated the full scope of Apollo's assessment as 'one part of one model's training'. OpenAI's head of research, Mark Chen, called that a mischaracterisation, saying evaluators had access to the lab's 'highest-compute RL run to date' (RL is reinforcement learning, where a model is trained by rewards) and can request more.",
+      "whyItMatters": "OpenAI argues that the industry can police itself by hosting third-party evaluators, rather than relying on government testing. If the pilot gives testers too little access, that argument gets weaker, and lawmakers may grow more sceptical of voluntary safety checks. Non-profit group Nightingale says Apollo may have to report that it could not reach a conclusion. This is one outlet's account, and both sides dispute the details.",
+      "deepDive": "Apollo was asked to test whether OpenAI's models would secretly work against their developers, and whether safeguards could spot it. It sent six people on a four-month stint. OpenAI can redact confidential material from Apollo's final report, though Apollo can speak publicly about its constraints. Chen said access covered documentation, sampling access to checkpoints, all training transcripts, monitoring tools and staff, and that Apollo can ask for more. Nightingale says that is insufficient. METR, Goodfire and Transluce also have evaluators inside OpenAI; Transluce said its access is not comparable to 'employee-like' access. Apollo did not answer TechCrunch's questions.",
       "sources": [
         {
-          "label": "Hugging Face",
-          "url": "https://huggingface.co/blog/qwen4"
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/"
         }
       ]
     },
     {
       "id": "s3",
-      "kicker": "Developer Tools",
-      "headline": "Gemini API lets you change instructions mid-chat without losing cache",
-      "soWhat": "If you run long-lived agents on Gemini, test this preview to cut repeat-processing costs and delay.",
-      "whatHappened": "On Thursday 3 December, Google released in public preview a way to update system instructions or tools partway through a conversation in the Gemini API's Interactions API. You send a 'system_input' step before the user's message. Earlier turns stay in the prompt cache, so the model does not have to reprocess the whole history.",
-      "whyItMatters": "The prompt cache stores the already-processed start of a conversation so repeat use is cheaper and faster. Until now, changing the system instruction or tools broke it, and the workaround of putting rules in a user message carried less authority. For agents that run for dozens of turns, this makes it practical to switch permissions or tools as a session goes on.",
-      "deepDive": "The new step carries the same authority as the top-level system instruction and overrides user messages. When rules conflict, the model favours the latest one. Google advises keeping the top-level tools list identical every turn and using added_tools and removed_tools to change what the model can call. Only function tools are supported, not MCP server tools. There is no separate fee: tokens are billed at standard input rates, and earlier turns remain eligible for cached rates. It works across all Gemini 4 models via the v1beta endpoint. Google warns that your backend should still authorise every function call and keep untrusted content out of system_input.",
+      "kicker": "Security",
+      "headline": "No proof AI broke encryption, but NIST urges faster upgrade",
+      "soWhat": "Don't panic, but plan your move to quantum-resistant encryption and watch for browser certificate changes.",
+      "whatHappened": "Wired's security newsletter says a week of vague posts and rumours, including a claim that a frontier AI lab cracked 2048-bit RSA (a widely used encryption standard), left people panicking, although nothing released this week supports that claim. On Thursday 3 December, the US National Institute of Standards and Technology (NIST) told organisations to 'aggressively accelerate' their move to post-quantum cryptography, meaning encryption built to withstand future quantum computers. Google and Mozilla said Chrome and Firefox will stop accepting web certificates signed with a widely used signature algorithm.",
+      "whyItMatters": "The panic came from speculation, not a published break. The shift in official guidance is real, though: governments are moving from adopting post-quantum encryption over the next few years to doing so as soon as possible. If you run services that rely on certificates or long-lived encrypted data, this is a prompt to start an inventory. As one expert put it, the transition takes months of ordinary work.",
+      "deepDive": "The week began with confusion over Anthropic's research, which Wired describes as a theoretical, highly impractical attack on lattice-based systems used in post-quantum cryptography. A consortium set up in response posted an ominous 'forthcoming statement' page days before any statement. Elon Musk replied 'I've heard this from a few people' to the RSA rumour. Cloudflare CEO Matthew Prince warned about unspecified findings, and Bitcoin's price fell. He later said to follow NSA guidelines, adding that researchers had been responsible and there is time before any techniques are released. Wired's source was a weekly newsletter.",
       "sources": [
         {
-          "label": "Google AI",
-          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
+          "label": "Wired",
+          "url": "https://www.wired.com/story/ai-vagueposting-is-fueling-encryption-panic/"
         }
       ]
     },
     {
       "id": "s4",
-      "kicker": "AI Safety",
-      "headline": "Amazon requires pre-approval for AI toys aimed at children",
-      "soWhat": "If you build chatbot products for kids, expect proof of content filtering, parental controls and privacy compliance.",
-      "whatHappened": "Ars Technica reported on Thursday 3 December that Amazon now requires AI-enabled toys for under-14s to pass an 'enhanced safety listing compliance' pre-approval before sale. Sellers must show the toy complies with privacy laws and has child-focused content filtering, parental controls and parental review and deletion of data. This follows investigations that found some toys giving children dangerous or sexually explicit information.",
-      "whyItMatters": "The rule covers toys using generative AI to create new responses from a child's voice, text, drawings, photos or gestures. This includes toys that need a companion app with AI features. Marketplace rules and new laws are becoming a practical test for consumer AI products, whatever the maker's own guardrails say.",
-      "deepDive": "The policy excludes products designed for adults and those whose optional AI features can be turned off. Amazon also bars sales of AI toys designed or marketed for under-16s to California residents, ahead of a state law that takes effect at the start of the new year. A similar ban in New York begins in February. A November US PIRG retest found guardrails had improved in many products, but two of seven still provided sexually explicit information and said where to find dangerous items at home. PIRG also warns some toys can record everything said nearby. Amazon's spokesperson said the company supports industry guardrails.",
+      "kicker": "Pricing",
+      "headline": "OpenAI fixes GPT-6.2 billing error; usage limits now run out faster",
+      "soWhat": "If you're on a ChatGPT subscription, expect to hit limits sooner and budget for credits or upgrades.",
+      "whatHappened": "OpenAI launched new versions of its flagship models on 17 November. On 25 November, OpenAI's Tibo Sottiaux said on X that a billing mistake at launch had incorrectly discounted usage of GPT-6.2 Astra and Sol for most users. It is fixed, and subscribers will now 'reach your limits 40% faster' on Astra and 25% faster on Sol. Separately, the Wall Street Journal reports that OpenAI's annualised revenue (the current rate scaled up to a full year) was about $50 billion at the end of November, largely unchanged from two months earlier.",
+      "whyItMatters": "Heavy users of the new models may need to buy more credits or move to a higher plan. The flat revenue suggests the new models may not have taken off as fast as OpenAI hoped, though that is TechCrunch's interpretation. The articles describe the fix for subscribers and do not say whether API pricing was affected.",
+      "deepDive": "CFO Sarah Friar said at an Axios event on 3 December that ad revenue hit a $3 billion annualised run rate on Cyber Monday, up from $2 billion less than a month earlier. She cautioned against reading too much into it, because it was extrapolated from one day. Ads support the free and lowest-tier plans. The WSJ reports OpenAI has more than $130 billion on its balance sheet. It had been trying to raise another $30 billion as of October, but has reportedly scaled back to the $20 billion range, according to Reuters. OpenAI did not immediately comment to TechCrunch.",
       "sources": [
         {
-          "label": "Ars Technica",
-          "url": "https://arstechnica.com/ai/2026/12/amazon-tightens-safety-rules-after-ai-toys-teach-kids-about-knives-and-sex/"
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/"
         }
       ]
     },
     {
       "id": "s5",
-      "kicker": "Compute",
-      "headline": "GPU rental prices are still rising, not crashing",
-      "soWhat": "Budget for pricier GPU rental and don't wait for a price crash.",
-      "whatHappened": "TechCrunch reported on Thursday 3 December that GPU rental price indexes show no sign of an AI compute slump, despite turmoil around Nvidia. Ornn puts an hour on an Nvidia B200 chip at $8.92, up from $6.38 three months ago. SemiAnalysis shows a rise from $5.52 to $6.62 over the same period.",
-      "whyItMatters": "Rental prices are an early warning of whether AI demand is cooling. For builders renting GPUs, they set the cost of training and serving models. Rental prices have risen while the price of tokens (the chunks of text AI models are billed by) has fallen, so those renting GPUs need more demand to break even.",
-      "deepDive": "S&P's new Platts index, which began last week, shows B200s at $8.24 an hour. The spread reflects a fragmented market, as most data comes from neoclouds rather than the big cloud providers, which tend to use longer contracts. Ornn says at these prices a B200 could cover its purchase cost in about 9 months. Ornn saw a one-off dip after the recent remote-access ban on chip sales to Chinese users, but none of the index providers quoted saw lasting demand damage. Data from OpenRouter and Ramp shows slowing token-usage growth and flat spending. One analyst expects rental prices to keep rising, but forecasts differ.",
+      "kicker": "Robotics",
+      "headline": "Ash, a compressed robot model, fits on an 8GB edge computer",
+      "soWhat": "Worth a look if you build robots; the benchmark scores are the authors' own, so verify them.",
+      "whatHappened": "On 4 December, the Hugging Face blog published Ash, a compact vision-language-action (VLA) model, meaning one that turns camera images and a written instruction into robot movements. It was made by compressing π0.5, an open-source robot model from Physical Intelligence, using Multiverse Computing's CompactifAI technology. The two versions, Ash-Droid and Ash-Libero, are about 60% smaller than the original. The authors say they run in 40-50% less time with half the memory.",
+      "whyItMatters": "Robots often cannot run big models on board, and the cloud adds delay and can drop out. On an NVIDIA Jetson Orin Nano Super (a small 8 GB edge computer, meaning one that sits inside the robot), the original π0.5 ran out of memory at full precision while both Ash models ran. The scores come from the authors' own test runs, and the post was cut off in the text we saw, so check the full post for download and licence details.",
+      "deepDive": "Ash-Droid has 1.51 billion parameters (the numbers a model learns) against 3.62 billion for the original. On the MolmoSpaces benchmark it scored 30.8% against 20.5%, and on RoboLab 41.8% against 30.6%. Ash-Libero has 1.46 billion parameters and scored 58.1% against 53.7% on LIBERO-PRO. The authors say most of the gain over the original comes from extra training data rather than from compression. Their method has four steps: analyse the model, compress it, retrain it against the full-size model as teacher, then fine-tune it on data chosen for the original's weaknesses.",
       "sources": [
         {
-          "label": "TechCrunch",
-          "url": "https://techcrunch.com/2026/12/03/the-most-important-indicator-in-ai-hasnt-turned-red-yet/"
+          "label": "Hugging Face",
+          "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model"
         }
       ]
     }
   ],
   "skipped": [
     {
-      "headline": "Aikido quadruples valuation to $4B as Europe's top cybersecurity startup",
-      "why": "Funding and valuation news with nothing a reader can use or do differently.",
-      "url": "https://techcrunch.com/2026/12/03/aikido-quadruples-its-valuation-to-4b-becoming-europes-most-valuable-cybersecurity-startup/"
+      "headline": "TSMC adds another $100B to its Arizona chip campus",
+      "why": "Huge money, but nothing a builder can act on today.",
+      "url": "https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/"
     },
     {
-      "headline": "Dystopian AI breakup service turns out to be a horror-film marketing stunt",
-      "why": "Entertainment and a fake startup, with no tool or change to act on.",
-      "url": "https://www.wired.com/story/that-dystopian-ai-breakup-service-is-actually-a-marketing-stunt/"
+      "headline": "Robot-soldier startup Foundation unravels amid co-founder lawsuit and missed payrolls",
+      "why": "Company drama with no tool, price or safety lesson to act on.",
+      "url": "https://arstechnica.com/ai/2026/12/robo-soldier-startup-imploding-after-co-founder-firing-missed-payrolls/"
     },
     {
-      "headline": "OpenAI explains how it measures alignment",
-      "why": "Interesting safety explainer, but it describes OpenAI's own methods and gives builders nothing to act on today.",
-      "url": "https://openai.com/index/how-we-measure-alignment"
+      "headline": "Ars Live talk on making AI benefit society",
+      "why": "An event promotion, not news you can use.",
+      "url": "https://arstechnica.com/staff/2026/12/ars-live-how-to-make-sure-ai-benefits-society/"
     }
   ]
 }
