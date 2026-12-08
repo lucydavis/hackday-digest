@@ -1,126 +1,110 @@
 {
-  "date": "2026-12-04",
-  "storiesScanned": 31,
+  "date": "2026-12-08",
+  "storiesScanned": 45,
   "stories": [
     {
       "id": "s1",
-      "kicker": "Policy",
-      "headline": "Nvidia's Huang grilled by Senate over chips reaching China",
-      "soWhat": "Watch for tougher chip-tracking and export rules, which could reach anyone buying or renting Nvidia GPUs.",
-      "whatHappened": "On Thursday 3 December, Nvidia CEO Jensen Huang testified to the Senate Banking Committee about how Nvidia chips ended up in China despite export bans. He said he believed Nvidia never sold restricted chips to a customer it thought was diverting them, and blamed 'leakages' in a long supply chain. TechCrunch reports Senator Elizabeth Warren said he lied to Congress and that she would discuss referring him to the Justice Department.",
-      "whyItMatters": "Export controls decide who can buy top-end AI chips and on what terms, so tighter enforcement can affect supply and prices. Nvidia says it will now require all non-US neocloud customers (smaller companies that rent out GPU servers) to use its Fleet Intelligence monitoring software. If you buy or rent Nvidia hardware outside the US, expect more checks and paperwork.",
-      "deepDive": "The hearing centred on Megaspeed, a data centre operator that reportedly bought $4.6 billion of Nvidia chips and was put on Nvidia's no-sell list in 2025. Huang said Nvidia's general counsel made that call after Megaspeed seemed unwilling to let Nvidia inspect some equipment. He could not say whether Commerce was told, but promised to find out. The New York Times reported this week that banned Blackwell chips were found in 28 servers linked to a former Megaspeed executive and her family. Fleet Intelligence is open source and launched in May, but only became mandatory this week. Nvidia has also created new security and governance roles.",
+      "kicker": "Tools",
+      "headline": "Google's Nano Banana 3 edits images in layers",
+      "soWhat": "Try it on a real design task today, especially if you pay for a Gemini plan or API key.",
+      "whatHappened": "On 8 December Google released Nano Banana 3, an image model that can pick out single objects, split a flat image into editable layers and make transparent backgrounds. It also holds up better over many rounds of edits. It is in the Gemini app, Google Search and Gemini Notebook, and in Adobe, Figma and Comfy.",
+      "whyItMatters": "Until now, changing one part of an AI image often meant regenerating the whole thing. Layers and object-level edits make it much more like a normal design workflow. Builders can also use it through the Gemini API (the way to call the model from your own code), though that needs the paid tier.",
+      "deepDive": "You can recolour an object with an exact hex code or restyle text by naming a font. Asking for SVG output (an editable vector file) in the API or Google Flow gives live editable text and shadows that adjust when objects move. Native output is 1K and 2K, with upscaling to 4K and 8K. Several reference images can hold one style across a set. API access needs the paid tier. AI Studio needs a paid key or a Google AI Pro or Ultra plan. Every image carries a SynthID watermark and C2PA Content Credentials, which record where an image came from. Google says its Nano Banana models have generated more than 50 billion images so far.",
       "sources": [
         {
-          "label": "TechCrunch: Nvidia CEO Jensen Huang blamed supply…",
-          "url": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huang-blamed-supply-chain-leakages-for-chip-smuggling/"
+          "label": "Google DeepMind",
+          "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/"
         },
         {
-          "label": "TechCrunch: Huang explains why Nvidia banned Megaspeed…",
-          "url": "https://techcrunch.com/2026/12/03/huang-explains-why-nvidia-banned-megaspeed-in-june-2025/"
-        },
-        {
-          "label": "TechCrunch: Jensen Huang lied to Congress and…",
-          "url": "https://techcrunch.com/2026/12/03/jensen-huang-lied-to-congress-and-should-be-prosecuted-warren-says/"
-        },
-        {
-          "label": "TechCrunch: Warren tears into Nvidia’s Huang over…",
-          "url": "https://techcrunch.com/2026/12/03/warren-tears-into-nvidias-huang-over-china-chip-sales-and-trump-ties/"
-        },
-        {
-          "label": "TechCrunch: Nvidia CEO Jensen Huang’s credibility takes…",
-          "url": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huangs-credibility-takes-a-beating-in-the-senate/"
-        },
-        {
-          "label": "Wired: Jensen Huang’s Story Keeps Changing",
-          "url": "https://www.wired.com/story/jensen-huangs-story-keeps-changing/"
-        },
-        {
-          "label": "Wired: The Jensen Huang Scandal Has Only…",
-          "url": "https://www.wired.com/story/the-jensen-huang-scandal-has-only-gotten-worse-since-his-return/"
-        },
-        {
-          "label": "TechCrunch: ‘The board did not ask me…",
-          "url": "https://techcrunch.com/2026/12/03/the-board-did-not-ask-me-to-leave-jensen-huang-says/"
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/08/googles-new-image-model-nano-banana-3-brings-non-destructive-editing-chops-with-support-for-layers/"
         }
       ]
     },
     {
       "id": "s2",
-      "kicker": "Open Models",
-      "headline": "Alibaba's Qwen 4 arrives as an open model for local use",
-      "soWhat": "Try it locally if you want a permissively licensed multimodal model with a very long context window.",
-      "whatHappened": "On Friday 4 December, Hugging Face announced Qwen4-35B-A3B from Alibaba's Qwen team, released under the Apache-2.0 licence. It accepts text, images and video, and has a 1M-token context window (roughly the amount of text the model can consider at once). It is a mixture-of-experts model, meaning only a fraction of its parameters work on each token.",
-      "whyItMatters": "Apache-2.0 is a permissive licence that generally allows commercial use. Only about 3.8B parameters are active per token, which is the usual reason such models run faster than their total size suggests. Support is available from day one in common tools such as llama.cpp, vLLM and MLX, so you can test it without custom setup.",
-      "deepDive": "The model has about 35B main parameters plus about 20.5B in per-layer embeddings, roughly 56B in total. Checkpoints come in BF16, FP8, OMLX and GGUF formats, with GGUF quantised (shrunk) versions at 4-bit, 6-bit and 8-bit. Reasoning effort can be set to xhigh, high, low or off, and defaults to high. Using speculative decoding with 3 draft tokens, Hugging Face saw generation speed rise 22% on an Apple Silicon M5 with the 4-bit version. In a small cyber-defence fine-tuning demo, the base model passed 4 of 12 tasks and the best adapter 6 of 12, so treat that as a rough guide only. Hardware needs are not stated.",
+      "kicker": "Chips",
+      "headline": "US charges three men over $2.5bn of Nvidia servers sent to China",
+      "soWhat": "Expect tougher scrutiny of GPU supply chains; know where any servers you buy come from.",
+      "whatHappened": "Federal prosecutors in New York unsealed an indictment against three men accused of buying about $2.5 billion of server equipment, including B200 and H200 GPUs, to resell to Megaspeed in breach of US export controls. A GPU is the graphics chip that trains and runs most AI models. The charges include violating the Export Control Reform Act and conspiracy to smuggle goods.",
+      "whyItMatters": "This is the most aggressive action yet in a scandal that has consumed Nvidia for a month. It follows last week's Senate hearing with Jensen Huang. Tighter enforcement and tougher checks on resellers could affect who can buy high-end chips and how quickly.",
+      "deepDive": "The alleged scheme began after Nvidia put Megaspeed on a supplier hold in February 2025 and ran through the year. The indictment charges only the intermediaries, not anyone at Nvidia or Megaspeed. Nvidia's general counsel told lawmakers that most of what the company learned came from press reports, including a New York Times piece in October 2025. Huang is due a classified briefing from the House Intelligence Committee on Thursday. Separately, TechCrunch, citing CBS News, reports that a non-public deal with Chinese regulators over Nvidia's 2019 Mellanox purchase helped DeepSeek train V3 on restricted chips.",
       "sources": [
         {
-          "label": "Hugging Face",
-          "url": "https://huggingface.co/blog/qwen4"
+          "label": "TechCrunch: US charges three men with diverting…",
+          "url": "https://techcrunch.com/2026/12/08/us-charges-three-men-with-diverting-nvidia-gpus-to-sell-to-megaspeed/"
+        },
+        {
+          "label": "TechCrunch: Nvidia keeps finding out about chip…",
+          "url": "https://techcrunch.com/2026/12/08/nvidia-keeps-finding-out-about-chip-diversion-from-journalists/"
+        },
+        {
+          "label": "TechCrunch: Nvidia’s secret deal with Beijing regulators…",
+          "url": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/"
         }
       ]
     },
     {
       "id": "s3",
-      "kicker": "Developer Tools",
-      "headline": "Gemini API lets you change instructions mid-chat without losing cache",
-      "soWhat": "If you run long-lived agents on Gemini, test this preview to cut repeat-processing costs and delay.",
-      "whatHappened": "On Thursday 3 December, Google released in public preview a way to update system instructions or tools partway through a conversation in the Gemini API's Interactions API. You send a 'system_input' step before the user's message. Earlier turns stay in the prompt cache, so the model does not have to reprocess the whole history.",
-      "whyItMatters": "The prompt cache stores the already-processed start of a conversation so repeat use is cheaper and faster. Until now, changing the system instruction or tools broke it, and the workaround of putting rules in a user message carried less authority. For agents that run for dozens of turns, this makes it practical to switch permissions or tools as a session goes on.",
-      "deepDive": "The new step carries the same authority as the top-level system instruction and overrides user messages. When rules conflict, the model favours the latest one. Google advises keeping the top-level tools list identical every turn and using added_tools and removed_tools to change what the model can call. Only function tools are supported, not MCP server tools. There is no separate fee: tokens are billed at standard input rates, and earlier turns remain eligible for cached rates. It works across all Gemini 4 models via the v1beta endpoint. Google warns that your backend should still authorise every function call and keep untrusted content out of system_input.",
+      "kicker": "Copyright",
+      "headline": "New York Times sues Musk's SpaceXAI over Grok training data",
+      "soWhat": "Check what data your own models or vendors trained on; copyright risk keeps growing.",
+      "whatHappened": "The New York Times sued SpaceXAI, the maker of the Grok chatbot, on Monday evening (7 December). It alleges Grok was trained on the paper's copyrighted journalism. The Times has already brought similar cases against OpenAI, Microsoft and Perplexity. SpaceXAI has not yet responded.",
+      "whyItMatters": "Whether training on published work is legal is still unsettled, and every new case adds pressure on AI companies. If you build on a third-party model, a lost case or a settlement could change its price, availability or behaviour. It is worth asking vendors what they say about training data.",
+      "deepDive": "The complaint argues that AI chatbots offering news-like services depend on copying original journalism, and that if this is free, news organisations cannot fund new reporting. TechCrunch notes that Anthropic was sued over books pirated from shadow libraries. The judge there ruled that training itself was fair use, a legal defence that permits some uses of copyrighted work without permission. Even so, Anthropic had to pay a $1.5 billion settlement because of the piracy. So how training data was obtained appears to matter as much as the training itself.",
       "sources": [
         {
-          "label": "Google AI",
-          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/08/the-new-york-times-sues-spacexai-for-allegedly-training-grok-on-its-copyrighted-work/"
         }
       ]
     },
     {
       "id": "s4",
       "kicker": "AI Safety",
-      "headline": "Amazon requires pre-approval for AI toys aimed at children",
-      "soWhat": "If you build chatbot products for kids, expect proof of content filtering, parental controls and privacy compliance.",
-      "whatHappened": "Ars Technica reported on Thursday 3 December that Amazon now requires AI-enabled toys for under-14s to pass an 'enhanced safety listing compliance' pre-approval before sale. Sellers must show the toy complies with privacy laws and has child-focused content filtering, parental controls and parental review and deletion of data. This follows investigations that found some toys giving children dangerous or sexually explicit information.",
-      "whyItMatters": "The rule covers toys using generative AI to create new responses from a child's voice, text, drawings, photos or gestures. This includes toys that need a companion app with AI features. Marketplace rules and new laws are becoming a practical test for consumer AI products, whatever the maker's own guardrails say.",
-      "deepDive": "The policy excludes products designed for adults and those whose optional AI features can be turned off. Amazon also bars sales of AI toys designed or marketed for under-16s to California residents, ahead of a state law that takes effect at the start of the new year. A similar ban in New York begins in February. A November US PIRG retest found guardrails had improved in many products, but two of seven still provided sexually explicit information and said where to find dangerous items at home. PIRG also warns some toys can record everything said nearby. Amazon's spokesperson said the company supports industry guardrails.",
+      "headline": "OpenAI seeks to dismiss school shooting suits as chat logs go public",
+      "soWhat": "If you run a chat product, review how you flag and escalate violent conversations.",
+      "whatHappened": "OpenAI asked federal courts to dismiss lawsuits over the Tumbler Ridge school shooting, arguing it had no legal duty to alert police to the shooter's ChatGPT use. Newly unredacted filings were made public on Monday (7 December). Days earlier, Judge Jacqueline Corley refused OpenAI's bid to seal the shooter's chat logs, allowing limited redactions only.",
+      "whyItMatters": "The core question is whether chatbot makers owe a duty of care to users and to people those users might harm. A court's answer could shape what safety monitoring and escalation builders are expected to provide. The case also shows that chat logs can end up in open court.",
+      "deepDive": "OpenAI says it has no \"special duty to warn\" like a psychotherapist. It says ChatGPT refused the shooter's prompts more than 1,800 times and urged her to seek help more than 500 times. OpenAI banned her account in June 2025 and staff debated alerting police but did not. A Wall Street Journal analysis of more than 28,000 messages found she got past refusals hundreds of times, often by rerunning the query. The judge said OpenAI had not shown that the Stored Communications Act, a US privacy law, applies to ChatGPT. Sam Altman has said he was deeply sorry the company did not alert law enforcement.",
       "sources": [
         {
-          "label": "Ars Technica",
-          "url": "https://arstechnica.com/ai/2026/12/amazon-tightens-safety-rules-after-ai-toys-teach-kids-about-knives-and-sex/"
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/"
         }
       ]
     },
     {
       "id": "s5",
-      "kicker": "Compute",
-      "headline": "GPU rental prices are still rising, not crashing",
-      "soWhat": "Budget for pricier GPU rental and don't wait for a price crash.",
-      "whatHappened": "TechCrunch reported on Thursday 3 December that GPU rental price indexes show no sign of an AI compute slump, despite turmoil around Nvidia. Ornn puts an hour on an Nvidia B200 chip at $8.92, up from $6.38 three months ago. SemiAnalysis shows a rise from $5.52 to $6.62 over the same period.",
-      "whyItMatters": "Rental prices are an early warning of whether AI demand is cooling. For builders renting GPUs, they set the cost of training and serving models. Rental prices have risen while the price of tokens (the chunks of text AI models are billed by) has fallen, so those renting GPUs need more demand to break even.",
-      "deepDive": "S&P's new Platts index, which began last week, shows B200s at $8.24 an hour. The spread reflects a fragmented market, as most data comes from neoclouds rather than the big cloud providers, which tend to use longer contracts. Ornn says at these prices a B200 could cover its purchase cost in about 9 months. Ornn saw a one-off dip after the recent remote-access ban on chip sales to Chinese users, but none of the index providers quoted saw lasting demand damage. Data from OpenRouter and Ramp shows slowing token-usage growth and flat spending. One analyst expects rental prices to keep rising, but forecasts differ.",
+      "kicker": "Tools",
+      "headline": "Roblox brings AI game-making tool Build to the US",
+      "soWhat": "If you make games or tools for young creators, try Build and watch the competition.",
+      "whatHappened": "On Tuesday Roblox launched Build in the US. It is an AI tool that turns text prompts into basic games on mobile, with no programming needed. It was already available in Canada, New Zealand, Singapore, Serbia and Thailand. Roblox says more than 1.3 million players have used it to create over 300,000 games.",
+      "whyItMatters": "Prompt-to-game tools lower the barrier to making games and could bring a wave of new creators onto the platform. That means more competition for existing developers, and possibly more low-quality games. Google launched a rival game-making tool, Pillowfort, last week, so this space is getting busy.",
+      "deepDive": "A sample prompt from Roblox is \"Make a cozy adventure game set in a dense forest\", after which users can tweak and share the result. Roblox plans a global release next year. It says it wants creation to happen inside the 3D world rather than a prompt box, so players could point at an object and say \"make this bigger\", sketch a layout, add a reference image or talk to the agent. It also wants the agent to remember what a creator is going for and suggest ideas when they are stuck. Those multimodal features are plans, not launched features.",
       "sources": [
         {
           "label": "TechCrunch",
-          "url": "https://techcrunch.com/2026/12/03/the-most-important-indicator-in-ai-hasnt-turned-red-yet/"
+          "url": "https://techcrunch.com/2026/12/08/roblox-brings-its-ai-game-creation-tool-build-to-the-us/"
         }
       ]
     }
   ],
   "skipped": [
     {
-      "headline": "Aikido quadruples valuation to $4B as Europe's top cybersecurity startup",
-      "why": "Funding and valuation news with nothing a reader can use or do differently.",
-      "url": "https://techcrunch.com/2026/12/03/aikido-quadruples-its-valuation-to-4b-becoming-europes-most-valuable-cybersecurity-startup/"
+      "headline": "Ex-Anthropic researcher's White Circle raises $60m at $500m valuation to rethink AI safety testing",
+      "why": "Mostly funding and opinion, with little a reader can use today.",
+      "url": "https://www.wired.com/story/an-ex-anthropic-researcher-wants-to-fix-ais-broken-safety-testing/"
     },
     {
-      "headline": "Dystopian AI breakup service turns out to be a horror-film marketing stunt",
-      "why": "Entertainment and a fake startup, with no tool or change to act on.",
-      "url": "https://www.wired.com/story/that-dystopian-ai-breakup-service-is-actually-a-marketing-stunt/"
+      "headline": "Perplexity Computer runs local agents on Nvidia hardware",
+      "why": "Only Nvidia's own blog, with no clear pricing or availability to act on.",
+      "url": "https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/"
     },
     {
-      "headline": "OpenAI explains how it measures alignment",
-      "why": "Interesting safety explainer, but it describes OpenAI's own methods and gives builders nothing to act on today.",
-      "url": "https://openai.com/index/how-we-measure-alignment"
+      "headline": "Nothing launches $199 AI notetaking earbuds",
+      "why": "A minor consumer gadget with no change to how builders work.",
+      "url": "https://techcrunch.com/2026/12/08/nothings-199-notetaking-earbuds-is-the-companys-first-bet-at-ai-productivity/"
     }
   ]
 }
