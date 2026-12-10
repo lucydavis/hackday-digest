@@ -1,126 +1,126 @@
 {
-  "date": "2026-12-04",
-  "storiesScanned": 31,
+  "date": "2026-12-10",
+  "storiesScanned": 49,
   "stories": [
     {
       "id": "s1",
-      "kicker": "Policy",
-      "headline": "Nvidia's Huang grilled by Senate over chips reaching China",
-      "soWhat": "Watch for tougher chip-tracking and export rules, which could reach anyone buying or renting Nvidia GPUs.",
-      "whatHappened": "On Thursday 3 December, Nvidia CEO Jensen Huang testified to the Senate Banking Committee about how Nvidia chips ended up in China despite export bans. He said he believed Nvidia never sold restricted chips to a customer it thought was diverting them, and blamed 'leakages' in a long supply chain. TechCrunch reports Senator Elizabeth Warren said he lied to Congress and that she would discuss referring him to the Justice Department.",
-      "whyItMatters": "Export controls decide who can buy top-end AI chips and on what terms, so tighter enforcement can affect supply and prices. Nvidia says it will now require all non-US neocloud customers (smaller companies that rent out GPU servers) to use its Fleet Intelligence monitoring software. If you buy or rent Nvidia hardware outside the US, expect more checks and paperwork.",
-      "deepDive": "The hearing centred on Megaspeed, a data centre operator that reportedly bought $4.6 billion of Nvidia chips and was put on Nvidia's no-sell list in 2025. Huang said Nvidia's general counsel made that call after Megaspeed seemed unwilling to let Nvidia inspect some equipment. He could not say whether Commerce was told, but promised to find out. The New York Times reported this week that banned Blackwell chips were found in 28 servers linked to a former Megaspeed executive and her family. Fleet Intelligence is open source and launched in May, but only became mandatory this week. Nvidia has also created new security and governance roles.",
+      "kicker": "Hardware",
+      "headline": "Nvidia plans to keep ownership of chips sold to regional clouds",
+      "soWhat": "If you rent GPUs from smaller cloud providers, ask them how Nvidia's new ownership model affects your capacity and terms.",
+      "whatHappened": "On Thursday 10 December, Jensen Huang told the House Intelligence Committee in a classified hearing that Nvidia will retain ownership of complete systems supplied to \"regional cloud providers\", starting with its Vera Rubin chips. A day earlier, a delayed quarterly filing warned that \"neocloud\" firms (smaller cloud companies than Amazon, Google or Meta) are struggling to raise money and finish data centres.",
+      "whyItMatters": "Smaller clouds that could once buy Nvidia servers outright may now have to rent them, with Nvidia tracking who uses them. That could change who can get capacity and on what terms. Nvidia also says it has agreed to buy capacity that neoclouds fail to sell, so trouble at these firms is now Nvidia's problem too.",
+      "deepDive": "Huang said the model starts immediately with Vera Rubin and would give Nvidia \"visibility into where every system is and who is using it\". It would add inspections and use Nvidia's Fleet Intelligence system to track GPUs. Cloud customers would have to disclose their end users and obtain US Commerce Department licences themselves. Nvidia has not said which customers count as regional. Wired suggests Nebius and Megaspeed could be affected, and says Huang did not signal changes for US firms. The filing also warns of possible export-control fines and says customers in Taiwan made up $30.3 billion, about a quarter of revenue.",
       "sources": [
         {
-          "label": "TechCrunch: Nvidia CEO Jensen Huang blamed supply…",
-          "url": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huang-blamed-supply-chain-leakages-for-chip-smuggling/"
+          "label": "Wired: The Nvidia Scandal Is Reshaping the…",
+          "url": "https://www.wired.com/story/the-nvidia-scandal-is-reshaping-the-chipmakers-business-model/"
         },
         {
-          "label": "TechCrunch: Huang explains why Nvidia banned Megaspeed…",
-          "url": "https://techcrunch.com/2026/12/03/huang-explains-why-nvidia-banned-megaspeed-in-june-2025/"
+          "label": "Wired: Nvidia Warns Investors of Potential Financial…",
+          "url": "https://www.wired.com/story/nvidia-warns-of-coming-financial-hits-for-jensen-huang-scandal/"
         },
         {
-          "label": "TechCrunch: Jensen Huang lied to Congress and…",
-          "url": "https://techcrunch.com/2026/12/03/jensen-huang-lied-to-congress-and-should-be-prosecuted-warren-says/"
+          "label": "TechCrunch: Nvidia just issued a slew of…",
+          "url": "https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/"
         },
         {
-          "label": "TechCrunch: Warren tears into Nvidia’s Huang over…",
-          "url": "https://techcrunch.com/2026/12/03/warren-tears-into-nvidias-huang-over-china-chip-sales-and-trump-ties/"
+          "label": "TechCrunch: Nvidia has reduced CEO Jensen Huang’s…",
+          "url": "https://techcrunch.com/2026/12/09/nvidia-has-reduced-jensen-huangs-salary-to-1/"
         },
         {
-          "label": "TechCrunch: Nvidia CEO Jensen Huang’s credibility takes…",
-          "url": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huangs-credibility-takes-a-beating-in-the-senate/"
-        },
-        {
-          "label": "Wired: Jensen Huang’s Story Keeps Changing",
-          "url": "https://www.wired.com/story/jensen-huangs-story-keeps-changing/"
-        },
-        {
-          "label": "Wired: The Jensen Huang Scandal Has Only…",
-          "url": "https://www.wired.com/story/the-jensen-huang-scandal-has-only-gotten-worse-since-his-return/"
-        },
-        {
-          "label": "TechCrunch: ‘The board did not ask me…",
-          "url": "https://techcrunch.com/2026/12/03/the-board-did-not-ask-me-to-leave-jensen-huang-says/"
+          "label": "Ars Technica",
+          "url": "https://arstechnica.com/tech-policy/2026/12/unsealed-texts-show-alice-huangs-alleged-role-in-smuggling-nvidia-chips-to-china/"
         }
       ]
     },
     {
       "id": "s2",
-      "kicker": "Open Models",
-      "headline": "Alibaba's Qwen 4 arrives as an open model for local use",
-      "soWhat": "Try it locally if you want a permissively licensed multimodal model with a very long context window.",
-      "whatHappened": "On Friday 4 December, Hugging Face announced Qwen4-35B-A3B from Alibaba's Qwen team, released under the Apache-2.0 licence. It accepts text, images and video, and has a 1M-token context window (roughly the amount of text the model can consider at once). It is a mixture-of-experts model, meaning only a fraction of its parameters work on each token.",
-      "whyItMatters": "Apache-2.0 is a permissive licence that generally allows commercial use. Only about 3.8B parameters are active per token, which is the usual reason such models run faster than their total size suggests. Support is available from day one in common tools such as llama.cpp, vLLM and MLX, so you can test it without custom setup.",
-      "deepDive": "The model has about 35B main parameters plus about 20.5B in per-layer embeddings, roughly 56B in total. Checkpoints come in BF16, FP8, OMLX and GGUF formats, with GGUF quantised (shrunk) versions at 4-bit, 6-bit and 8-bit. Reasoning effort can be set to xhigh, high, low or off, and defaults to high. Using speculative decoding with 3 draft tokens, Hugging Face saw generation speed rise 22% on an Apple Silicon M5 with the 4-bit version. In a small cyber-defence fine-tuning demo, the base model passed 4 of 12 tasks and the best adapter 6 of 12, so treat that as a rough guide only. Hardware needs are not stated.",
+      "kicker": "Access",
+      "headline": "Google AI Ultra plan now works inside third-party coding agents",
+      "soWhat": "If you pay for Ultra, try Gemini 4 in your usual coding agent before the pilot ends on 9 January.",
+      "whatHappened": "On 9 December, Google launched a pilot letting Google AI Ultra subscribers connect their personal plan to Amp, fx from Vercel, Hermes Agent, omp, OpenClaw, OpenCode and Pi. It gives a separate monthly allowance for Gemini 4 models. The pilot runs through 9 January 2027.",
+      "whyItMatters": "You can test Google's newest models in the tools you already use without touching your Google Antigravity limits. It is only a 30-day pilot, so don't build a workflow on it yet. Work or commercial code needs a paid Gemini API key instead.",
+      "deepDive": "Four models are available: Gemini 4 Neon, Gemini 4 Carbon, Gemini 4 Hydrogen and Gemini 3.5 Flash-Lite. Select \"Google AI Ultra plan\" in the agent's model provider settings. Apps get inference-only permissions, with no access to Gmail, Drive, chats or API keys. Only individual Ultra subscribers and family plan managers with a personal @gmail.com account are eligible. Pro, Plus and Workspace accounts are not. If you use up the allowance, you can connect an API key. Separately, Gemini in Chrome can now automatically apply saved skills (reusable instructions) on desktop, and you can create skills by chatting.",
       "sources": [
         {
-          "label": "Hugging Face",
-          "url": "https://huggingface.co/blog/qwen4"
+          "label": "Google AI",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/"
+        },
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/10/gemini-in-chrome-can-now-automatically-apply-saved-ai-skills/"
         }
       ]
     },
     {
       "id": "s3",
-      "kicker": "Developer Tools",
-      "headline": "Gemini API lets you change instructions mid-chat without losing cache",
-      "soWhat": "If you run long-lived agents on Gemini, test this preview to cut repeat-processing costs and delay.",
-      "whatHappened": "On Thursday 3 December, Google released in public preview a way to update system instructions or tools partway through a conversation in the Gemini API's Interactions API. You send a 'system_input' step before the user's message. Earlier turns stay in the prompt cache, so the model does not have to reprocess the whole history.",
-      "whyItMatters": "The prompt cache stores the already-processed start of a conversation so repeat use is cheaper and faster. Until now, changing the system instruction or tools broke it, and the workaround of putting rules in a user message carried less authority. For agents that run for dozens of turns, this makes it practical to switch permissions or tools as a session goes on.",
-      "deepDive": "The new step carries the same authority as the top-level system instruction and overrides user messages. When rules conflict, the model favours the latest one. Google advises keeping the top-level tools list identical every turn and using added_tools and removed_tools to change what the model can call. Only function tools are supported, not MCP server tools. There is no separate fee: tokens are billed at standard input rates, and earlier turns remain eligible for cached rates. It works across all Gemini 4 models via the v1beta endpoint. Google warns that your backend should still authorise every function call and keep untrusted content out of system_input.",
+      "kicker": "Tools",
+      "headline": "Google and Tether release new speech-to-text models, one of them open",
+      "soWhat": "If you build voice features, test Gemini Transcribe against your own audio, or try the open model for offline use.",
+      "whatHappened": "On 10 December, Google released Gemini Transcribe Live 1 for real-time streaming and Gemini Transcribe 1 for long recordings, both available now in the Gemini API and Google AI Studio. The same day, Tether AI Research released TranscribePsy2, an open speech recognition family that runs on phones, laptops and GPUs.",
+      "whyItMatters": "Accurate transcription of noisy phone calls and specialist terms is a common weak spot for voice agents. Google lets you pass up to 1,000 custom terms per request. TranscribePsy2 offers an Apache 2.0 option you can run yourself, but it cannot stream and covers European languages only.",
+      "deepDive": "Gemini Transcribe Live 1 supports 88 languages and handles 8kHz phone audio. Gemini Transcribe 1 supports 93 languages and audio up to eight hours, with word-level timestamps. It can separate up to 8 speakers on recordings under 15 minutes. Google reports a 2.2% word error rate (the share of words wrong) for Transcribe 1 on Artificial Analysis, but these are its own cited results. TranscribePsy2-0.6B covers 25 European languages and Tether says it beats NVIDIA's Parakeet-TDT-0.6B-v3 on all 25 Open ASR Leaderboard test sets. It is batch only, and its licence is stated for research and education.",
       "sources": [
         {
-          "label": "Google AI",
-          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
+          "label": "Google DeepMind",
+          "url": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/"
+        },
+        {
+          "label": "Hugging Face",
+          "url": "https://huggingface.co/blog/qvac/transcribepsy2"
         }
       ]
     },
     {
       "id": "s4",
       "kicker": "AI Safety",
-      "headline": "Amazon requires pre-approval for AI toys aimed at children",
-      "soWhat": "If you build chatbot products for kids, expect proof of content filtering, parental controls and privacy compliance.",
-      "whatHappened": "Ars Technica reported on Thursday 3 December that Amazon now requires AI-enabled toys for under-14s to pass an 'enhanced safety listing compliance' pre-approval before sale. Sellers must show the toy complies with privacy laws and has child-focused content filtering, parental controls and parental review and deletion of data. This follows investigations that found some toys giving children dangerous or sexually explicit information.",
-      "whyItMatters": "The rule covers toys using generative AI to create new responses from a child's voice, text, drawings, photos or gestures. This includes toys that need a companion app with AI features. Marketplace rules and new laws are becoming a practical test for consumer AI products, whatever the maker's own guardrails say.",
-      "deepDive": "The policy excludes products designed for adults and those whose optional AI features can be turned off. Amazon also bars sales of AI toys designed or marketed for under-16s to California residents, ahead of a state law that takes effect at the start of the new year. A similar ban in New York begins in February. A November US PIRG retest found guardrails had improved in many products, but two of seven still provided sexually explicit information and said where to find dangerous items at home. PIRG also warns some toys can record everything said nearby. Amazon's spokesperson said the company supports industry guardrails.",
+      "headline": "Google's SynthID Detector now reads Content Credentials and gets an API",
+      "soWhat": "If you handle user-uploaded media, test whether the Verify AI API can help you flag AI-made images.",
+      "whatHappened": "On 10 December, Google said SynthID Detector now checks uploaded images, video and audio for C2PA Content Credentials as well as invisible SynthID watermarks. Google Cloud also made the Verify AI API generally available for images.",
+      "whyItMatters": "C2PA Content Credentials are labels attached to a file that record where it came from. Checking labels and watermarks in one place gives moderation and trust teams a simpler way to judge origin. Neither method can catch everything, though. Unmarked content will still pass through.",
+      "deepDive": "The detector looks for SynthID watermarks from Google and partners, including OpenAI, NVIDIA, Kakao, Apple and new partner HeyGen. Google says the Verify AI API combines C2PA Content Credentials checks with broader AI image detection in a single API. The API is generally available for images only. The announcement we have is brief and gives no pricing, usage limits or accuracy figures, so check Google Cloud's documentation before planning around it.",
       "sources": [
         {
-          "label": "Ars Technica",
-          "url": "https://arstechnica.com/ai/2026/12/amazon-tightens-safety-rules-after-ai-toys-teach-kids-about-knives-and-sex/"
+          "label": "Google AI",
+          "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/"
         }
       ]
     },
     {
       "id": "s5",
-      "kicker": "Compute",
-      "headline": "GPU rental prices are still rising, not crashing",
-      "soWhat": "Budget for pricier GPU rental and don't wait for a price crash.",
-      "whatHappened": "TechCrunch reported on Thursday 3 December that GPU rental price indexes show no sign of an AI compute slump, despite turmoil around Nvidia. Ornn puts an hour on an Nvidia B200 chip at $8.92, up from $6.38 three months ago. SemiAnalysis shows a rise from $5.52 to $6.62 over the same period.",
-      "whyItMatters": "Rental prices are an early warning of whether AI demand is cooling. For builders renting GPUs, they set the cost of training and serving models. Rental prices have risen while the price of tokens (the chunks of text AI models are billed by) has fallen, so those renting GPUs need more demand to break even.",
-      "deepDive": "S&P's new Platts index, which began last week, shows B200s at $8.24 an hour. The spread reflects a fragmented market, as most data comes from neoclouds rather than the big cloud providers, which tend to use longer contracts. Ornn says at these prices a B200 could cover its purchase cost in about 9 months. Ornn saw a one-off dip after the recent remote-access ban on chip sales to Chinese users, but none of the index providers quoted saw lasting demand damage. Data from OpenRouter and Ramp shows slowing token-usage growth and flat spending. One analyst expects rental prices to keep rising, but forecasts differ.",
+      "kicker": "Tools",
+      "headline": "Amazon adds failure tracking over time to Bedrock AgentCore",
+      "soWhat": "If you run AI agents on AWS, try enabling continuous insights in a test account to spot recurring failures.",
+      "whatHappened": "AWS announced continuous insights for Amazon Bedrock AgentCore on 10 December. It groups agent failures into named insights with permanent IDs and updates them as new sessions arrive. A companion AWS post describes a Hyland prototype that gives each agent version a signed, committee-approved \"passport\" checked on every call.",
+      "whyItMatters": "Until now, each batch of failures was analysed separately, so names and groupings changed between runs. Stable IDs let you see whether a prompt, tool or model change made a problem better or worse. There is no extra charge for insights at launch.",
+      "deepDive": "It runs in the background on sessions scored by the built-in Failure Analysis evaluator. To turn it on, add that evaluator to your online evaluation configuration and enable the Agent Insight Store with the UpdateAgentInsightStore API. The store starts disabled and uses an AWS-owned encryption key unless you choose your own. Each insight includes root causes, suggested fixes and sample sessions. AWS's walkthrough recommends a non-production account because the sample creates about 76 resources. The Hyland governance work is a prototype, not a product, and AWS says to add more before production.",
       "sources": [
         {
-          "label": "TechCrunch",
-          "url": "https://techcrunch.com/2026/12/03/the-most-important-indicator-in-ai-hasnt-turned-red-yet/"
+          "label": "AWS Machine Learning: Track agent failures with continuous insights…",
+          "url": "https://aws.amazon.com/blogs/machine-learning/track-agent-failures-with-continuous-insights-in-amazon-bedrock-agentcore/"
+        },
+        {
+          "label": "AWS Machine Learning: From approval to enforcement: How Hyland…",
+          "url": "https://aws.amazon.com/blogs/machine-learning/from-approval-to-enforcement-how-hyland-and-aws-built-ai-agent-governance-with-agentcore/"
         }
       ]
     }
   ],
   "skipped": [
     {
-      "headline": "Aikido quadruples valuation to $4B as Europe's top cybersecurity startup",
-      "why": "Funding and valuation news with nothing a reader can use or do differently.",
-      "url": "https://techcrunch.com/2026/12/03/aikido-quadruples-its-valuation-to-4b-becoming-europes-most-valuable-cybersecurity-startup/"
+      "headline": "Valkai hits $1.5B valuation after Sequoia, Index and a16z cheques",
+      "why": "Big money, but nothing you can use or do differently.",
+      "url": "https://techcrunch.com/2026/12/09/ai-drug-discovery-startup-valkai-hits-1-5b-valuation-after-checks-from-sequoia-index-a16z/"
     },
     {
-      "headline": "Dystopian AI breakup service turns out to be a horror-film marketing stunt",
-      "why": "Entertainment and a fake startup, with no tool or change to act on.",
-      "url": "https://www.wired.com/story/that-dystopian-ai-breakup-service-is-actually-a-marketing-stunt/"
+      "headline": "Amazon to release mobile AI gadgets in 2027, says Panay",
+      "why": "A hint about future hardware a year away, with no product or details to act on.",
+      "url": "https://arstechnica.com/gadgets/2026/12/amazon-will-release-mobile-ai-gadgets-in-2027-customers-want-it-panay-says/"
     },
     {
-      "headline": "OpenAI explains how it measures alignment",
-      "why": "Interesting safety explainer, but it describes OpenAI's own methods and gives builders nothing to act on today.",
-      "url": "https://openai.com/index/how-we-measure-alignment"
+      "headline": "Gemini Notebook upgrade claims 93% fewer hallucinations",
+      "why": "Google's own internal benchmark, limited to paid subscribers, so test it yourself before trusting it.",
+      "url": "https://arstechnica.com/ai/2026/12/gemini-notebook-upgrade-promises-93-fewer-hallucinations/"
     }
   ]
 }
