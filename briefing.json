@@ -1,126 +1,102 @@
 {
-  "date": "2026-12-04",
-  "storiesScanned": 31,
+  "date": "2026-12-12",
+  "storiesScanned": 17,
   "stories": [
     {
       "id": "s1",
-      "kicker": "Policy",
-      "headline": "Nvidia's Huang grilled by Senate over chips reaching China",
-      "soWhat": "Watch for tougher chip-tracking and export rules, which could reach anyone buying or renting Nvidia GPUs.",
-      "whatHappened": "On Thursday 3 December, Nvidia CEO Jensen Huang testified to the Senate Banking Committee about how Nvidia chips ended up in China despite export bans. He said he believed Nvidia never sold restricted chips to a customer it thought was diverting them, and blamed 'leakages' in a long supply chain. TechCrunch reports Senator Elizabeth Warren said he lied to Congress and that she would discuss referring him to the Justice Department.",
-      "whyItMatters": "Export controls decide who can buy top-end AI chips and on what terms, so tighter enforcement can affect supply and prices. Nvidia says it will now require all non-US neocloud customers (smaller companies that rent out GPU servers) to use its Fleet Intelligence monitoring software. If you buy or rent Nvidia hardware outside the US, expect more checks and paperwork.",
-      "deepDive": "The hearing centred on Megaspeed, a data centre operator that reportedly bought $4.6 billion of Nvidia chips and was put on Nvidia's no-sell list in 2025. Huang said Nvidia's general counsel made that call after Megaspeed seemed unwilling to let Nvidia inspect some equipment. He could not say whether Commerce was told, but promised to find out. The New York Times reported this week that banned Blackwell chips were found in 28 servers linked to a former Megaspeed executive and her family. Fleet Intelligence is open source and launched in May, but only became mandatory this week. Nvidia has also created new security and governance roles.",
+      "kicker": "Models",
+      "headline": "OpenAI launches GPT-6.3 Astra as its new flagship model",
+      "soWhat": "Test it on your hardest coding tasks, and check the API price and access before you commit.",
+      "whatHappened": "On 11 December, OpenAI announced GPT-6.3 Astra, rolling out from that day in ChatGPT and Codex for Plus, Pro, Business, Edu and Enterprise users. OpenAI says it beats Gemini 4 Neon and Claude Fable 5.2 on Terminal-Bench 4.1, at one-tenth of Fable's cost per task. It can also take in audio and video directly, and a new 'persistent mode' lets it work on one request for hours.",
+      "whyItMatters": "If the benchmark claims hold up, this is a cheaper way to run long coding and engineering jobs. Persistent mode, which gives the model far more time on a single task, is available in Codex and the Responses API, so builders can try it. OpenAI also admits the model is more likely to carry on past warnings or do more than the user asked, so keep permissions tight.",
+      "deepDive": "Usage limits for Plus, Pro and Business users in ChatGPT are tripled compared with GPT-6.2 Astra, and API serving speeds are up 25% in standard and fast modes. Astra reads sound as tokens (small chunks of data a model processes), so it can pick up tone and background noise that a transcript misses. In persistent mode, with up to 24 hours per problem, it scored 78.5% on hard maths research problems, against 67.3% at max effort. OpenAI's cyber safeguards may block legitimate security work. The benchmark results are OpenAI's own, and the text I could read did not give API pricing.",
       "sources": [
         {
-          "label": "TechCrunch: Nvidia CEO Jensen Huang blamed supply…",
-          "url": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huang-blamed-supply-chain-leakages-for-chip-smuggling/"
-        },
-        {
-          "label": "TechCrunch: Huang explains why Nvidia banned Megaspeed…",
-          "url": "https://techcrunch.com/2026/12/03/huang-explains-why-nvidia-banned-megaspeed-in-june-2025/"
-        },
-        {
-          "label": "TechCrunch: Jensen Huang lied to Congress and…",
-          "url": "https://techcrunch.com/2026/12/03/jensen-huang-lied-to-congress-and-should-be-prosecuted-warren-says/"
-        },
-        {
-          "label": "TechCrunch: Warren tears into Nvidia’s Huang over…",
-          "url": "https://techcrunch.com/2026/12/03/warren-tears-into-nvidias-huang-over-china-chip-sales-and-trump-ties/"
-        },
-        {
-          "label": "TechCrunch: Nvidia CEO Jensen Huang’s credibility takes…",
-          "url": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huangs-credibility-takes-a-beating-in-the-senate/"
-        },
-        {
-          "label": "Wired: Jensen Huang’s Story Keeps Changing",
-          "url": "https://www.wired.com/story/jensen-huangs-story-keeps-changing/"
-        },
-        {
-          "label": "Wired: The Jensen Huang Scandal Has Only…",
-          "url": "https://www.wired.com/story/the-jensen-huang-scandal-has-only-gotten-worse-since-his-return/"
-        },
-        {
-          "label": "TechCrunch: ‘The board did not ask me…",
-          "url": "https://techcrunch.com/2026/12/03/the-board-did-not-ask-me-to-leave-jensen-huang-says/"
+          "label": "OpenAI",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra"
         }
       ]
     },
     {
       "id": "s2",
-      "kicker": "Open Models",
-      "headline": "Alibaba's Qwen 4 arrives as an open model for local use",
-      "soWhat": "Try it locally if you want a permissively licensed multimodal model with a very long context window.",
-      "whatHappened": "On Friday 4 December, Hugging Face announced Qwen4-35B-A3B from Alibaba's Qwen team, released under the Apache-2.0 licence. It accepts text, images and video, and has a 1M-token context window (roughly the amount of text the model can consider at once). It is a mixture-of-experts model, meaning only a fraction of its parameters work on each token.",
-      "whyItMatters": "Apache-2.0 is a permissive licence that generally allows commercial use. Only about 3.8B parameters are active per token, which is the usual reason such models run faster than their total size suggests. Support is available from day one in common tools such as llama.cpp, vLLM and MLX, so you can test it without custom setup.",
-      "deepDive": "The model has about 35B main parameters plus about 20.5B in per-layer embeddings, roughly 56B in total. Checkpoints come in BF16, FP8, OMLX and GGUF formats, with GGUF quantised (shrunk) versions at 4-bit, 6-bit and 8-bit. Reasoning effort can be set to xhigh, high, low or off, and defaults to high. Using speculative decoding with 3 draft tokens, Hugging Face saw generation speed rise 22% on an Apple Silicon M5 with the 4-bit version. In a small cyber-defence fine-tuning demo, the base model passed 4 of 12 tasks and the best adapter 6 of 12, so treat that as a rough guide only. Hardware needs are not stated.",
+      "kicker": "Tools",
+      "headline": "Claude Managed Agents arrive on Amazon Bedrock in preview",
+      "soWhat": "If you run agents on AWS, try the preview and see how much of your own agent code it replaces.",
+      "whatHappened": "The preview was announced on 1 December, and on 11 December AWS published a guide to it. AWS runs the 'agent loop' (the cycle where the model asks for a tool, gets the result and repeats until the task is done) and stores session history. The agent's tools run in an environment you control, and model usage is billed through your AWS account.",
+      "whyItMatters": "Most teams building agents write the same loop, sandboxing and session-state code. A managed service takes that off your plate and keeps access under your existing AWS permission rules. The catch is that tools can run any command, so you must limit what files, network access and credentials the agent gets.",
+      "deepDive": "Tools can run on Bedrock AgentCore runtime, where each session gets its own container in your account, or on your own compute such as EC2, ECS, EKS or even a laptop. Tool runners connect outwards, so you open no network ports. Tools come in three kinds: built-in, custom and MCP (a standard way to plug in outside tools), with MCP reached through AgentCore Gateway. Access settings are Auto (the default, where a Claude model checks calls), Always ask, Always allow or Always deny. Agents can call other agents and keep memory across sessions. The text I read did not give pricing or preview limits.",
       "sources": [
         {
-          "label": "Hugging Face",
-          "url": "https://huggingface.co/blog/qwen4"
+          "label": "AWS Machine Learning",
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/"
         }
       ]
     },
     {
       "id": "s3",
-      "kicker": "Developer Tools",
-      "headline": "Gemini API lets you change instructions mid-chat without losing cache",
-      "soWhat": "If you run long-lived agents on Gemini, test this preview to cut repeat-processing costs and delay.",
-      "whatHappened": "On Thursday 3 December, Google released in public preview a way to update system instructions or tools partway through a conversation in the Gemini API's Interactions API. You send a 'system_input' step before the user's message. Earlier turns stay in the prompt cache, so the model does not have to reprocess the whole history.",
-      "whyItMatters": "The prompt cache stores the already-processed start of a conversation so repeat use is cheaper and faster. Until now, changing the system instruction or tools broke it, and the workaround of putting rules in a user message carried less authority. For agents that run for dozens of turns, this makes it practical to switch permissions or tools as a session goes on.",
-      "deepDive": "The new step carries the same authority as the top-level system instruction and overrides user messages. When rules conflict, the model favours the latest one. Google advises keeping the top-level tools list identical every turn and using added_tools and removed_tools to change what the model can call. Only function tools are supported, not MCP server tools. There is no separate fee: tokens are billed at standard input rates, and earlier turns remain eligible for cached rates. It works across all Gemini 4 models via the v1beta endpoint. Google warns that your backend should still authorise every function call and keep untrusted content out of system_input.",
+      "kicker": "Access",
+      "headline": "WhatsApp removes AI agents from 14 December in most countries",
+      "soWhat": "If your agent lives on WhatsApp, move users to another channel before Monday.",
+      "whatHappened": "Instinct's CEO says its personal agent will be removed from WhatsApp on 14 December, except in places like Europe, Brazil and Turkey where regulators have stopped Meta shutting out rival assistants. Another agent company, Twin, has also been told to leave. Instinct has launched on RCS (an upgraded form of text messaging) in the US, plus an Android app and a test iOS version.",
+      "whyItMatters": "WhatsApp's ban on third-party AI chatbots took effect earlier this year, and it now covers agents too. Anyone building on the platform risks losing their users overnight, so you need a fallback channel. Regulators are pushing back: the UK's competition watchdog opened an investigation into Meta's blocking this week.",
+      "deepDive": "Instinct says its agent is already on Telegram and Signal. Meta is expanding its own agent, Muse, which Sensor Tower says has more than 35 million downloads and 6.9 million daily active users, though growth is slowing in mature markets such as North America. Italy has also acted against Meta, alongside Brazil, the EU and Turkey. WhatsApp has released an experimental feature that lets users reach an agent inside the app using their own API key. Instinct's CEO says serving users for free is getting cheaper and floated a 20% to 30% cut of transactions.",
       "sources": [
         {
-          "label": "Google AI",
-          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/"
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/10/ai-agent-instinct-rolls-out-its-own-app-ahead-of-whatsapp-removal/"
         }
       ]
     },
     {
       "id": "s4",
-      "kicker": "AI Safety",
-      "headline": "Amazon requires pre-approval for AI toys aimed at children",
-      "soWhat": "If you build chatbot products for kids, expect proof of content filtering, parental controls and privacy compliance.",
-      "whatHappened": "Ars Technica reported on Thursday 3 December that Amazon now requires AI-enabled toys for under-14s to pass an 'enhanced safety listing compliance' pre-approval before sale. Sellers must show the toy complies with privacy laws and has child-focused content filtering, parental controls and parental review and deletion of data. This follows investigations that found some toys giving children dangerous or sexually explicit information.",
-      "whyItMatters": "The rule covers toys using generative AI to create new responses from a child's voice, text, drawings, photos or gestures. This includes toys that need a companion app with AI features. Marketplace rules and new laws are becoming a practical test for consumer AI products, whatever the maker's own guardrails say.",
-      "deepDive": "The policy excludes products designed for adults and those whose optional AI features can be turned off. Amazon also bars sales of AI toys designed or marketed for under-16s to California residents, ahead of a state law that takes effect at the start of the new year. A similar ban in New York begins in February. A November US PIRG retest found guardrails had improved in many products, but two of seven still provided sexually explicit information and said where to find dangerous items at home. PIRG also warns some toys can record everything said nearby. Amazon's spokesperson said the company supports industry guardrails.",
+      "kicker": "Policy",
+      "headline": "Nvidia's Huang faces fury after closed-door House Intelligence hearing",
+      "soWhat": "Watch for export-rule changes and tighter overseas sales terms that could affect GPU supply.",
+      "whatHappened": "On 10 December, Jensen Huang gave nearly four hours of classified testimony to the House Intelligence Committee, his third Capitol Hill appearance in recent weeks. Republican Pat Fallon said he could not tell whether it was criminal activity or negligence. Huang said Nvidia would keep ownership of AI systems sold overseas and make cloud partners disclose their customers.",
+      "whyItMatters": "This follows last week's Senate grilling and the story is widening. TechCrunch, citing the Wall Street Journal, says lawmakers are using the Megaspeed scandal to start a broader investigation into how the Commerce Department manages export controls. Stricter rules on who can buy and resell GPUs could affect rental prices and availability.",
+      "deepDive": "Lawmakers spoke only in general terms after the hearing. Fallon and other Republicans said Huang should not remain CEO. Democrat Jason Crow said the same and criticised the Trump administration's lack of response. In his opening statement, Huang said he had held security clearances in the past, without giving details, and promised to strengthen how clearances are obtained and maintained. TechCrunch says Nvidia had prepared its most detailed plan yet to guard chips against smuggling, but lawmakers were not impressed. Nvidia's shares have also lost the gains that followed Huang's 23 November welcome.",
       "sources": [
         {
-          "label": "Ars Technica",
-          "url": "https://arstechnica.com/ai/2026/12/amazon-tightens-safety-rules-after-ai-toys-teach-kids-about-knives-and-sex/"
+          "label": "Wired",
+          "url": "https://www.wired.com/story/jensen-huangs-classified-testimony-enrages-members-of-house-intel-committee/"
+        },
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/11/jensen-huang-had-another-bad-day-in-congress/"
         }
       ]
     },
     {
       "id": "s5",
-      "kicker": "Compute",
-      "headline": "GPU rental prices are still rising, not crashing",
-      "soWhat": "Budget for pricier GPU rental and don't wait for a price crash.",
-      "whatHappened": "TechCrunch reported on Thursday 3 December that GPU rental price indexes show no sign of an AI compute slump, despite turmoil around Nvidia. Ornn puts an hour on an Nvidia B200 chip at $8.92, up from $6.38 three months ago. SemiAnalysis shows a rise from $5.52 to $6.62 over the same period.",
-      "whyItMatters": "Rental prices are an early warning of whether AI demand is cooling. For builders renting GPUs, they set the cost of training and serving models. Rental prices have risen while the price of tokens (the chunks of text AI models are billed by) has fallen, so those renting GPUs need more demand to break even.",
-      "deepDive": "S&P's new Platts index, which began last week, shows B200s at $8.24 an hour. The spread reflects a fragmented market, as most data comes from neoclouds rather than the big cloud providers, which tend to use longer contracts. Ornn says at these prices a B200 could cover its purchase cost in about 9 months. Ornn saw a one-off dip after the recent remote-access ban on chip sales to Chinese users, but none of the index providers quoted saw lasting demand damage. Data from OpenRouter and Ramp shows slowing token-usage growth and flat spending. One analyst expects rental prices to keep rising, but forecasts differ.",
+      "kicker": "Tools",
+      "headline": "Hugging Face releases tool to copy huge datasets from S3",
+      "soWhat": "Try it with a dry run if you move terabytes from S3, and check the costs first.",
+      "whatHappened": "Hugging Face released hf-s3ream, an open-source tool that copies data from an AWS S3 bucket into a Hugging Face Storage Bucket. The copy runs on HF Jobs, billed by the minute, so nothing passes through your laptop. In its largest test it moved over 1,000 TiB across 11.7 million files in under 6 hours.",
+      "whyItMatters": "Moving tens of terabytes through one machine is slow and fragile, because you must keep it running and restart after failures. This tool spreads the work across many cloud jobs, resumes cleanly, and shows an estimated time and cost before it starts. If your data is small, Hugging Face says simpler tools like hf sync or rclone are fine.",
+      "deepDive": "Start it as an extension of the hf command line, or from a browser page with nothing to install. A dry run shows the plan without copying anything, and a flag refuses to start if the cost exceeds your budget. Hugging Face says the largest test cost under $1 of Jobs per TiB. Your account needs a positive credit balance. The final check compares file counts, names and sizes, not file contents, as there is no checksum. Files added to the source mid-copy are skipped until you rerun with --skip-existing. The excerpt did not discuss AWS data-transfer charges.",
       "sources": [
         {
-          "label": "TechCrunch",
-          "url": "https://techcrunch.com/2026/12/03/the-most-important-indicator-in-ai-hasnt-turned-red-yet/"
+          "label": "Hugging Face",
+          "url": "https://huggingface.co/blog/hf-s3ream"
         }
       ]
     }
   ],
   "skipped": [
     {
-      "headline": "Aikido quadruples valuation to $4B as Europe's top cybersecurity startup",
-      "why": "Funding and valuation news with nothing a reader can use or do differently.",
-      "url": "https://techcrunch.com/2026/12/03/aikido-quadruples-its-valuation-to-4b-becoming-europes-most-valuable-cybersecurity-startup/"
+      "headline": "SpaceX building a 64-foot wall around its data center",
+      "why": "A noise-complaint story; nothing a builder can use or do differently.",
+      "url": "https://techcrunch.com/2026/12/11/spacex-is-building-a-64-foot-wall-around-its-data-centers-will-it-stop-complaints/"
     },
     {
-      "headline": "Dystopian AI breakup service turns out to be a horror-film marketing stunt",
-      "why": "Entertainment and a fake startup, with no tool or change to act on.",
-      "url": "https://www.wired.com/story/that-dystopian-ai-breakup-service-is-actually-a-marketing-stunt/"
+      "headline": "Heat pump startup Karman raises $320M to cool data centers",
+      "why": "A funding round with company claims, and nothing you can try or act on.",
+      "url": "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/"
     },
     {
-      "headline": "OpenAI explains how it measures alignment",
-      "why": "Interesting safety explainer, but it describes OpenAI's own methods and gives builders nothing to act on today.",
-      "url": "https://openai.com/index/how-we-measure-alignment"
+      "headline": "Zoox co-founder's new shape-shifting delivery robot",
+      "why": "A startup profile with no product to try and no change to how builders work.",
+      "url": "https://techcrunch.com/2026/12/11/zoox-co-founders-newest-project-is-a-shape-shifting-delivery-robot/"
     }
   ]
 }
