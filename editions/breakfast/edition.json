@@ -5,6 +5,8 @@
   "skipped": 3,
   "shortlist": 8,
   "windowHours": 26,
+  "mondayWindowHours": 74,
+  "minHoursBetweenDrafts": 18,
   "kickers": "Pricing, Tools, AI Safety, Open Models, Policy, Research, Access",
   "feeds": [
     { "name": "TechCrunch AI", "type": "outlet", "url": "https://techcrunch.com/category/artificial-intelligence/feed/" },

@@ -69,8 +69,10 @@ jobs:
           path: out/safety/pool.json
           key: safety-pool-${{ github.run_id }}
 
-  # Scheduled runs only: skip drafting (and its API cost) if today's draft is already
-  # waiting as a pull request, or today's edition is already published.
+  # Scheduled runs only: skip drafting (and its API cost) if this edition already had a
+  # draft recently (minHoursBetweenDrafts in its profile: 18h daily, 144h weekly).
+  # Counting hours, not calendar dates, stops a late-starting run (GitHub sometimes starts
+  # scheduled runs many hours late, even after midnight) from drafting a duplicate.
   guard:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -82,20 +84,18 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          today=$(TZ=Europe/London date +%F)
-          output=$(node -p "require('./editions/$EDITION/edition.json').output")
           skip=false
           if [ "${{ github.event_name }}" = schedule ]; then
-            if [ -f "$output" ] && [ "$(node -p "require('./$output').date")" = "$today" ]; then
-              echo "Today's $EDITION edition ($today) is already published."
-              skip=true
-            elif [ "$(gh pr list --head "edition/$EDITION/$today" --state open --json number --jq length)" != "0" ]; then
-              echo "Today's $EDITION draft ($today) is already waiting as a pull request."
+            hours=$(node -p "require('./editions/$EDITION/edition.json').minHoursBetweenDrafts || 18")
+            recent=$(gh pr list --state all --limit 50 --json headRefName,createdAt \
+              --jq "[.[] | select(.headRefName | startswith(\"edition/$EDITION/\")) | select((now - (.createdAt | fromdateiso8601)) < $hours * 3600)] | length")
+            if [ "$recent" != "0" ]; then
+              echo "A $EDITION draft was already made in the last $hours hours, so this run does nothing."
               skip=true
             fi
           fi
           echo "skip=$skip" >> "$GITHUB_OUTPUT"
-          echo "Draft today's $EDITION edition: $([ $skip = true ] && echo no || echo yes)"
+          echo "Draft the $EDITION edition: $([ $skip = true ] && echo no || echo yes)"
 
   draft:
     needs: guard
@@ -135,7 +135,9 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: node scripts/draft-edition.mjs --edition "$EDITION"
 
+      # On a quiet news day the drafter makes no draft file, and the run ends here cleanly.
       - name: Check the draft
+        if: hashFiles(format('out/{0}/draft-briefing.json', env.EDITION)) != ''
         run: |
           set -o pipefail
           output=$(node -p "require('./editions/$EDITION/edition.json').output")
@@ -144,6 +146,7 @@ jobs:
             | tee "out/$EDITION/check.txt"
 
       - name: Open pull request
+        if: hashFiles(format('out/{0}/draft-briefing.json', env.EDITION)) != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

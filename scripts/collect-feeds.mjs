@@ -13,8 +13,12 @@ const config = await loadEdition();
 const outDir = config.outDir;
 
 const hoursArg = process.argv.indexOf("--hours");
-const windowHours = hoursArg > -1 ? Number(process.argv[hoursArg + 1]) : config.windowHours;
 const now = new Date();
+// mondayWindowHours (optional): on Mondays, reach back over the weekend's quieter news.
+const isMonday = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", weekday: "long" }).format(now) === "Monday";
+const windowHours = hoursArg > -1
+  ? Number(process.argv[hoursArg + 1])
+  : (isMonday && config.mondayWindowHours) || config.windowHours;
 const cutoff = new Date(now.getTime() - windowHours * 60 * 60 * 1000);
 
 const USER_AGENT = "daily-ai-signal-collector/1.0";

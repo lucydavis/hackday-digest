@@ -5,6 +5,7 @@
   "skipped": 3,
   "shortlist": 10,
   "windowHours": 174,
+  "minHoursBetweenDrafts": 144,
   "kickers": "Research, Evaluations, Incidents, Policy, Security, Governance, Interpretability",
   "feeds": [
     { "name": "UK AI Security Institute", "type": "official", "url": "https://www.gov.uk/government/organisations/ai-security-institute.atom" },

@@ -46,9 +46,11 @@ const editionDate = ukDate(new Date(candidates.generatedAt));
 const ukTime = iso => new Date(iso).toLocaleString("en-GB", { timeZone: "Europe/London", weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 const longDate = new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date(`${editionDate}T12:00:00Z`));
 
+// A quiet news day (often a weekend) is normal, not an error: skip without a draft,
+// so the current edition stays up. The workflow sees no draft file and stops cleanly.
 if (candidates.items.length < 8) {
-  console.error(`Only ${candidates.items.length} headlines collected; not enough to draft an edition.`);
-  process.exit(1);
+  console.log(`Quiet news day: only ${candidates.items.length} headlines collected, so no ${edition_.name} edition was drafted. The current edition stays up.`);
+  process.exit(0);
 }
 
 // ---------- Shared editorial brief ----------
