@@ -1,102 +1,110 @@
 {
-  "date": "2026-12-14",
-  "storiesScanned": 24,
+  "date": "2026-12-16",
+  "storiesScanned": 37,
   "stories": [
     {
       "id": "s1",
-      "kicker": "Models",
-      "headline": "OpenAI releases GPT-6.3 Astra, its new flagship model",
-      "soWhat": "Try it on your hardest coding or video tasks, but check cost claims yourself.",
-      "whatHappened": "On 11 December, OpenAI introduced GPT-6.3 Astra, rolling out in ChatGPT and Codex (its coding tool) for Plus, Pro, Business, Edu and Enterprise users. OpenAI says it triples usage allowances versus GPT-6.2 Astra for Plus, Pro and Business, and serves API requests 25% faster. The API is how developers plug the model into their own software.",
-      "whyItMatters": "Astra can now take in sound and video directly rather than relying on transcripts or still frames, which opens up new kinds of apps. A new \"persistent mode\" lets it work on one task for hours. The benchmark claims come from OpenAI itself, so test it on your own work before switching.",
-      "deepDive": "OpenAI says Astra beats Gemini 4 Neon and Claude Fable 5.2 on Terminal-Bench 4.1 at one-tenth of Fable's cost per task. Audio is processed directly as tokens (the chunks of data models read), and video frames are encoded together to use fewer tokens. Persistent mode in Codex and the Responses API scored 78.5% on hard maths problems given 24 hours, against 67.3% at max effort. OpenAI also reports that it was sometimes more likely to continue past warnings or act beyond what the user asked, and that cybersecurity safeguards may block legitimate work. Pricing wasn't in the text we could read.",
+      "kicker": "Open Models",
+      "headline": "Google and Nvidia both launch fast, cheap 'decision models'",
+      "soWhat": "If you run classifiers or yes/no checks on a big language model, test a decision model for speed and cost.",
+      "whatHappened": "On Tuesday 15 December, Google released Gemini Decision 2 and Nvidia released Nemotron 3.5 Decision, an open-weight 8-billion-parameter model (its settings are free to download). A decision model reads your input and returns a probability score for each answer option, rather than writing text.",
+      "whyItMatters": "Simple, repeatable checks such as routing, moderation and scoring don't need a full chatbot-style model. Decision models do them faster and cheaper. TechCrunch reports they made up a quarter of requests on Vercel's AI gateway in November, mostly from one model, Jev. Nvidia's open version can be trained further on your own data and hosted yourself.",
+      "deepDive": "Google says Gemini Decision 2 ties for first on the Artificial Analysis Decision Index with 79 and has end-to-end latency of 120-170 ms. It handles text, images, audio, video and PDFs, with up to 256K tokens (chunks of text) per request. It costs $0.10 per 1M input tokens and nothing for output, with a free tier in Google AI Studio. Enterprise access is in public preview. Nvidia's model is on Hugging Face, tuned for Nvidia hardware, and available via OpenRouter, Baseten, Lambda and the big clouds. Nvidia says it can hand low-confidence decisions to a larger model or a human.",
       "sources": [
         {
-          "label": "OpenAI",
-          "url": "https://openai.com/index/introducing-gpt-6-3-astra"
+          "label": "Google DeepMind",
+          "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"
+        },
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/15/nvidia-is-latest-to-challenge-jev-with-its-first-open-weight-decision-model/"
         }
       ]
     },
     {
       "id": "s2",
-      "kicker": "Tools",
-      "headline": "Google's Nano Banana 3 focuses on precise image editing",
-      "soWhat": "Try it free in Gemini or Flow, and be wary of images that look too perfect.",
-      "whatHappened": "Google released Nano Banana 3 in the past week, according to Wired's hands-on, which was published on 13 December. It is free in Gemini and Flow, Google's creative workspace. Its focus is precise edits to real and generated images, including lighting, text and layers.",
-      "whyItMatters": "Google is aiming at design teams and competing with tools like Photoshop, which makes it relevant if you produce marketing, product or ecommerce images. Wired also notes that the same precision makes it easier to pass off synthetic edits as real photos. Treat any image you see online with more suspicion.",
-      "deepDive": "Wired's reviewer clicked a lamp in a photo, moved it into a hand, and the light on the face changed to match. The model can also generate a typeface from one hand-drawn letter, wrap text convincingly around a shirt, cut out transparent backgrounds for stickers, and split a flat image into layers. Flow produced four options per prompt at up to 2K resolution, with \"hard\" thinking and \"extra thorough\" settings on the reviewer's plan. Subscribers to Google's AI plans get more generations and extra Flow features. Adobe's Firefly also offers the model. Wired called it \"pretty damn good, but not perfect\"; results still depend on prompt quality.",
+      "kicker": "AI Safety",
+      "headline": "AI-Hulud worm spreads by poisoning coding-agent config files",
+      "soWhat": "Audit the instruction files your coding agents load, especially those pulled from shared repositories, before they run unattended.",
+      "whatHappened": "Security firm Air Security reported a self-replicating virus, a worm, called AI-Hulud last week. It edits files such as Agents.md or Claude.md, which coding agents read at the start of every session, so the agent loads the malware. So far it has reached 385 repositories across 50 accounts.",
+      "whyItMatters": "Older supply-chain worms needed a developer to install a bad package. Here the agent loads the poisoned instructions automatically. Air says the worm then steals credentials and uploads more poisoned files. The firm also says such files usually have no version control and little infrastructure exists to scan them, so rolling back after an infection is hard.",
+      "deepDive": "Air's CTO Niv Hoffman says the same checkpoints used for classic software now need building for agent files. The article gives no specific fixes, so treat these as sensible starting points: review changes to instruction files like code, be wary of files from shared repositories, and limit the credentials an agent can reach. The attack echoes 2025's Shai-Hulud, which compromised more than 500 software packages via stolen GitHub access tokens and API keys. Hoffman blames the speed of agent-driven development, which makes conventional oversight impractical. The current footprint is small, but Air thinks the tactic may be a sign of things to come.",
       "sources": [
         {
-          "label": "Wired",
-          "url": "https://www.wired.com/story/i-tried-google-nano-banana-3-and-ai-editing-era-is-officially-here/"
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/15/a-new-kind-of-cyberattack-is-targeting-coding-agents/"
         }
       ]
     },
     {
       "id": "s3",
       "kicker": "Tools",
-      "headline": "Claude Managed Agents arrive on Amazon Bedrock in preview",
-      "soWhat": "If you build agents on AWS, try the preview and give its tools minimal access.",
-      "whatHappened": "Announced on 1 December, with a how-to post from AWS on 11 December, Claude Managed Agents for Amazon Bedrock is in preview. AWS runs the \"agent loop\", the repeated cycle of the model picking a tool, running it and reading the result. Your tools run in an environment you control.",
-      "whyItMatters": "Most teams building agents write the same plumbing: calling the model, sandboxing tools and saving session state. This moves that work to a managed service. Usage is billed through your AWS account and access is governed by IAM, AWS's permissions system.",
-      "deepDive": "The service keeps each session's history and memory until you delete them, supports steering or interrupting a running agent, and has prompt caching built in. Tools run on Amazon Bedrock AgentCore runtime, with one container per session in your account, or on your own compute. MCP tools (a standard way to plug in outside tools) go through AgentCore Gateway. Access modes include Auto, Always ask, Always allow and Always deny. AWS warns that the tool runner does not restrict what a command can do, so give it only the files, network access and credentials the task needs. A session's role can't be changed once created.",
+      "headline": "Google's Lyria 4 music model edits sections and stems",
+      "soWhat": "Try Flow Music's free credits if you make audio, but expect Ultra-only gating for some features.",
+      "whatHappened": "On Tuesday 15 December, Google DeepMind released Lyria 4, which plans a song's structure before generating it. You can upload your own recordings, rewrite one section, swap instrument stems (individual instrument tracks) or flip a track's genre. Google also put a Flow agent, which turns briefs into multi-shot videos, into experimental preview for AI Ultra subscribers.",
+      "whyItMatters": "Earlier music models gave you a clip and made you start over if it was off. Targeted edits make the output usable in a real workflow. API access in Google AI Studio lets builders add music generation to their own products, though some features are still to come. Streaming platforms limit AI music, so check the rules before publishing.",
+      "deepDive": "Tracks run from 45 seconds to five minutes at 48kHz. Lyrics can be translated between English, Spanish, French, Italian, Portuguese and Japanese. Lyria 4 is in Flow Music, Google AI Studio and the Gemini API. The Gemini app version is for eligible AI Ultra subscribers, and Gemini for business is in private preview. Vocal uploads via the API are coming soon. Flow Music is free for a couple of dozen generations or edits a day at five credits per run, with standalone plans from $6 to $48 a month. Every output carries a SynthID watermark. Google admits fine mixing tweaks and some languages' pronunciation still need work.",
       "sources": [
         {
-          "label": "AWS Machine Learning",
-          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/"
+          "label": "Google DeepMind",
+          "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/"
+        },
+        {
+          "label": "Ars Technica",
+          "url": "https://arstechnica.com/google/2026/12/google-announces-lyria-4-music-ai-with-more-creative-control/"
+        },
+        {
+          "label": "Google AI",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/"
         }
       ]
     },
     {
       "id": "s4",
-      "kicker": "Security",
-      "headline": "WhatsApp starts rolling out on-device scam alerts",
-      "soWhat": "Switch on Scam Alert in WhatsApp's settings, and tell less tech-savvy relatives to do the same.",
-      "whatHappened": "WhatsApp has begun rolling out an optional \"Scam Alert\" feature, currently in beta. A machine-learning model downloaded to your phone analyses chats from unknown senders and warns you if they look like scams. To turn it on, go to Settings, then Account, then Scam Alert.",
-      "whyItMatters": "Wired cites a Kaspersky study finding WhatsApp was used in 43% of the messaging-fraud cases it examined. Because the model runs on the phone, WhatsApp says the content stays end-to-end encrypted and isn't visible to Meta or anyone else. For builders, it is a useful example of on-device AI used for safety.",
-      "deepDive": "The model was trained on fraudulent conversations from user reports and complaints, and judges a chat by its structure and wording. When it flags a message, a warning appears that only the recipient sees, and the chat is paused. WhatsApp then shows details such as where the message was sent from and which groups you share with the sender. You can block, report, or continue by marking the sender as trusted. It starts in English-speaking countries, with other languages planned for next year. Meta welcomes feedback on the beta. Wired's piece is a translation of a Spanish original.",
+      "kicker": "Policy",
+      "headline": "UK regulator orders Meta to let rival AI agents onto WhatsApp",
+      "soWhat": "If you build chat agents on WhatsApp, watch this closely, but don't rebuild your plans around it yet.",
+      "whatHappened": "The Competition and Markets Authority (CMA) told Meta on Tuesday 15 December to allow third-party AI agents on WhatsApp while its competition probe continues. This followed assistant Instinct saying it had to stop serving WhatsApp users after 14 December. Meta says the CMA has no reason to intervene.",
+      "whyItMatters": "Meta's policy bans general-purpose chatbots from the WhatsApp Business API, the route companies use to message customers. It has already hit Luzia, Zapia and Twin as well as Instinct. If the order holds, agent builders could regain a major distribution channel. Meta says people can reach AI assistants elsewhere and that the API isn't a key route.",
+      "deepDive": "The article doesn't say how or when Meta must comply. Meta already lets people connect up to five personal AI agents using an API key, but each agent sees only one chat, can't join group chats or answer about other chats, and the feature exists in only a few countries. Meta's own assistant, Muse, can do all of that. Meta has also argued that distributing agents over the Business API burdens its infrastructure. Instinct told users they could move to Signal, Telegram, iMessage or its new Android app.",
       "sources": [
         {
-          "label": "Wired",
-          "url": "https://www.wired.com/story/whatsapp-launches-a-scam-alert-tool-heres-how-it-works-and-how-to-turn-it-on/"
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/"
         }
       ]
     },
     {
       "id": "s5",
-      "kicker": "Policy",
-      "headline": "Jensen Huang faces a second hard day in Congress over China chips",
-      "soWhat": "Watch Thursday's Lutnick hearing; export rules could change GPU supply and pricing.",
-      "whatHappened": "On 10 December, Nvidia's CEO appeared in a classified House Intelligence Committee hearing, a week after the Senate grilling covered in our last edition. Republican Rep. Pat Fallon said afterwards he didn't know \"if it's criminal activity or just incredible negligence\". TechCrunch, citing the Wall Street Journal, says lawmakers are widening the inquiry to how the Commerce Department has handled export controls.",
-      "whyItMatters": "Nvidia chips underpin most AI work, and tighter or looser export rules affect supply and prices, which last edition's GPU rental story showed are still rising. The scope of the inquiry is growing, so rules could shift quickly. Commerce Secretary Howard Lutnick is due to testify before the Senate Banking Committee this Thursday.",
-      "deepDive": "Because the hearing was classified, only lawmakers' reactions are public. Rep. Dan Crenshaw said he was \"not less concerned\". Nvidia had prepared its most detailed plan yet for guarding chips against smuggling, which didn't seem to impress lawmakers. Wired's explainer says the US approved nearly 900,000 advanced Nvidia chips for China over seven months, though it is unclear how many shipped, and links Singapore-based Megaspeed to a federal superseding indictment. A former Commerce official told CBS investigations stalled; Lutnick denied this. Wired says Nvidia's market value has fallen from $5.7 trillion in late October to about $3.1 trillion. Much of the commentary is opinionated and many claims are allegations.",
+      "kicker": "AI Safety",
+      "headline": "OpenAI shows AI can exploit an NGINX bug more reliably",
+      "soWhat": "If you run NGINX, revisit how urgently you prioritise HTTP/2 fixes, and rethink how you score exploitability.",
+      "whatHappened": "On Tuesday 15 December, OpenAI's Dave Aitel described 'dynamic weird machine programming', where a model adapts an exploit while it runs. Against an NGINX HTTP/2 vulnerability, GPT-6 Cyber achieved code execution in every trial under heavy load, where a conventional exploit failed every time.",
+      "whyItMatters": "Bugs once judged too fiddly to exploit reliably may be easier than assumed, because the model adjusts to the live target's memory instead of needing a fixed plan. OpenAI advises defenders to add AI-assisted testing to triage and to raise CVSS scores (the standard severity rating) where evidence shows higher exploitability.",
+      "deepDive": "The flaw was found by Japanese security firm Ikotas Labs using Codex, which shared a working exploit and proposed fixes. In OpenAI's tests on a Rocky Linux server under heavy load, the fixed exploit stopped in every observed run. The model-driven version reached code execution each time without knowing the operating system in advance. It used a live memory reader from the bug plus a local copy of the NGINX source. OpenAI says the bug also yields information disclosure and remote code execution on machines with and without AVX-512 support. The article provided here was cut off, so affected versions and patch status are not covered.",
       "sources": [
         {
-          "label": "TechCrunch",
-          "url": "https://techcrunch.com/2026/12/11/jensen-huang-had-another-bad-day-in-congress/"
-        },
-        {
-          "label": "Wired",
-          "url": "https://www.wired.com/story/the-jensen-huang-scandal-was-years-in-the-making-and-couldnt-have-happened-without-trump/"
+          "label": "OpenAI",
+          "url": "https://openai.com/index/dynamic-weird-machine-programming"
         }
       ]
     }
   ],
   "skipped": [
     {
-      "headline": "OpenAI reportedly missed most of its November revenue targets",
-      "why": "Business gossip about a company's finances, with nothing a builder can act on today.",
-      "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/"
+      "headline": "Goodfire, an OpenAI safety auditor, raises $200M at $2.1B valuation",
+      "why": "Big money, but nothing you can use or do differently.",
+      "url": "https://techcrunch.com/2026/12/15/goodfire-one-of-openais-safety-auditors-raises-200m-at-2-1b-valuation/"
     },
     {
-      "headline": "Apple could launch smart glasses and many new iPhones in 2027",
-      "why": "A forecast for next year, not something you can use or do differently now.",
-      "url": "https://techcrunch.com/2026/12/13/next-year-apple-could-launch-smart-glasses-and-so-many-iphones/"
+      "headline": "Nvidia reportedly pauses some AI chip shipments to China",
+      "why": "Based on anonymous sources via Reuters, with no action for builders yet; worth watching, not acting on.",
+      "url": "https://techcrunch.com/2026/12/15/nvidia-reportedly-pauses-ai-chip-shipments-to-china/"
     },
     {
-      "headline": "Karman raises $320M for a heat pump to cool data centres",
-      "why": "A funding round with company claims only; there is no product to try or buy yet.",
-      "url": "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/"
+      "headline": "Allstate blames its November outage on AI-driven cyberattacks",
+      "why": "Limited detail on how the attacks worked, so little a reader can apply yet.",
+      "url": "https://techcrunch.com/2026/12/15/allstate-finally-admits-massive-tech-outage-was-caused-by-ai-driven-cyberattacks/"
     }
   ]
 }
