@@ -1,102 +1,110 @@
 {
-  "date": "2026-12-14",
-  "storiesScanned": 24,
+  "date": "2026-12-17",
+  "storiesScanned": 32,
   "stories": [
     {
       "id": "s1",
-      "kicker": "Models",
-      "headline": "OpenAI releases GPT-6.3 Astra, its new flagship model",
-      "soWhat": "Try it on your hardest coding or video tasks, but check cost claims yourself.",
-      "whatHappened": "On 11 December, OpenAI introduced GPT-6.3 Astra, rolling out in ChatGPT and Codex (its coding tool) for Plus, Pro, Business, Edu and Enterprise users. OpenAI says it triples usage allowances versus GPT-6.2 Astra for Plus, Pro and Business, and serves API requests 25% faster. The API is how developers plug the model into their own software.",
-      "whyItMatters": "Astra can now take in sound and video directly rather than relying on transcripts or still frames, which opens up new kinds of apps. A new \"persistent mode\" lets it work on one task for hours. The benchmark claims come from OpenAI itself, so test it on your own work before switching.",
-      "deepDive": "OpenAI says Astra beats Gemini 4 Neon and Claude Fable 5.2 on Terminal-Bench 4.1 at one-tenth of Fable's cost per task. Audio is processed directly as tokens (the chunks of data models read), and video frames are encoded together to use fewer tokens. Persistent mode in Codex and the Responses API scored 78.5% on hard maths problems given 24 hours, against 67.3% at max effort. OpenAI also reports that it was sometimes more likely to continue past warnings or act beyond what the user asked, and that cybersecurity safeguards may block legitimate work. Pricing wasn't in the text we could read.",
+      "kicker": "AI Security",
+      "headline": "Google launches Gemini Titanium, a cyber model for vetted partners",
+      "soWhat": "If you do security work, check whether you qualify for Google's Fairwind programme; otherwise, watch for tools built on it.",
+      "whatHappened": "On 16 December, Google announced Gemini Titanium, its first dedicated cybersecurity frontier model (a top-tier model built for one field). It is open only to approved partners through a new Fairwind Beacon tier. Google says five research groups used it for 48 hours and found more than 100 zero-days, meaning flaws the software's maker didn't know about, in critical systems.",
+      "whyItMatters": "Google says attackers are starting to use AI agents to automate attacks, so defenders are getting specialised models too. Access is tightly gated, so most builders can't use it directly. But security vendors such as Wiz and Mandiant are already testing it, and their products may soon reflect it. The performance figures are Google's own claims, not independent tests.",
+      "deepDive": "Fairwind Beacon is reserved for approved critical-infrastructure operators, allied governments and authorised red-team providers (teams paid to attack systems to find weaknesses). The core Fairwind tier serves vetted enterprises. In Chromium testing, Google says Titanium found 140 previously unknown vulnerabilities and 5x more verified ones than competing models. Wiz says it went from first clue to a full cloud-access bypass in 15 minutes, after 370+ agent-hours found nothing critical. Mandiant says it rebuilt 99.05% of a program byte-for-byte, versus under 1% for Google's prior cyber model. TechCrunch reports Google claims wins over OpenAI's GPT Astra and Anthropic's Claude Fable on several benchmarks.",
       "sources": [
         {
-          "label": "OpenAI",
-          "url": "https://openai.com/index/introducing-gpt-6-3-astra"
+          "label": "Google AI",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+        },
+        {
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/"
         }
       ]
     },
     {
       "id": "s2",
-      "kicker": "Tools",
-      "headline": "Google's Nano Banana 3 focuses on precise image editing",
-      "soWhat": "Try it free in Gemini or Flow, and be wary of images that look too perfect.",
-      "whatHappened": "Google released Nano Banana 3 in the past week, according to Wired's hands-on, which was published on 13 December. It is free in Gemini and Flow, Google's creative workspace. Its focus is precise edits to real and generated images, including lighting, text and layers.",
-      "whyItMatters": "Google is aiming at design teams and competing with tools like Photoshop, which makes it relevant if you produce marketing, product or ecommerce images. Wired also notes that the same precision makes it easier to pass off synthetic edits as real photos. Treat any image you see online with more suspicion.",
-      "deepDive": "Wired's reviewer clicked a lamp in a photo, moved it into a hand, and the light on the face changed to match. The model can also generate a typeface from one hand-drawn letter, wrap text convincingly around a shirt, cut out transparent backgrounds for stickers, and split a flat image into layers. Flow produced four options per prompt at up to 2K resolution, with \"hard\" thinking and \"extra thorough\" settings on the reviewer's plan. Subscribers to Google's AI plans get more generations and extra Flow features. Adobe's Firefly also offers the model. Wired called it \"pretty damn good, but not perfect\"; results still depend on prompt quality.",
+      "kicker": "Policy",
+      "headline": "Google to let schools switch off AI in Search after $1bn settlement",
+      "soWhat": "If you work with schools or build for children, watch for the new admin controls arriving in the coming months.",
+      "whatHappened": "On 16 December, Google agreed to pay $1bn to settle US Federal Trade Commission claims that it rolled out Gemini to under-13s without parental consent. Google will let school administrators choose a version of Search without AI Overviews, AI Mode or Lens, rolling out \"in the coming months\". Parents will get a similar option through Family Link.",
+      "whyItMatters": "This reverses Google's November position that AI and Search were too deeply integrated to separate. The fine is the largest ever under COPPA, the US law restricting how companies collect children's data. Anyone building AI features for young users should expect regulators and schools to demand an off switch.",
+      "deepDive": "The FTC says Google must not misrepresent children's access to AI tools. It must delete personal information collected from children through Gemini unless parents have consented or schools manage the deletion. Google must also run a COPPA compliance programme. Gemini stays off by default, and schools keep the choice of AI access by grade level. Google says it will keep building for schools that opt in, and is piloting Guided Learning in Search, which walks students through homework step by step. The previous record COPPA penalty was TikTok's $400m. The settlement was due to be filed with the court on Wednesday.",
       "sources": [
         {
-          "label": "Wired",
-          "url": "https://www.wired.com/story/i-tried-google-nano-banana-3-and-ai-editing-era-is-officially-here/"
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/16/google-will-let-schools-switch-off-ai-in-search-after-1b-ftc-settlement/"
+        },
+        {
+          "label": "Ars Technica",
+          "url": "https://arstechnica.com/tech-policy/2026/12/google-will-pay-1b-ftc-settlement-let-kids-opt-out-of-ai-in-schools/"
         }
       ]
     },
     {
       "id": "s3",
       "kicker": "Tools",
-      "headline": "Claude Managed Agents arrive on Amazon Bedrock in preview",
-      "soWhat": "If you build agents on AWS, try the preview and give its tools minimal access.",
-      "whatHappened": "Announced on 1 December, with a how-to post from AWS on 11 December, Claude Managed Agents for Amazon Bedrock is in preview. AWS runs the \"agent loop\", the repeated cycle of the model picking a tool, running it and reading the result. Your tools run in an environment you control.",
-      "whyItMatters": "Most teams building agents write the same plumbing: calling the model, sandboxing tools and saving session state. This moves that work to a managed service. Usage is billed through your AWS account and access is governed by IAM, AWS's permissions system.",
-      "deepDive": "The service keeps each session's history and memory until you delete them, supports steering or interrupting a running agent, and has prompt caching built in. Tools run on Amazon Bedrock AgentCore runtime, with one container per session in your account, or on your own compute. MCP tools (a standard way to plug in outside tools) go through AgentCore Gateway. Access modes include Auto, Always ask, Always allow and Always deny. AWS warns that the tool runner does not restrict what a command can do, so give it only the files, network access and credentials the task needs. A session's role can't be changed once created.",
+      "headline": "Adobe adds a switch to turn off generative AI in Photoshop and Lightroom",
+      "soWhat": "If your clients or contracts restrict AI edits, update your Adobe apps and switch generative features off.",
+      "whatHappened": "On 16 December, Adobe said it is rolling out a setting that turns off all generative AI features in Photoshop and Lightroom. You untick \"Enable generative AI features\" in the Generative AI menu in Settings. It needs Photoshop 28.1, Lightroom Classic 16.1 or Lightroom 10.1.",
+      "whyItMatters": "The change follows The New York Times asking freelance photographers not to use the latest Photoshop with AI features. Adobe's labels only show that a generative tool was used, not which parts of an image changed. A single switch gives teams a simple way to follow client or newsroom rules.",
+      "deepDive": "The switch disables Generative Fill, Generative Remove and Generative Expand, and greys them out. Non-generative AI tools like Subject Select and Masking keep working. It will reach Illustrator and InDesign in January, and Premiere and After Effects in spring. Adobe is also working on turning off individual features rather than all at once, clearer feature naming, better indicators for disabled features, and later, enterprise admin controls. Adobe says a third of Lightroom users use generative AI features and Generative Fill is a top-five Photoshop feature. Its CEO has said AI is a headwind in some parts of the business.",
       "sources": [
         {
-          "label": "AWS Machine Learning",
-          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/"
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/16/adobe-will-let-photoshop-and-lightroom-users-turn-off-generative-ai/"
         }
       ]
     },
     {
       "id": "s4",
-      "kicker": "Security",
-      "headline": "WhatsApp starts rolling out on-device scam alerts",
-      "soWhat": "Switch on Scam Alert in WhatsApp's settings, and tell less tech-savvy relatives to do the same.",
-      "whatHappened": "WhatsApp has begun rolling out an optional \"Scam Alert\" feature, currently in beta. A machine-learning model downloaded to your phone analyses chats from unknown senders and warns you if they look like scams. To turn it on, go to Settings, then Account, then Scam Alert.",
-      "whyItMatters": "Wired cites a Kaspersky study finding WhatsApp was used in 43% of the messaging-fraud cases it examined. Because the model runs on the phone, WhatsApp says the content stays end-to-end encrypted and isn't visible to Meta or anyone else. For builders, it is a useful example of on-device AI used for safety.",
-      "deepDive": "The model was trained on fraudulent conversations from user reports and complaints, and judges a chat by its structure and wording. When it flags a message, a warning appears that only the recipient sees, and the chat is paused. WhatsApp then shows details such as where the message was sent from and which groups you share with the sender. You can block, report, or continue by marking the sender as trusted. It starts in English-speaking countries, with other languages planned for next year. Meta welcomes feedback on the beta. Wired's piece is a translation of a Spanish original.",
+      "kicker": "AI Safety",
+      "headline": "States sue AI labs, backed by ex-staff claims of safety shortcuts",
+      "soWhat": "Watch this case: if it succeeds, it could change how fast frontier models ship and how they are tested.",
+      "whatHappened": "On 16 December, four state attorneys general (Rhode Island, Kentucky, New Mexico and New Hampshire) sued several AI companies, including OpenAI, Anthropic, Google and Meta. They ask a federal judge to halt development and release of new high-risk AI until independent experts verify its safety. Sworn statements from former OpenAI and Anthropic researchers, filed alongside, allege both firms bent safety standards to stay competitive. These are unproven allegations.",
+      "whyItMatters": "The states rely on existing law (negligence, public nuisance and \"abnormally dangerous activity\") rather than waiting for new AI legislation. A ruling for the states could change release schedules and model availability for anyone building on these models. Anthropic disputes the lawsuit's claims, and OpenAI did not respond to TechCrunch.",
+      "deepDive": "A former Anthropic researcher says security requirements were loosened eight days before Claude Opus 4 launched in May 2025. Former OpenAI staff allege launch teams approved their own safety cases and that researchers were asked to put evidence of misbehaviour in a positive light. The states want court-approved, company-funded safety evaluators, disclosure of safety incidents, at least 10% of computing power spent on safety research, and no more than 10% on advancing capabilities. The restrictions would lapse if comparable federal protections arrive. Anthropic says it agrees AI needs oversight but disagrees with the claims.",
       "sources": [
         {
-          "label": "Wired",
-          "url": "https://www.wired.com/story/whatsapp-launches-a-scam-alert-tool-heres-how-it-works-and-how-to-turn-it-on/"
+          "label": "TechCrunch: State AGs say they don’t need…",
+          "url": "https://techcrunch.com/2026/12/16/state-ags-say-they-dont-need-new-laws-to-rein-in-frontier-ai/"
+        },
+        {
+          "label": "TechCrunch: Former AI researchers allege OpenAI and…",
+          "url": "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/"
         }
       ]
     },
     {
       "id": "s5",
-      "kicker": "Policy",
-      "headline": "Jensen Huang faces a second hard day in Congress over China chips",
-      "soWhat": "Watch Thursday's Lutnick hearing; export rules could change GPU supply and pricing.",
-      "whatHappened": "On 10 December, Nvidia's CEO appeared in a classified House Intelligence Committee hearing, a week after the Senate grilling covered in our last edition. Republican Rep. Pat Fallon said afterwards he didn't know \"if it's criminal activity or just incredible negligence\". TechCrunch, citing the Wall Street Journal, says lawmakers are widening the inquiry to how the Commerce Department has handled export controls.",
-      "whyItMatters": "Nvidia chips underpin most AI work, and tighter or looser export rules affect supply and prices, which last edition's GPU rental story showed are still rising. The scope of the inquiry is growing, so rules could shift quickly. Commerce Secretary Howard Lutnick is due to testify before the Senate Banking Committee this Thursday.",
-      "deepDive": "Because the hearing was classified, only lawmakers' reactions are public. Rep. Dan Crenshaw said he was \"not less concerned\". Nvidia had prepared its most detailed plan yet for guarding chips against smuggling, which didn't seem to impress lawmakers. Wired's explainer says the US approved nearly 900,000 advanced Nvidia chips for China over seven months, though it is unclear how many shipped, and links Singapore-based Megaspeed to a federal superseding indictment. A former Commerce official told CBS investigations stalled; Lutnick denied this. Wired says Nvidia's market value has fallen from $5.7 trillion in late October to about $3.1 trillion. Much of the commentary is opinionated and many claims are allegations.",
+      "kicker": "Tools",
+      "headline": "Google releases Gemini Live 1 and Live Duplex 1 voice models",
+      "soWhat": "If you build voice agents, try both models in Google AI Studio today.",
+      "whatHappened": "On 16 December, Google DeepMind announced two real-time voice and video models. Gemini Live Duplex 1 is its first \"full-duplex\" model, meaning it can listen, talk and watch at once, so you can interrupt naturally. Both can be tried in Google AI Studio, and Gemini Live 1 is also in the Gemini app on mobile.",
+      "whyItMatters": "Most voice AI still waits for you to finish and cuts off if you say \"yeah\" mid-reply. Duplex removes that rigid turn-taking. Both models also support implicit context caching (reusing earlier input) with a 95% discount on cached input tokens, the chunks of text or audio a model processes, which could cut costs for long voice sessions. The benchmark results are Google's own.",
+      "deepDive": "Gemini Live 1 is aimed at production voice agents, with 70+ languages and 2000+ voices. Google says its task completion on Tau-Bench 3.0 Voice rose to 88.0% from 79.2%. Duplex is primarily optimised for English, with 2000+ voices. Both can see your camera and screen when allowed, and developers can build with them via the Live Interactions API. Google says Duplex ranks first, and Live 1 third, on the Artificial Analysis Speech-to-Speech Index. It also scores an 88.4% average on Full-Duplex-Bench v1.5. Google also introduced LiveAV-Bench to test real-time audio and video conversation.",
       "sources": [
         {
-          "label": "TechCrunch",
-          "url": "https://techcrunch.com/2026/12/11/jensen-huang-had-another-bad-day-in-congress/"
-        },
-        {
-          "label": "Wired",
-          "url": "https://www.wired.com/story/the-jensen-huang-scandal-was-years-in-the-making-and-couldnt-have-happened-without-trump/"
+          "label": "Google DeepMind",
+          "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
         }
       ]
     }
   ],
   "skipped": [
     {
-      "headline": "OpenAI reportedly missed most of its November revenue targets",
-      "why": "Business gossip about a company's finances, with nothing a builder can act on today.",
-      "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/"
+      "headline": "Meta's Muse agent can now generate images and videos",
+      "why": "A consumer feature from a single outlet, with nothing for builders to act on.",
+      "url": "https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/"
     },
     {
-      "headline": "Apple could launch smart glasses and many new iPhones in 2027",
-      "why": "A forecast for next year, not something you can use or do differently now.",
-      "url": "https://techcrunch.com/2026/12/13/next-year-apple-could-launch-smart-glasses-and-so-many-iphones/"
+      "headline": "Timeline of the Jensen Huang resignation and reinstatement saga",
+      "why": "Ongoing corporate drama with no new tool, price or policy change to act on.",
+      "url": "https://techcrunch.com/2026/12/16/nvidia-ceo-jensen-huangs-affair-with-alleged-chinese-spy-a-timeline/"
     },
     {
-      "headline": "Karman raises $320M for a heat pump to cool data centres",
-      "why": "A funding round with company claims only; there is no product to try or buy yet.",
-      "url": "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/"
+      "headline": "Cyera raises $1bn at a $20bn valuation",
+      "why": "Big money, but nothing you can use or do differently.",
+      "url": "https://techcrunch.com/2026/12/16/cyera-a-cybersecurity-startup-focused-on-agent-safety-raises-1b/"
     }
   ]
 }
