@@ -1,102 +1,114 @@
 {
-  "date": "2026-12-14",
-  "storiesScanned": 24,
+  "date": "2026-12-18",
+  "storiesScanned": 41,
   "stories": [
     {
       "id": "s1",
-      "kicker": "Models",
-      "headline": "OpenAI releases GPT-6.3 Astra, its new flagship model",
-      "soWhat": "Try it on your hardest coding or video tasks, but check cost claims yourself.",
-      "whatHappened": "On 11 December, OpenAI introduced GPT-6.3 Astra, rolling out in ChatGPT and Codex (its coding tool) for Plus, Pro, Business, Edu and Enterprise users. OpenAI says it triples usage allowances versus GPT-6.2 Astra for Plus, Pro and Business, and serves API requests 25% faster. The API is how developers plug the model into their own software.",
-      "whyItMatters": "Astra can now take in sound and video directly rather than relying on transcripts or still frames, which opens up new kinds of apps. A new \"persistent mode\" lets it work on one task for hours. The benchmark claims come from OpenAI itself, so test it on your own work before switching.",
-      "deepDive": "OpenAI says Astra beats Gemini 4 Neon and Claude Fable 5.2 on Terminal-Bench 4.1 at one-tenth of Fable's cost per task. Audio is processed directly as tokens (the chunks of data models read), and video frames are encoded together to use fewer tokens. Persistent mode in Codex and the Responses API scored 78.5% on hard maths problems given 24 hours, against 67.3% at max effort. OpenAI also reports that it was sometimes more likely to continue past warnings or act beyond what the user asked, and that cybersecurity safeguards may block legitimate work. Pricing wasn't in the text we could read.",
+      "kicker": "Open Models",
+      "headline": "Mistral releases two open-weight models pitched as cheaper than Chinese rivals",
+      "soWhat": "If you run models on your own hardware, test Mistral's new pair against your current open model.",
+      "whatHappened": "On Thursday 17 December, French lab Mistral released Mistral Nano and Mistral Flash 5, both open-weight, meaning anyone can download and customise them. Mistral says Flash 5 matches DeepSeek's V4.1 Flash but trails Moonshot's Kimi K3.1, while being far smaller. Nano is aimed at high-volume work such as document analysis.",
+      "whyItMatters": "Smaller models are cheaper and faster to run, and the open-weight route lets you keep data on your own servers. Mistral is pitching itself at Western firms wary of Chinese models. The performance and safety claims come from Mistral itself, so run your own tests.",
+      "deepDive": "Flash 5 has 422B parameters (the adjustable numbers inside a model, a rough guide to size), which Mistral says is seven times smaller than Kimi. It needs eight H100s, four H200s or two B200/B300 GPUs (graphics chips used for AI). Nano runs on a single H100. Both were pre-trained with Nvidia. Artificial Analysis reportedly rates Flash 5 above Amazon's Ergo model on its intelligence index. Mistral also says it leaned on 'recursive self-improvement', where current models help prepare the next. Wired cites OpenRouter data showing open-weight models at 78 per cent of usage and Chinese models at 83 per cent of that. Pricing was not given.",
       "sources": [
         {
-          "label": "OpenAI",
-          "url": "https://openai.com/index/introducing-gpt-6-3-astra"
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/"
+        },
+        {
+          "label": "Wired",
+          "url": "https://www.wired.com/story/mistral-nano-flash-5-ai-models-china/"
         }
       ]
     },
     {
       "id": "s2",
-      "kicker": "Tools",
-      "headline": "Google's Nano Banana 3 focuses on precise image editing",
-      "soWhat": "Try it free in Gemini or Flow, and be wary of images that look too perfect.",
-      "whatHappened": "Google released Nano Banana 3 in the past week, according to Wired's hands-on, which was published on 13 December. It is free in Gemini and Flow, Google's creative workspace. Its focus is precise edits to real and generated images, including lighting, text and layers.",
-      "whyItMatters": "Google is aiming at design teams and competing with tools like Photoshop, which makes it relevant if you produce marketing, product or ecommerce images. Wired also notes that the same precision makes it easier to pass off synthetic edits as real photos. Treat any image you see online with more suspicion.",
-      "deepDive": "Wired's reviewer clicked a lamp in a photo, moved it into a hand, and the light on the face changed to match. The model can also generate a typeface from one hand-drawn letter, wrap text convincingly around a shirt, cut out transparent backgrounds for stickers, and split a flat image into layers. Flow produced four options per prompt at up to 2K resolution, with \"hard\" thinking and \"extra thorough\" settings on the reviewer's plan. Subscribers to Google's AI plans get more generations and extra Flow features. Adobe's Firefly also offers the model. Wired called it \"pretty damn good, but not perfect\"; results still depend on prompt quality.",
+      "kicker": "Policy",
+      "headline": "Lutnick says a rule to 'brick' smuggled AI chips is coming",
+      "soWhat": "Watch for the draft rule; it could change how AI chips are sold, tracked and trusted abroad.",
+      "whatHappened": "At a Senate Banking Committee hearing on Thursday 17 December, Commerce Secretary Howard Lutnick said his department is working on a rule making chipmakers add location-tracking software so export-restricted chips stop working if they reach China. He said 'you'll see that over the next month'. Senator Tim Scott also asked Nvidia's chairman and three other board members to testify publicly in the new year.",
+      "whyItMatters": "This follows last edition's story on Jensen Huang's Congress grilling over chip smuggling. A remote off-switch on chips would worry overseas buyers, and wrongly triggered shutdowns would be costly. Builders who rely on imported or cloud GPUs should note the supply-chain risk.",
+      "deepDive": "Lutnick named Nvidia and said the rule would cover all chipmakers, including Intel and AMD, who sell export-restricted chips. Last month Nvidia said non-US neocloud providers (specialist GPU rental firms) must use its Fleet Intelligence software, which tracks hardware location for audits, but that relies on government audits rather than automatic shutdown. Lutnick also said he expects Alice Huang, the Megaspeed executive, and an associate to be indicted 'very soon'. The Attorney General said he had no knowledge of that. Lutnick said no known way Jensen Huang put national security at risk, which senators challenged. No rule text has been published.",
       "sources": [
         {
-          "label": "Wired",
-          "url": "https://www.wired.com/story/i-tried-google-nano-banana-3-and-ai-editing-era-is-officially-here/"
+          "label": "TechCrunch: Lutnick says he will require tech…",
+          "url": "https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china/"
+        },
+        {
+          "label": "TechCrunch: Lutnick stands by embattled Nvidia CEO…",
+          "url": "https://techcrunch.com/2026/12/17/lutnick-stands-by-embattled-nvidia-ceo-jensen-huang/"
+        },
+        {
+          "label": "TechCrunch: Nvidia’s board told to testify publicly…",
+          "url": "https://techcrunch.com/2026/12/17/nvidias-board-told-to-testify-publicly-about-chip-smuggling-next-year/"
+        },
+        {
+          "label": "TechCrunch: Lutnick testifies on Megaspeed delay as…",
+          "url": "https://techcrunch.com/2026/12/17/lutnick-testifies-on-megaspeed-delay-as-senators-ask-who-knew-what-and-when/"
         }
       ]
     },
     {
       "id": "s3",
       "kicker": "Tools",
-      "headline": "Claude Managed Agents arrive on Amazon Bedrock in preview",
-      "soWhat": "If you build agents on AWS, try the preview and give its tools minimal access.",
-      "whatHappened": "Announced on 1 December, with a how-to post from AWS on 11 December, Claude Managed Agents for Amazon Bedrock is in preview. AWS runs the \"agent loop\", the repeated cycle of the model picking a tool, running it and reading the result. Your tools run in an environment you control.",
-      "whyItMatters": "Most teams building agents write the same plumbing: calling the model, sandboxing tools and saving session state. This moves that work to a managed service. Usage is billed through your AWS account and access is governed by IAM, AWS's permissions system.",
-      "deepDive": "The service keeps each session's history and memory until you delete them, supports steering or interrupting a running agent, and has prompt caching built in. Tools run on Amazon Bedrock AgentCore runtime, with one container per session in your account, or on your own compute. MCP tools (a standard way to plug in outside tools) go through AgentCore Gateway. Access modes include Auto, Always ask, Always allow and Always deny. AWS warns that the tool runner does not restrict what a command can do, so give it only the files, network access and credentials the task needs. A session's role can't be changed once created.",
+      "headline": "Lovable now builds native iOS and Android apps from prompts",
+      "soWhat": "Try your first mobile app free before year end, but expect possible app store review delays.",
+      "whatHappened": "On Thursday 17 December, no-code AI builder Lovable said users can build native iOS and Android apps and submit them to app stores, on all subscription plans. You can also convert an existing web app.",
+      "whyItMatters": "App store submission is fiddly for newcomers, and Lovable says it guides you through it and flags store requirements as you build. Rivals such as Replit and Rork already offer mobile building. One competitor, Anything, shut down this month after clashes with Apple's App Store.",
+      "deepDive": "Apps are built with Expo and React Native, which use the phone's own interface components. Lovable handles the app and its backend, account setup, testing and submission steps, including signing certificates, store listings, privacy details and a reviewer test account. You can test on your own phone, and paste reviewer feedback into Lovable so it can fix the issues. Mobile building uses regular credits, but until the end of the year your first mobile app is free, up to 20 credits, once per account. TechCrunch notes a flood of new apps could slow store reviews.",
       "sources": [
         {
-          "label": "AWS Machine Learning",
-          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/"
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/"
         }
       ]
     },
     {
       "id": "s4",
-      "kicker": "Security",
-      "headline": "WhatsApp starts rolling out on-device scam alerts",
-      "soWhat": "Switch on Scam Alert in WhatsApp's settings, and tell less tech-savvy relatives to do the same.",
-      "whatHappened": "WhatsApp has begun rolling out an optional \"Scam Alert\" feature, currently in beta. A machine-learning model downloaded to your phone analyses chats from unknown senders and warns you if they look like scams. To turn it on, go to Settings, then Account, then Scam Alert.",
-      "whyItMatters": "Wired cites a Kaspersky study finding WhatsApp was used in 43% of the messaging-fraud cases it examined. Because the model runs on the phone, WhatsApp says the content stays end-to-end encrypted and isn't visible to Meta or anyone else. For builders, it is a useful example of on-device AI used for safety.",
-      "deepDive": "The model was trained on fraudulent conversations from user reports and complaints, and judges a chat by its structure and wording. When it flags a message, a warning appears that only the recipient sees, and the chat is paused. WhatsApp then shows details such as where the message was sent from and which groups you share with the sender. You can block, report, or continue by marking the sender as trusted. It starts in English-speaking countries, with other languages planned for next year. Meta welcomes feedback on the beta. Wired's piece is a translation of a Spanish original.",
+      "kicker": "Tools",
+      "headline": "Claude adds voice-triggered tasks, dictation and live translation",
+      "soWhat": "Try dictation or Quick Write on your next email; check your plan first, as access varies.",
+      "whatHappened": "Anthropic updated Claude's voice features, announced on Thursday 17 December. You can now speak tasks such as making a presentation or updating a spreadsheet and keep talking while Claude works. It also adds dictation, a Quick Write drafting command and Live Translate.",
+      "whyItMatters": "Voice is the current race among the big labs, and this moves Claude from chat to hands-free work. Anthropic says it takes no screenshots, stores no audio and does not train on the data. Those are the company's claims, so check them if you handle sensitive material.",
+      "deepDive": "Dictation works on Free, Pro, Max and Ultra plans. Voice task triggers work on Pro, Max, Ultra and Team. Live Translate lets two people pass a phone back and forth on Android and iOS; it is in beta for Pro, Max and Ultra. Anthropic says users can dictate in 60 languages and use voice mode in 50. Quick Write drafts a reply from a spoken instruction, such as 'Tell him Thursday's fine, but could we do 2?', and you can then ask for a different style or shorter text. Claude asks permission before viewing on-screen text unless you always allow an app or site.",
       "sources": [
         {
-          "label": "Wired",
-          "url": "https://www.wired.com/story/whatsapp-launches-a-scam-alert-tool-heres-how-it-works-and-how-to-turn-it-on/"
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/"
         }
       ]
     },
     {
       "id": "s5",
-      "kicker": "Policy",
-      "headline": "Jensen Huang faces a second hard day in Congress over China chips",
-      "soWhat": "Watch Thursday's Lutnick hearing; export rules could change GPU supply and pricing.",
-      "whatHappened": "On 10 December, Nvidia's CEO appeared in a classified House Intelligence Committee hearing, a week after the Senate grilling covered in our last edition. Republican Rep. Pat Fallon said afterwards he didn't know \"if it's criminal activity or just incredible negligence\". TechCrunch, citing the Wall Street Journal, says lawmakers are widening the inquiry to how the Commerce Department has handled export controls.",
-      "whyItMatters": "Nvidia chips underpin most AI work, and tighter or looser export rules affect supply and prices, which last edition's GPU rental story showed are still rising. The scope of the inquiry is growing, so rules could shift quickly. Commerce Secretary Howard Lutnick is due to testify before the Senate Banking Committee this Thursday.",
-      "deepDive": "Because the hearing was classified, only lawmakers' reactions are public. Rep. Dan Crenshaw said he was \"not less concerned\". Nvidia had prepared its most detailed plan yet for guarding chips against smuggling, which didn't seem to impress lawmakers. Wired's explainer says the US approved nearly 900,000 advanced Nvidia chips for China over seven months, though it is unclear how many shipped, and links Singapore-based Megaspeed to a federal superseding indictment. A former Commerce official told CBS investigations stalled; Lutnick denied this. Wired says Nvidia's market value has fallen from $5.7 trillion in late October to about $3.1 trillion. Much of the commentary is opinionated and many claims are allegations.",
+      "kicker": "Access",
+      "headline": "Thinking Machines opens a limited preview of its real-time voice model",
+      "soWhat": "US readers can try the free demo; developers should join the waitlist and wait for broader access.",
+      "whatHappened": "Thinking Machines Lab, founded by Mira Murati, released a limited preview of Inkling Interaction on Thursday 17 December, about seven months after announcing it in May. It is a voice, video and screen-sharing model that listens and talks at once. A free web demo is open to people in the US.",
+      "whyItMatters": "Most assistants wait for you to finish speaking; this one decides when to chip in and can hand harder jobs to background agents. Developers cannot build on it yet. Performance claims are the company's own, so treat them cautiously.",
+      "deepDive": "The demo allows up to six minutes per session and 15 sessions a day. The model has about 410 billion parameters (the adjustable numbers inside a model), up from 276 billion in May. On the company's own benchmarks it narrowly beats Google's Gemini 4 Live on a speech-to-speech index, 86.9 to 86.6, but is slower to start speaking at about 0.55 seconds against 0.41. It often waits for the user to stop talking before starting a task, and checks video only once per second, so it can miss fast movement. Developer access is by waitlist, with wider access promised in the coming months.",
       "sources": [
         {
           "label": "TechCrunch",
-          "url": "https://techcrunch.com/2026/12/11/jensen-huang-had-another-bad-day-in-congress/"
-        },
-        {
-          "label": "Wired",
-          "url": "https://www.wired.com/story/the-jensen-huang-scandal-was-years-in-the-making-and-couldnt-have-happened-without-trump/"
+          "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/"
         }
       ]
     }
   ],
   "skipped": [
     {
-      "headline": "OpenAI reportedly missed most of its November revenue targets",
-      "why": "Business gossip about a company's finances, with nothing a builder can act on today.",
-      "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/"
+      "headline": "OpenAI reportedly delays its smart speaker and weighs business use",
+      "why": "Rumoured hardware delay with nothing to try or change in your work today.",
+      "url": "https://arstechnica.com/gadgets/2026/12/openai-reportedly-delays-smart-speaker-as-it-mulls-potential-business-use/"
     },
     {
-      "headline": "Apple could launch smart glasses and many new iPhones in 2027",
-      "why": "A forecast for next year, not something you can use or do differently now.",
-      "url": "https://techcrunch.com/2026/12/13/next-year-apple-could-launch-smart-glasses-and-so-many-iphones/"
+      "headline": "Pocket says it has sold 600,000 devices and plans a work agent",
+      "why": "Mostly revenue figures and a future product; nothing concrete to use yet.",
+      "url": "https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation/"
     },
     {
-      "headline": "Karman raises $320M for a heat pump to cool data centres",
-      "why": "A funding round with company claims only; there is no product to try or buy yet.",
-      "url": "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/"
+      "headline": "Ten charts showing what changed in AI in 2026",
+      "why": "A year-in-review roundup with no new development to act on today.",
+      "url": "https://www.technologyreview.com/2026/12/17/1153367/charts-ai-2026/"
     }
   ]
 }
