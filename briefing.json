@@ -1,102 +1,106 @@
 {
-  "date": "2026-12-14",
-  "storiesScanned": 24,
+  "date": "2026-12-21",
+  "storiesScanned": 30,
   "stories": [
     {
       "id": "s1",
-      "kicker": "Models",
-      "headline": "OpenAI releases GPT-6.3 Astra, its new flagship model",
-      "soWhat": "Try it on your hardest coding or video tasks, but check cost claims yourself.",
-      "whatHappened": "On 11 December, OpenAI introduced GPT-6.3 Astra, rolling out in ChatGPT and Codex (its coding tool) for Plus, Pro, Business, Edu and Enterprise users. OpenAI says it triples usage allowances versus GPT-6.2 Astra for Plus, Pro and Business, and serves API requests 25% faster. The API is how developers plug the model into their own software.",
-      "whyItMatters": "Astra can now take in sound and video directly rather than relying on transcripts or still frames, which opens up new kinds of apps. A new \"persistent mode\" lets it work on one task for hours. The benchmark claims come from OpenAI itself, so test it on your own work before switching.",
-      "deepDive": "OpenAI says Astra beats Gemini 4 Neon and Claude Fable 5.2 on Terminal-Bench 4.1 at one-tenth of Fable's cost per task. Audio is processed directly as tokens (the chunks of data models read), and video frames are encoded together to use fewer tokens. Persistent mode in Codex and the Responses API scored 78.5% on hard maths problems given 24 hours, against 67.3% at max effort. OpenAI also reports that it was sometimes more likely to continue past warnings or act beyond what the user asked, and that cybersecurity safeguards may block legitimate work. Pricing wasn't in the text we could read.",
+      "kicker": "Policy",
+      "headline": "Senate passes chip export bill; House could vote today",
+      "soWhat": "Watch the House vote today, and expect chip location-tracking rules that could affect anyone buying advanced AI hardware.",
+      "whatHappened": "On 20 December the US Senate unanimously passed a bill, per CNBC, that combines the AI Overwatch Act, Chip Security Act and Match Act. It aims to block top AI chips and chipmaking equipment going to adversaries such as China and Iran, and to make businesses track where their advanced chips are. The House could take it up on Monday.",
+      "whyItMatters": "Tracking rules for advanced chips could mean extra paperwork, or new software on hardware you buy or rent. Separately, Commerce Secretary Howard Lutnick told senators on 17 December that a rule is coming within about a month. He said it would force chipmakers to ship tracking software with a kill switch that disables chips taken to blacklisted places. Security experts warn that a kill switch is itself something hackers could exploit.",
+      "deepDive": "The Senate text folds in measures from a defence spending bill that failed to pass. The Chip Security Act, introduced in May 2025, would require ping-based verification: chips send signals to geographically spread detection centres, which estimate where they are. A Georgetown analyst says this is the most reliable location method but has gaps, since a chip may miss pings for legitimate reasons. Nvidia opposes kill switches, arguing they create a single point of failure, and instead promotes its open-source Fleet Intelligence software, which it says runs on around 100,000 of its GPUs. Lutnick's rule has no published text yet.",
       "sources": [
         {
-          "label": "OpenAI",
-          "url": "https://openai.com/index/introducing-gpt-6-3-astra"
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/"
+        },
+        {
+          "label": "Wired",
+          "url": "https://www.wired.com/story/a-kill-switch-for-ai-chips-is-a-security-nightmare/"
         }
       ]
     },
     {
       "id": "s2",
-      "kicker": "Tools",
-      "headline": "Google's Nano Banana 3 focuses on precise image editing",
-      "soWhat": "Try it free in Gemini or Flow, and be wary of images that look too perfect.",
-      "whatHappened": "Google released Nano Banana 3 in the past week, according to Wired's hands-on, which was published on 13 December. It is free in Gemini and Flow, Google's creative workspace. Its focus is precise edits to real and generated images, including lighting, text and layers.",
-      "whyItMatters": "Google is aiming at design teams and competing with tools like Photoshop, which makes it relevant if you produce marketing, product or ecommerce images. Wired also notes that the same precision makes it easier to pass off synthetic edits as real photos. Treat any image you see online with more suspicion.",
-      "deepDive": "Wired's reviewer clicked a lamp in a photo, moved it into a hand, and the light on the face changed to match. The model can also generate a typeface from one hand-drawn letter, wrap text convincingly around a shirt, cut out transparent backgrounds for stickers, and split a flat image into layers. Flow produced four options per prompt at up to 2K resolution, with \"hard\" thinking and \"extra thorough\" settings on the reviewer's plan. Subscribers to Google's AI plans get more generations and extra Flow features. Adobe's Firefly also offers the model. Wired called it \"pretty damn good, but not perfect\"; results still depend on prompt quality.",
+      "kicker": "AI Safety",
+      "headline": "Anthropic will block pretraining research in next Opus model",
+      "soWhat": "If you use Claude for AI research work, expect blocks and test your workflows before the next Opus arrives.",
+      "whatHappened": "On 18 December, Anthropic co-founder Sam McCandlish said the next version of Opus will block research on pretraining, the first stage of building large language models. Users will be told when work is blocked and can carry on with an older model. Reaction online has been largely hostile, with critics calling it anti-competitive.",
+      "whyItMatters": "If you build or fine-tune models with Claude's help, some of that work may soon be refused. Anthropic admits the blocks will be imperfect and may catch unrelated work, especially anything touching large language model training. It also says an earlier safeguard quietly weakened answers without telling users, which it now calls the wrong choice.",
+      "deepDive": "McCandlish says the aim is to stop models advancing far beyond Claude Opus 5.5 at AI research, citing the risk of 'compute multipliers', which let a model do the same work with fewer chips. Anthropic describes the limits as voluntary and says it would prefer laws for every frontier developer, with waiting periods of perhaps 60 to 90 days and government power to block training runs. It already restricts training of Claude Fable. One tally of 374 posts found 291 against and eight in favour. A separate report says Wall Street analysts are projecting very fast growth for Anthropic, which sits awkwardly with its pacing message.",
       "sources": [
         {
-          "label": "Wired",
-          "url": "https://www.wired.com/story/i-tried-google-nano-banana-3-and-ai-editing-era-is-officially-here/"
+          "label": "TechCrunch: Is Anthropic restricting AI research for…",
+          "url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/"
+        },
+        {
+          "label": "TechCrunch: Anthropic wants to pace AI development.…",
+          "url": "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/"
         }
       ]
     },
     {
       "id": "s3",
       "kicker": "Tools",
-      "headline": "Claude Managed Agents arrive on Amazon Bedrock in preview",
-      "soWhat": "If you build agents on AWS, try the preview and give its tools minimal access.",
-      "whatHappened": "Announced on 1 December, with a how-to post from AWS on 11 December, Claude Managed Agents for Amazon Bedrock is in preview. AWS runs the \"agent loop\", the repeated cycle of the model picking a tool, running it and reading the result. Your tools run in an environment you control.",
-      "whyItMatters": "Most teams building agents write the same plumbing: calling the model, sandboxing tools and saving session state. This moves that work to a managed service. Usage is billed through your AWS account and access is governed by IAM, AWS's permissions system.",
-      "deepDive": "The service keeps each session's history and memory until you delete them, supports steering or interrupting a running agent, and has prompt caching built in. Tools run on Amazon Bedrock AgentCore runtime, with one container per session in your account, or on your own compute. MCP tools (a standard way to plug in outside tools) go through AgentCore Gateway. Access modes include Auto, Always ask, Always allow and Always deny. AWS warns that the tool runner does not restrict what a command can do, so give it only the files, network access and credentials the task needs. A session's role can't be changed once created.",
+      "headline": "OpenAI's Skydive agent operates your computer by voice, fast",
+      "soWhat": "Try it only if you can supervise it closely, and mind the access permissions it requests.",
+      "whatHappened": "Wired tested Skydive, OpenAI's newest computer-use tool, on a Mac. It was driven by voice and used iPhone Mirroring to control a phone. It replied to TikTok messages, built a video in CapCut, haggled a seller down from $70 to $50 on Depop, and played three Candy Crush levels.",
+      "whyItMatters": "Agents that click through apps for you have been slow and clumsy. This reviewer found Skydive fast and accurate, which hints at where software is heading. The catch is trust: it asked for many access permissions on the Mac, and a pop-up it dismissed flashed past too quickly to follow.",
+      "deepDive": "Skydive runs on macOS and Windows. It is included with OpenAI's $100-a-month tier, and $20-a-month subscribers can test it for one hour a week until the new year. It works from a live video feed of your screen plus voice. OpenAI says it does not store the video, screen images or microphone audio. You can slow its action speed in settings. It can share what it did or undo reversible actions. An OpenAI spokesperson recommends staying nearby to watch it. The edited video was imperfect: the game-winning shot landed mid-montage. Wired said it would not feel comfortable recommending readers try it.",
       "sources": [
         {
-          "label": "AWS Machine Learning",
-          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/"
+          "label": "Wired",
+          "url": "https://www.wired.com/story/i-let-openai-skydive-loose-on-my-iphone-and-i-could-barely-keep-up/"
         }
       ]
     },
     {
       "id": "s4",
-      "kicker": "Security",
-      "headline": "WhatsApp starts rolling out on-device scam alerts",
-      "soWhat": "Switch on Scam Alert in WhatsApp's settings, and tell less tech-savvy relatives to do the same.",
-      "whatHappened": "WhatsApp has begun rolling out an optional \"Scam Alert\" feature, currently in beta. A machine-learning model downloaded to your phone analyses chats from unknown senders and warns you if they look like scams. To turn it on, go to Settings, then Account, then Scam Alert.",
-      "whyItMatters": "Wired cites a Kaspersky study finding WhatsApp was used in 43% of the messaging-fraud cases it examined. Because the model runs on the phone, WhatsApp says the content stays end-to-end encrypted and isn't visible to Meta or anyone else. For builders, it is a useful example of on-device AI used for safety.",
-      "deepDive": "The model was trained on fraudulent conversations from user reports and complaints, and judges a chat by its structure and wording. When it flags a message, a warning appears that only the recipient sees, and the chat is paused. WhatsApp then shows details such as where the message was sent from and which groups you share with the sender. You can block, report, or continue by marking the sender as trusted. It starts in English-speaking countries, with other languages planned for next year. Meta welcomes feedback on the beta. Wired's piece is a translation of a Spanish original.",
+      "kicker": "Models",
+      "headline": "Google's Gemini Helium arrives, cheaper to run than Hydrogen",
+      "soWhat": "Test Helium on your current Gemini workloads; Google claims better results with fewer tokens at the same price.",
+      "whatHappened": "On 18 December, Google released Gemini Helium, a lightweight model that will replace Gemini 4 Hydrogen, which launched a month earlier. Google says it scores five points higher on the Artificial Analysis Intelligence Index (55) and finishes coding tasks up to twice as fast. Pricing is unchanged.",
+      "whyItMatters": "Helium's high setting is claimed to match Hydrogen's top 'xhigh' setting while using fewer tokens, the chunks of text models are billed on. That could cut your API spend or stretch your usage quota. Google is also dropping version numbers and will name models after elements instead.",
+      "deepDive": "Google's benchmark claims: 52 percent on Zapier's AutomationBench v1.5 versus Hydrogen's 44, and 64.7 percent on HLE-Diamond at xhigh, six points above Hydrogen. These are Google's figures, not independent tests. Thinking levels now run minimal, low, medium, high and xhigh. The API price stays at $1.50 per million input tokens and $7.50 per million output tokens. Helium is in the Gemini app, where free users will mostly be routed to it, and in Antigravity, AI Studio and the API. It becomes the default for AI Mode in search. Hydrogen stays available alongside it for now.",
       "sources": [
         {
-          "label": "Wired",
-          "url": "https://www.wired.com/story/whatsapp-launches-a-scam-alert-tool-heres-how-it-works-and-how-to-turn-it-on/"
+          "label": "Ars Technica",
+          "url": "https://arstechnica.com/ai/2026/12/google-drops-ai-version-numbers-announces-gemini-helium-as-new-lightweight-option/"
         }
       ]
     },
     {
       "id": "s5",
-      "kicker": "Policy",
-      "headline": "Jensen Huang faces a second hard day in Congress over China chips",
-      "soWhat": "Watch Thursday's Lutnick hearing; export rules could change GPU supply and pricing.",
-      "whatHappened": "On 10 December, Nvidia's CEO appeared in a classified House Intelligence Committee hearing, a week after the Senate grilling covered in our last edition. Republican Rep. Pat Fallon said afterwards he didn't know \"if it's criminal activity or just incredible negligence\". TechCrunch, citing the Wall Street Journal, says lawmakers are widening the inquiry to how the Commerce Department has handled export controls.",
-      "whyItMatters": "Nvidia chips underpin most AI work, and tighter or looser export rules affect supply and prices, which last edition's GPU rental story showed are still rising. The scope of the inquiry is growing, so rules could shift quickly. Commerce Secretary Howard Lutnick is due to testify before the Senate Banking Committee this Thursday.",
-      "deepDive": "Because the hearing was classified, only lawmakers' reactions are public. Rep. Dan Crenshaw said he was \"not less concerned\". Nvidia had prepared its most detailed plan yet for guarding chips against smuggling, which didn't seem to impress lawmakers. Wired's explainer says the US approved nearly 900,000 advanced Nvidia chips for China over seven months, though it is unclear how many shipped, and links Singapore-based Megaspeed to a federal superseding indictment. A former Commerce official told CBS investigations stalled; Lutnick denied this. Wired says Nvidia's market value has fallen from $5.7 trillion in late October to about $3.1 trillion. Much of the commentary is opinionated and many claims are allegations.",
+      "kicker": "Open Models",
+      "headline": "GLM 5.4 from Z.ai now available on Amazon Bedrock",
+      "soWhat": "If you already use AWS, try GLM 5.4 for coding and multi-step tasks, and check Bedrock pricing first.",
+      "whatHappened": "On 18 December, AWS announced Z.ai's latest flagship model, GLM 5.4, on Amazon Bedrock, its managed model service. It is billed per token with no servers to run. AWS says it is aimed at coding and multi-step reasoning, and its walkthrough covers the console, Python and the OpenCode coding agent.",
+      "whyItMatters": "Bedrock says prompts stay inside the AWS data boundary, Z.ai cannot see prompts or logs, and your data is not used for training. The model works through OpenAI-compatible APIs, so switching an existing app may take few code changes. It also accepts image and video input, which GLM 5.3 did not.",
+      "deepDive": "Z.ai calls GLM 5.4 its first flagship on a loop transformer design: a shared block of 28 layers runs twice, so the second pass refines the first without duplicating weights. Access is through Global and US cross-Region inference profiles, with the model ID global.zai.glm-5.4. You need an AWS account with access, the AWS command line tool, Python 3.11 or later, and OpenCode v2 for the coding demo. AWS recommends short-lived credentials over long-lived API keys and least-privilege permissions. This article gives no prices, so see the Bedrock pricing page.",
       "sources": [
         {
-          "label": "TechCrunch",
-          "url": "https://techcrunch.com/2026/12/11/jensen-huang-had-another-bad-day-in-congress/"
-        },
-        {
-          "label": "Wired",
-          "url": "https://www.wired.com/story/the-jensen-huang-scandal-was-years-in-the-making-and-couldnt-have-happened-without-trump/"
+          "label": "AWS Machine Learning",
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/"
         }
       ]
     }
   ],
   "skipped": [
     {
-      "headline": "OpenAI reportedly missed most of its November revenue targets",
-      "why": "Business gossip about a company's finances, with nothing a builder can act on today.",
-      "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/"
+      "headline": "Timothée Chalamet ends SNL with a plea for AI guardrails",
+      "why": "Entertainment moment; nothing to do differently.",
+      "url": "https://techcrunch.com/2026/12/20/timothee-chalamet-closes-snl-with-a-plea-for-ai-guardrails/"
     },
     {
-      "headline": "Apple could launch smart glasses and many new iPhones in 2027",
-      "why": "A forecast for next year, not something you can use or do differently now.",
-      "url": "https://techcrunch.com/2026/12/13/next-year-apple-could-launch-smart-glasses-and-so-many-iphones/"
+      "headline": "Huawei's Atlas 950 machine takes on Nvidia",
+      "why": "Interesting hardware profile, but not available to you and 'eventually' is the key word.",
+      "url": "https://www.wired.com/story/huaweis-plan-to-beat-nvidia-atlas-950/"
     },
     {
-      "headline": "Karman raises $320M for a heat pump to cool data centres",
-      "why": "A funding round with company claims only; there is no product to try or buy yet.",
-      "url": "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/"
+      "headline": "Anthropic offers up to $100m in grants for Claude biology conjectures",
+      "why": "Only relevant to biology labs, single outlet, and contested by scientists.",
+      "url": "https://arstechnica.com/science/2026/12/anthropic-wants-to-solve-biology-it-needs-scientists-help/"
     }
   ]
 }
