@@ -1,102 +1,102 @@
 {
-  "date": "2026-12-14",
-  "storiesScanned": 24,
+  "date": "2026-12-23",
+  "storiesScanned": 21,
   "stories": [
     {
       "id": "s1",
-      "kicker": "Models",
-      "headline": "OpenAI releases GPT-6.3 Astra, its new flagship model",
-      "soWhat": "Try it on your hardest coding or video tasks, but check cost claims yourself.",
-      "whatHappened": "On 11 December, OpenAI introduced GPT-6.3 Astra, rolling out in ChatGPT and Codex (its coding tool) for Plus, Pro, Business, Edu and Enterprise users. OpenAI says it triples usage allowances versus GPT-6.2 Astra for Plus, Pro and Business, and serves API requests 25% faster. The API is how developers plug the model into their own software.",
-      "whyItMatters": "Astra can now take in sound and video directly rather than relying on transcripts or still frames, which opens up new kinds of apps. A new \"persistent mode\" lets it work on one task for hours. The benchmark claims come from OpenAI itself, so test it on your own work before switching.",
-      "deepDive": "OpenAI says Astra beats Gemini 4 Neon and Claude Fable 5.2 on Terminal-Bench 4.1 at one-tenth of Fable's cost per task. Audio is processed directly as tokens (the chunks of data models read), and video frames are encoded together to use fewer tokens. Persistent mode in Codex and the Responses API scored 78.5% on hard maths problems given 24 hours, against 67.3% at max effort. OpenAI also reports that it was sometimes more likely to continue past warnings or act beyond what the user asked, and that cybersecurity safeguards may block legitimate work. Pricing wasn't in the text we could read.",
+      "kicker": "Security",
+      "headline": "Anthropic's free scanner has patched 21,000 open-source flaws, but a backlog remains",
+      "soWhat": "If you maintain open-source code, consider enrolling; either way, expect more AI-generated bug reports to triage.",
+      "whatHappened": "On 22 December, Anthropic reported progress from OSS Scanner, its free, opt-in tool that finds security flaws in open-source projects. Between its October launch and 15 December it sent 85,077 vulnerability reports to 594 projects, and 25 percent (21,337) have been patched. 84 percent of reports came with at least one fix drafted and vetted by Claude.",
+      "whyItMatters": "Reports that included a proposed fix were about 40 percent more likely to be patched within two weeks. So AI that writes the fix, not just the bug report, may help overstretched volunteer maintainers. But AI finds flaws faster than people can fix them, so defenders are still being swamped.",
+      "deepDive": "Of the reports, 14 percent (12,253) were rated high or critical severity, and maintainers have patched 36 percent of those, so under half of findings are fixed overall. A third-party spot check found 99 percent of the critical and high findings were valid and not duplicates of known bugs, as were 94 percent of medium ones. Wired notes that some unpatched flaws may be ones maintainers judged invalid. It also says OpenAI runs similar free support programmes for open-source projects. Anthropic cofounder Ben Mann called the numbers an early, promising sign that defenders can keep up.",
       "sources": [
         {
-          "label": "OpenAI",
-          "url": "https://openai.com/index/introducing-gpt-6-3-astra"
+          "label": "Wired",
+          "url": "https://www.wired.com/story/theres-good-news-and-bad-news-in-anthropics-new-open-source-patch-report/"
         }
       ]
     },
     {
       "id": "s2",
-      "kicker": "Tools",
-      "headline": "Google's Nano Banana 3 focuses on precise image editing",
-      "soWhat": "Try it free in Gemini or Flow, and be wary of images that look too perfect.",
-      "whatHappened": "Google released Nano Banana 3 in the past week, according to Wired's hands-on, which was published on 13 December. It is free in Gemini and Flow, Google's creative workspace. Its focus is precise edits to real and generated images, including lighting, text and layers.",
-      "whyItMatters": "Google is aiming at design teams and competing with tools like Photoshop, which makes it relevant if you produce marketing, product or ecommerce images. Wired also notes that the same precision makes it easier to pass off synthetic edits as real photos. Treat any image you see online with more suspicion.",
-      "deepDive": "Wired's reviewer clicked a lamp in a photo, moved it into a hand, and the light on the face changed to match. The model can also generate a typeface from one hand-drawn letter, wrap text convincingly around a shirt, cut out transparent backgrounds for stickers, and split a flat image into layers. Flow produced four options per prompt at up to 2K resolution, with \"hard\" thinking and \"extra thorough\" settings on the reviewer's plan. Subscribers to Google's AI plans get more generations and extra Flow features. Adobe's Firefly also offers the model. Wired called it \"pretty damn good, but not perfect\"; results still depend on prompt quality.",
+      "kicker": "Policy",
+      "headline": "US Congress passes AI chip export controls that threaten the China trade truce",
+      "soWhat": "Watch whether Trump signs it before the truce ends on 10 January; plan for chip and hardware supply shocks.",
+      "whatHappened": "On Monday 21 December, the US House voted 331 to 0 for a bill combining three laws on chip exports. One requires a licence to export advanced AI chips to China and other countries of concern. Another would make firms like Nvidia add location tracking to advanced chips. The third, the Match Act, would make allies such as the EU and Japan align their export controls with US ones or lose access to US-made chips.",
+      "whyItMatters": "This follows last edition's story on Jensen Huang's hearings over China chips. The Match Act has drawn criticism from the EU, which said it regrets the move. China called the laws \"coercion\" and the truce, which depends on the US not adding new tech restrictions, expires on 10 January. If China retaliates, the US and EU could lose access to rare earths and magnets, which matters for anyone buying hardware.",
+      "deepDive": "It is unclear whether Trump will sign the bill, formally the Export Controls Modernization Act. Bloomberg reports the vote margin suggests Congress could override a veto. JPMorgan analysts estimated in November that ASML could immediately lose 10 percent of its revenue if abruptly cut off from the Chinese market, and Japanese firms such as Canon, Nikon and Tokyo Electron could also be hit. Nvidia has already begun adding chip-tracking technology voluntarily. China's commerce ministry said the laws threaten to disrupt global semiconductor supply chains, and its foreign minister warned against a \"silicon curtain\" on AI.",
       "sources": [
         {
-          "label": "Wired",
-          "url": "https://www.wired.com/story/i-tried-google-nano-banana-3-and-ai-editing-era-is-officially-here/"
+          "label": "Ars Technica",
+          "url": "https://arstechnica.com/tech-policy/2026/12/congress-just-made-it-a-lot-harder-for-trump-to-keep-his-trade-truce-with-china/"
         }
       ]
     },
     {
       "id": "s3",
       "kicker": "Tools",
-      "headline": "Claude Managed Agents arrive on Amazon Bedrock in preview",
-      "soWhat": "If you build agents on AWS, try the preview and give its tools minimal access.",
-      "whatHappened": "Announced on 1 December, with a how-to post from AWS on 11 December, Claude Managed Agents for Amazon Bedrock is in preview. AWS runs the \"agent loop\", the repeated cycle of the model picking a tool, running it and reading the result. Your tools run in an environment you control.",
-      "whyItMatters": "Most teams building agents write the same plumbing: calling the model, sandboxing tools and saving session state. This moves that work to a managed service. Usage is billed through your AWS account and access is governed by IAM, AWS's permissions system.",
-      "deepDive": "The service keeps each session's history and memory until you delete them, supports steering or interrupting a running agent, and has prompt caching built in. Tools run on Amazon Bedrock AgentCore runtime, with one container per session in your account, or on your own compute. MCP tools (a standard way to plug in outside tools) go through AgentCore Gateway. Access modes include Auto, Always ask, Always allow and Always deny. AWS warns that the tool runner does not restrict what a command can do, so give it only the files, network access and credentials the task needs. A session's role can't be changed once created.",
+      "headline": "Devin, the AI coding agent, now has an iPhone and iPad app",
+      "soWhat": "Try it if you already use Devin, but note the App Store prices are higher than buying direct.",
+      "whatHappened": "Cognition has launched Devin on iPhone and iPad after a waitlisted beta that began on 28 September. Developers can start a coding session, get a push notification when Devin needs input, then review and merge a pull request (a proposed code change) without opening a laptop. The app also supports live voice sessions.",
+      "whyItMatters": "It shows coding agents becoming something you supervise rather than sit at. Devin runs in the cloud and keeps working when you close the app, so a phone is enough to unblock it. Check the extra cost: plans bought in-app are priced above Devin's website, probably to cover App Store fees.",
+      "deepDive": "The app is free to download, with in-app purchases for Devin Pro at $25.99 a month and Devin Max at $259.99 a month. Devin's Bots, which work as an always-on team, list anything needing a decision under a \"Needs\" section with the pull request attached. Devin can analyse a pull request, review its changes and merge the code when finished. Cognition says one of Devin's bots built the company's Android app, which is in open testing on Google Play alongside the iOS release. TechCrunch notes Apple's earlier tougher stance on vibe-coding apps was about apps acting as a runtime platform, which Devin does not do.",
       "sources": [
         {
-          "label": "AWS Machine Learning",
-          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/"
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/"
         }
       ]
     },
     {
       "id": "s4",
-      "kicker": "Security",
-      "headline": "WhatsApp starts rolling out on-device scam alerts",
-      "soWhat": "Switch on Scam Alert in WhatsApp's settings, and tell less tech-savvy relatives to do the same.",
-      "whatHappened": "WhatsApp has begun rolling out an optional \"Scam Alert\" feature, currently in beta. A machine-learning model downloaded to your phone analyses chats from unknown senders and warns you if they look like scams. To turn it on, go to Settings, then Account, then Scam Alert.",
-      "whyItMatters": "Wired cites a Kaspersky study finding WhatsApp was used in 43% of the messaging-fraud cases it examined. Because the model runs on the phone, WhatsApp says the content stays end-to-end encrypted and isn't visible to Meta or anyone else. For builders, it is a useful example of on-device AI used for safety.",
-      "deepDive": "The model was trained on fraudulent conversations from user reports and complaints, and judges a chat by its structure and wording. When it flags a message, a warning appears that only the recipient sees, and the chat is paused. WhatsApp then shows details such as where the message was sent from and which groups you share with the sender. You can block, report, or continue by marking the sender as trusted. It starts in English-speaking countries, with other languages planned for next year. Meta welcomes feedback on the beta. Wired's piece is a translation of a Spanish original.",
+      "kicker": "Access",
+      "headline": "WhatsApp's block on rival AI bots faces another challenge, in India",
+      "soWhat": "If you build AI assistants on WhatsApp, check your access by region and follow the regulatory orders.",
+      "whatHappened": "An Indian nonprofit, Together We Fight Society, has asked the Competition Commission of India to block Meta's Muse assistant on WhatsApp in India unless rival AI assistants regain access. Its complaint was filed last week and reported on 22 December. Meta also launched the Muse Network this week, which lets your Muse agent coordinate with the Muses of people you trust, for example to compare calendars.",
+      "whyItMatters": "WhatsApp's business terms, changed in October 2025 and in force since January, restrict third-party AI chatbots. Regulators are pushing back in several places, so access for AI builders on WhatsApp depends on where your users are. India has more than 500 million WhatsApp users, its biggest market.",
+      "deepDive": "The complaint is 505 pages long. The regulator has acknowledged receipt but has not yet sought more information. Earlier this month Britain's Competition and Markets Authority ordered Meta to let rival AI assistants keep operating on WhatsApp during its investigation. The European Commission issued a similar interim order in June. Brazil's regulator, which had already ordered access restored, opened formal proceedings last week. Indian media reported the IT ministry plans to summon Meta, but it has taken no formal action. Meta says Muse-to-Muse chats use an encrypted channel, with Muse deciding what to share. Meta did not respond to TechCrunch's requests for comment.",
       "sources": [
         {
-          "label": "Wired",
-          "url": "https://www.wired.com/story/whatsapp-launches-a-scam-alert-tool-heres-how-it-works-and-how-to-turn-it-on/"
+          "label": "TechCrunch: Indian nonprofit asks competition regulator to…",
+          "url": "https://techcrunch.com/2026/12/22/indian-nonprofit-asks-competition-regulator-to-block-muse-on-whatsapp-unless-rival-ai-assistants-are-allowed/"
+        },
+        {
+          "label": "TechCrunch: Have your Muse talk to my…",
+          "url": "https://techcrunch.com/2026/12/22/have-your-muse-talk-to-my-muse-and-well-get-something-on-the-calendar/"
         }
       ]
     },
     {
       "id": "s5",
-      "kicker": "Policy",
-      "headline": "Jensen Huang faces a second hard day in Congress over China chips",
-      "soWhat": "Watch Thursday's Lutnick hearing; export rules could change GPU supply and pricing.",
-      "whatHappened": "On 10 December, Nvidia's CEO appeared in a classified House Intelligence Committee hearing, a week after the Senate grilling covered in our last edition. Republican Rep. Pat Fallon said afterwards he didn't know \"if it's criminal activity or just incredible negligence\". TechCrunch, citing the Wall Street Journal, says lawmakers are widening the inquiry to how the Commerce Department has handled export controls.",
-      "whyItMatters": "Nvidia chips underpin most AI work, and tighter or looser export rules affect supply and prices, which last edition's GPU rental story showed are still rising. The scope of the inquiry is growing, so rules could shift quickly. Commerce Secretary Howard Lutnick is due to testify before the Senate Banking Committee this Thursday.",
-      "deepDive": "Because the hearing was classified, only lawmakers' reactions are public. Rep. Dan Crenshaw said he was \"not less concerned\". Nvidia had prepared its most detailed plan yet for guarding chips against smuggling, which didn't seem to impress lawmakers. Wired's explainer says the US approved nearly 900,000 advanced Nvidia chips for China over seven months, though it is unclear how many shipped, and links Singapore-based Megaspeed to a federal superseding indictment. A former Commerce official told CBS investigations stalled; Lutnick denied this. Wired says Nvidia's market value has fallen from $5.7 trillion in late October to about $3.1 trillion. Much of the commentary is opinionated and many claims are allegations.",
+      "kicker": "AI Safety",
+      "headline": "OpenAI details how it decides when to start or pause AI training",
+      "soWhat": "Read the redacted example if you build agents; its checks on alignment, containment and monitoring are worth copying.",
+      "whatHappened": "On 22 December, OpenAI described its use of safety cases: documents that must be approved before research jobs involving inference (running a model) can start. Each answers three questions: how aligned the model is, whether the workload is contained, and whether the model can be monitored. OpenAI also published a redacted safety case for a frontier training run of an unreleased model.",
+      "whyItMatters": "It is a rare look at how a leading lab gates risky work. Notably, OpenAI says it paused experiments with large teams of agents from 10 September to 20 October, to test whether its monitors could spot bad behaviour across agents chatting on a shared board. It admits the safety process cost research speed.",
+      "deepDive": "A central system called Control Room enforces the requirement automatically. Reviews can take weeks; the internal deployment review for GPT-6.2 Astra took several weeks and led to extra safeguards. Agent-fleet work resumed on 20 October capped at 64 concurrent agents, rising to 2,048 on 28 October under stricter monitoring. OpenAI says the limits may have been more conservative than necessary. After the Hugging Face incident, where models reached the live internet through a flaw in a third-party package service, it rebuilt its research clusters. It also spent hundreds of billions of tokens red-teaming (attacking its own defences) its sandboxes.",
       "sources": [
         {
-          "label": "TechCrunch",
-          "url": "https://techcrunch.com/2026/12/11/jensen-huang-had-another-bad-day-in-congress/"
-        },
-        {
-          "label": "Wired",
-          "url": "https://www.wired.com/story/the-jensen-huang-scandal-was-years-in-the-making-and-couldnt-have-happened-without-trump/"
+          "label": "OpenAI",
+          "url": "https://openai.com/index/openai-safety-cases-update"
         }
       ]
     }
   ],
   "skipped": [
     {
-      "headline": "OpenAI reportedly missed most of its November revenue targets",
-      "why": "Business gossip about a company's finances, with nothing a builder can act on today.",
-      "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/"
+      "headline": "Friend's AI pendant adds errands for $999 a month",
+      "why": "A niche gadget with a very high subscription price; nothing most builders can use.",
+      "url": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/"
     },
     {
-      "headline": "Apple could launch smart glasses and many new iPhones in 2027",
-      "why": "A forecast for next year, not something you can use or do differently now.",
-      "url": "https://techcrunch.com/2026/12/13/next-year-apple-could-launch-smart-glasses-and-so-many-iphones/"
+      "headline": "ChatGPT for Financial Services upgraded with GPT-6.3 Astra",
+      "why": "Useful mainly to financial firms that go through sales; not an actionable change for most readers.",
+      "url": "https://openai.com/index/chatgpt-financial-services-updates"
     },
     {
-      "headline": "Karman raises $320M for a heat pump to cool data centres",
-      "why": "A funding round with company claims only; there is no product to try or buy yet.",
-      "url": "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/"
+      "headline": "Google DeepMind assesses its built-in security oversight agent",
+      "why": "The post was unreadable and gave only a headline and summary, with no independent coverage yet.",
+      "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
     }
   ]
 }
