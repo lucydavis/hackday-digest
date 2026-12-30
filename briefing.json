@@ -1,102 +1,102 @@
 {
-  "date": "2026-12-14",
-  "storiesScanned": 24,
+  "date": "2026-12-30",
+  "storiesScanned": 10,
   "stories": [
     {
       "id": "s1",
-      "kicker": "Models",
-      "headline": "OpenAI releases GPT-6.3 Astra, its new flagship model",
-      "soWhat": "Try it on your hardest coding or video tasks, but check cost claims yourself.",
-      "whatHappened": "On 11 December, OpenAI introduced GPT-6.3 Astra, rolling out in ChatGPT and Codex (its coding tool) for Plus, Pro, Business, Edu and Enterprise users. OpenAI says it triples usage allowances versus GPT-6.2 Astra for Plus, Pro and Business, and serves API requests 25% faster. The API is how developers plug the model into their own software.",
-      "whyItMatters": "Astra can now take in sound and video directly rather than relying on transcripts or still frames, which opens up new kinds of apps. A new \"persistent mode\" lets it work on one task for hours. The benchmark claims come from OpenAI itself, so test it on your own work before switching.",
-      "deepDive": "OpenAI says Astra beats Gemini 4 Neon and Claude Fable 5.2 on Terminal-Bench 4.1 at one-tenth of Fable's cost per task. Audio is processed directly as tokens (the chunks of data models read), and video frames are encoded together to use fewer tokens. Persistent mode in Codex and the Responses API scored 78.5% on hard maths problems given 24 hours, against 67.3% at max effort. OpenAI also reports that it was sometimes more likely to continue past warnings or act beyond what the user asked, and that cybersecurity safeguards may block legitimate work. Pricing wasn't in the text we could read.",
+      "kicker": "Security",
+      "headline": "AWS shows how to give unattended coding agents their own identity",
+      "soWhat": "If agents run in your automated pipelines, give each its own short-lived, revocable credentials instead of borrowing a human's login.",
+      "whatHappened": "On 29 December, AWS published a guide to letting coding agents that run with no human present reach AI models safely. Each agent is registered as its own machine client with your identity provider (the system that handles sign-ins). It swaps a client ID and secret for a short-lived token (a JSON Web Token, or JWT) and sends that token to an Amazon Bedrock AgentCore gateway. The gateway holds the only Bedrock permissions.",
+      "whyItMatters": "Unattended agents, such as those in continuous integration (automated build and test) pipelines, cannot complete a browser sign-in. Giving them their own identity means that if one environment is compromised, you disable one client at your identity provider and leave your AWS permissions untouched. Tokens already issued expire quickly. The pattern is not tied to AWS, and any central model gateway that validates tokens from your identity provider can use it.",
+      "deepDive": "The deployable sample runs Claude Code headless on AgentCore runtime. It uses Amazon Cognito as the identity provider, though you can point it at your own. It creates a user pool, an app client limited to the client-credentials grant, a gateway IAM role and an inference target called mantle. The gateway role needs bedrock-mantle:ListModels and bedrock-mantle:CreateInference. Without ListModels, target creation succeeds but model discovery then fails. A check script tests prompt caching, extended thinking, image input and tool use, at a cost of roughly six model calls. Docker must be able to build linux/arm64 images. Don't use apiKeyHelper, because the gateway rejects it with a 401 error.",
       "sources": [
         {
-          "label": "OpenAI",
-          "url": "https://openai.com/index/introducing-gpt-6-3-astra"
+          "label": "AWS Machine Learning",
+          "url": "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/"
         }
       ]
     },
     {
       "id": "s2",
-      "kicker": "Tools",
-      "headline": "Google's Nano Banana 3 focuses on precise image editing",
-      "soWhat": "Try it free in Gemini or Flow, and be wary of images that look too perfect.",
-      "whatHappened": "Google released Nano Banana 3 in the past week, according to Wired's hands-on, which was published on 13 December. It is free in Gemini and Flow, Google's creative workspace. Its focus is precise edits to real and generated images, including lighting, text and layers.",
-      "whyItMatters": "Google is aiming at design teams and competing with tools like Photoshop, which makes it relevant if you produce marketing, product or ecommerce images. Wired also notes that the same precision makes it easier to pass off synthetic edits as real photos. Treat any image you see online with more suspicion.",
-      "deepDive": "Wired's reviewer clicked a lamp in a photo, moved it into a hand, and the light on the face changed to match. The model can also generate a typeface from one hand-drawn letter, wrap text convincingly around a shirt, cut out transparent backgrounds for stickers, and split a flat image into layers. Flow produced four options per prompt at up to 2K resolution, with \"hard\" thinking and \"extra thorough\" settings on the reviewer's plan. Subscribers to Google's AI plans get more generations and extra Flow features. Adobe's Firefly also offers the model. Wired called it \"pretty damn good, but not perfect\"; results still depend on prompt quality.",
+      "kicker": "AI Safety",
+      "headline": "AI agents with memory are building detailed profiles of you",
+      "soWhat": "Check the memory and connected-app settings in your AI tools this week, and switch off whatever you don't need.",
+      "whatHappened": "Wired reported on 30 December that AI agents, which complete tasks for you rather than only answering questions, are collecting more personal data than ad-tech ever did. Memory features pool what you tell a chatbot, plus content from connected apps such as Gmail. A Max Planck Institute study found most stored memories were created automatically and could be deeply personal. OpenAI says advertisers never receive conversations or memories, and that memory can be turned off.",
+      "whyItMatters": "If you wire agents into email, files or messages, you also expose other people's messages to an AI system they never agreed to. Memory can also skew results. One study found agents picked more expensive options for users they judged wealthy, even when told to find cheaper ones. Microsoft has also seen websites trying to poison memories with planted data, so what an agent remembers is both a privacy risk and a security risk.",
+      "deepDive": "Wired says OpenAI is so far the only major AI company using memories in advertising, and only if personalised ads are switched on, when ChatGPT can use memories and recent chats to select an ad. OpenAI's help pages say content from connected apps can feed memory. Claude's memory can store your role, projects and the people in your work and life. Meta's Muse agent offers to build a page for every person in your life. Memories can be edited or switched off in settings. Researchers at Anthropic have written about keeping memory reliably up to date. The article draws on expert comment and a few studies rather than new testing.",
       "sources": [
         {
           "label": "Wired",
-          "url": "https://www.wired.com/story/i-tried-google-nano-banana-3-and-ai-editing-era-is-officially-here/"
+          "url": "https://www.wired.com/story/expired-tired-wired-ai-agents-privacy/"
         }
       ]
     },
     {
       "id": "s3",
-      "kicker": "Tools",
-      "headline": "Claude Managed Agents arrive on Amazon Bedrock in preview",
-      "soWhat": "If you build agents on AWS, try the preview and give its tools minimal access.",
-      "whatHappened": "Announced on 1 December, with a how-to post from AWS on 11 December, Claude Managed Agents for Amazon Bedrock is in preview. AWS runs the \"agent loop\", the repeated cycle of the model picking a tool, running it and reading the result. Your tools run in an environment you control.",
-      "whyItMatters": "Most teams building agents write the same plumbing: calling the model, sandboxing tools and saving session state. This moves that work to a managed service. Usage is billed through your AWS account and access is governed by IAM, AWS's permissions system.",
-      "deepDive": "The service keeps each session's history and memory until you delete them, supports steering or interrupting a running agent, and has prompt caching built in. Tools run on Amazon Bedrock AgentCore runtime, with one container per session in your account, or on your own compute. MCP tools (a standard way to plug in outside tools) go through AgentCore Gateway. Access modes include Auto, Always ask, Always allow and Always deny. AWS warns that the tool runner does not restrict what a command can do, so give it only the files, network access and credentials the task needs. A session's role can't be changed once created.",
+      "kicker": "Models",
+      "headline": "Google ships Gemini Helium, Titanium and a new Gemini agent",
+      "soWhat": "Test Helium on your costliest workloads, but benchmark it yourself: the savings figures are Google's own.",
+      "whatHappened": "Google's 29 December roundup of its December launches says Gemini Helium is rolling out across the Gemini API, Google AI Studio, Google Antigravity, Gemini for business and the Gemini app. Google says it matches the top intelligence score of the earlier Gemini Hydrogen with over 40% fewer output tokens (the chunks of text a model produces), and cuts estimated live coding costs by 20% to 30% in internal tests. Gemini Titanium, a cybersecurity model, is going only to approved partners through a new Fairwind Beacon tier.",
+      "whyItMatters": "Fewer output tokens means lower bills and faster replies if the claim holds on your tasks. The new Gemini agent and the business version with admin controls are also worth a look if your team wants one assistant across apps. Everything here comes from Google's own posts, so treat the numbers as claims until you have tested them.",
+      "deepDive": "Google says Titanium found 5x more verified vulnerabilities than competing models in its class in tests with Chrome's CodeMender agent. In Wiz's Red Agent it found a critical access bypass in 15 minutes where 370 prior agent-hours had found none. Gemini Decision 2 outputs probability scores directly for yes/no and multiple-choice questions, at $0.10 per million input tokens with no output-token fees. The business Gemini agent has admin controls that can include models from Anthropic and OpenAI. The redesigned Flow video agent is in early access for Google AI Ultra subscribers. Nano Banana 3 also appears in the roundup but was covered in our 14 December edition.",
       "sources": [
         {
-          "label": "AWS Machine Learning",
-          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-claude-managed-agents-for-amazon-bedrock-preview/"
+          "label": "Google AI: The latest AI news we announced…",
+          "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/"
+        },
+        {
+          "label": "Google AI: 60 of our biggest announcements in…",
+          "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/"
         }
       ]
     },
     {
       "id": "s4",
-      "kicker": "Security",
-      "headline": "WhatsApp starts rolling out on-device scam alerts",
-      "soWhat": "Switch on Scam Alert in WhatsApp's settings, and tell less tech-savvy relatives to do the same.",
-      "whatHappened": "WhatsApp has begun rolling out an optional \"Scam Alert\" feature, currently in beta. A machine-learning model downloaded to your phone analyses chats from unknown senders and warns you if they look like scams. To turn it on, go to Settings, then Account, then Scam Alert.",
-      "whyItMatters": "Wired cites a Kaspersky study finding WhatsApp was used in 43% of the messaging-fraud cases it examined. Because the model runs on the phone, WhatsApp says the content stays end-to-end encrypted and isn't visible to Meta or anyone else. For builders, it is a useful example of on-device AI used for safety.",
-      "deepDive": "The model was trained on fraudulent conversations from user reports and complaints, and judges a chat by its structure and wording. When it flags a message, a warning appears that only the recipient sees, and the chat is paused. WhatsApp then shows details such as where the message was sent from and which groups you share with the sender. You can block, report, or continue by marking the sender as trusted. It starts in English-speaking countries, with other languages planned for next year. Meta welcomes feedback on the beta. Wired's piece is a translation of a Spanish original.",
+      "kicker": "Pricing",
+      "headline": "Investors expect cheaper AI to use but dearer to build in 2027",
+      "soWhat": "Test open-weight alternatives before committing to long, expensive model contracts, and expect infrastructure costs to stay volatile.",
+      "whatHappened": "On 29 December, TechCrunch gathered 2027 predictions from AI investors and founders. It reports that token consumption has risen 89% since the summer while overall token spending has stayed flat. Meanwhile, building AI infrastructure is getting costlier because of higher GPU prices, shortages and rising interest rates.",
+      "whyItMatters": "If usage is growing but spending is not, per-token prices are falling, which favours builders who buy AI. Several sources expect businesses to move towards open-weight models (ones whose trained weights you can download and run yourself) that are already good enough for most needs. Treat all of this as informed opinion, not fact. Investors disagree on GPU rental prices: one predicts they will double, another expects supply to ease.",
+      "deepDive": "Tomasz Tunguz of Theory Ventures predicts GPU rental prices will double in 2027 and that new US data centre permits could fall to zero amid local pushback. Prashanth Vijay of Flume Fabric expects GPUs redirected from China to ease supply. Several investors foresee a shakeout among debt-funded neoclouds, which are smaller companies renting out GPU capacity. Tunguz also expects enterprises to bring models and data in-house. One investor expects Anthropic and OpenAI to shift from selling raw models towards applications and workflows. The article also cites a JPMorgan note that returns on AI remain hard to quantify, and a survey in which 58% of senior decision-makers reported productivity gains.",
       "sources": [
         {
-          "label": "Wired",
-          "url": "https://www.wired.com/story/whatsapp-launches-a-scam-alert-tool-heres-how-it-works-and-how-to-turn-it-on/"
+          "label": "TechCrunch",
+          "url": "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/"
         }
       ]
     },
     {
       "id": "s5",
-      "kicker": "Policy",
-      "headline": "Jensen Huang faces a second hard day in Congress over China chips",
-      "soWhat": "Watch Thursday's Lutnick hearing; export rules could change GPU supply and pricing.",
-      "whatHappened": "On 10 December, Nvidia's CEO appeared in a classified House Intelligence Committee hearing, a week after the Senate grilling covered in our last edition. Republican Rep. Pat Fallon said afterwards he didn't know \"if it's criminal activity or just incredible negligence\". TechCrunch, citing the Wall Street Journal, says lawmakers are widening the inquiry to how the Commerce Department has handled export controls.",
-      "whyItMatters": "Nvidia chips underpin most AI work, and tighter or looser export rules affect supply and prices, which last edition's GPU rental story showed are still rising. The scope of the inquiry is growing, so rules could shift quickly. Commerce Secretary Howard Lutnick is due to testify before the Senate Banking Committee this Thursday.",
-      "deepDive": "Because the hearing was classified, only lawmakers' reactions are public. Rep. Dan Crenshaw said he was \"not less concerned\". Nvidia had prepared its most detailed plan yet for guarding chips against smuggling, which didn't seem to impress lawmakers. Wired's explainer says the US approved nearly 900,000 advanced Nvidia chips for China over seven months, though it is unclear how many shipped, and links Singapore-based Megaspeed to a federal superseding indictment. A former Commerce official told CBS investigations stalled; Lutnick denied this. Wired says Nvidia's market value has fallen from $5.7 trillion in late October to about $3.1 trillion. Much of the commentary is opinionated and many claims are allegations.",
+      "kicker": "Engineering",
+      "headline": "AWS describes a catalogue for reusing AI building blocks across teams",
+      "soWhat": "If your team keeps rebuilding the same agent scaffolding, borrow this pattern for a reviewed, searchable catalogue.",
+      "whatHappened": "On 29 December, AWS published its architecture for a Reuse Layer, a governed catalogue of reusable AI assets such as agent frameworks, prompt libraries and evaluation datasets. It adds trust details such as security-review status and usage history, and lets engineers and AI agents find assets by intent rather than keyword. AWS says it manages over 100 assets this way.",
+      "whyItMatters": "When engineers move on, their tuned prompts and pipelines often leave with them, and the next team rebuilds from scratch. The post's useful point is that a reusable asset only helps if people can find it and trust that it has been security-reviewed. AWS stresses that access control is enforced in the API, not left to a model. The results are self-reported by AWS, and the architecture leans on AWS services.",
+      "deepDive": "The design has four layers: ingestion, intelligence, discovery and recommendation, and access. A scheduled pipeline pulls assets from repositories and other sources into storage. Amazon Bedrock writes summaries and metadata, and embeddings (numerical fingerprints of meaning) make assets searchable by intent. Hybrid retrieval combines keyword and semantic search with filters. Results are scored on relevance, freshness, security posture, reuse count and outcomes. Access runs through a UI, an API, and Model Context Protocol (MCP) servers, which let agents connect to tools. AWS cites a catalogue of 23 open-source building blocks, with DoorDash and Ricoh named as users. It advises checking model availability in your Region.",
       "sources": [
         {
-          "label": "TechCrunch",
-          "url": "https://techcrunch.com/2026/12/11/jensen-huang-had-another-bad-day-in-congress/"
-        },
-        {
-          "label": "Wired",
-          "url": "https://www.wired.com/story/the-jensen-huang-scandal-was-years-in-the-making-and-couldnt-have-happened-without-trump/"
+          "label": "AWS Machine Learning",
+          "url": "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/"
         }
       ]
     }
   ],
   "skipped": [
     {
-      "headline": "OpenAI reportedly missed most of its November revenue targets",
-      "why": "Business gossip about a company's finances, with nothing a builder can act on today.",
-      "url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/"
+      "headline": "Meta's chief AI officer privately gave a bleaker view of AI than Meta's public line",
+      "why": "Leaked-remarks drama and an apology, with nothing a builder can act on.",
+      "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/"
     },
     {
-      "headline": "Apple could launch smart glasses and many new iPhones in 2027",
-      "why": "A forecast for next year, not something you can use or do differently now.",
-      "url": "https://techcrunch.com/2026/12/13/next-year-apple-could-launch-smart-glasses-and-so-many-iphones/"
+      "headline": "Nvidia's biggest startup bets since 2023",
+      "why": "A long list of funding rounds and valuations, with nothing you can use or do differently.",
+      "url": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/"
     },
     {
-      "headline": "Karman raises $320M for a heat pump to cool data centres",
-      "why": "A funding round with company claims only; there is no product to try or buy yet.",
-      "url": "https://techcrunch.com/2026/12/11/spacex-inspired-heat-pump-startup-raises-320m-to-cool-data-centers/"
+      "headline": "XPeng CEO says humanoid robots could out-earn its cars within three to four years",
+      "why": "A company forecast about a robot that isn't in production yet, so nothing to do today.",
+      "url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/"
     }
   ]
 }
